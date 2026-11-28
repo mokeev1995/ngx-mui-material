@@ -285,7 +285,7 @@ export class MuiTextField implements FormValueControl<string> {
 Правила для контролов:
 
 - Синхронный `ApplicationRef.tick()` после emit делает interop (ADR 0010 interop). Тест «быстрый ввод 20 символов не теряется» обязателен для TextField, Autocomplete (input) и NumberField.
-- `touched` становится `true` по `onBlur` (для пикеров — при закрытии popper и `onBlur` поля, для Slider — по `onChangeCommitted`, для Checkbox/Switch/Radio — по `onBlur`).
+- Output `touch` (контрол помечается touched) эмитится по `onBlur` (для пикеров — при закрытии popper и `onBlur` поля, для Slider — по `onChangeCommitted`, для Checkbox/Switch/Radio — по `onBlur`).
 - `FormCheckboxControl` (`checked = model<boolean>()`) — у Checkbox и Switch. `MuiFormControlBinding` работает с `checked` через `provideMuiValueHost(() => MuiCheckbox, { valueKey: 'checked' })`.
 - `Radio` сам контролом не является — контрол `RadioGroup`. Также `FormControlLabel`, `FormControl`, `FormGroup`, `FormLabel`, `FormHelperText`, `InputLabel` — оформление, без привязки к форме.
 - Контролы внутри `mui-form-control-label` собираются родителем (§1.5), но остаются Angular-компонентами: `formControlName` ставится на сам `mui-checkbox`/`mui-switch`/`mui-radio-group`.
@@ -1052,7 +1052,7 @@ TDD-список (`SchematicTestRunner`; тестовое дерево созд�
 - **FormControlLabel:** собирает ребёнка через `collect` (prop `control`, S3); `formControlName` на вложенном контроле (тест).
 - **RadioGroup:** контекст для вложенных `mui-radio` внутри `mui-form-control-label` (тест с вложенностью в `@for`).
 - **FormGroup:** группа чекбоксов + валидатор «минимум один» — демо и тест на `FormGroup` Reactive Forms.
-- **Slider:** range-значения; `valueLabelFormat` через `reactSlotParams`; `touched` по `onChangeCommitted`; `*.browser.spec.ts` на drag.
+- **Slider:** range-значения; `valueLabelFormat` через `reactSlotParams`; `touch` по `onChangeCommitted`; `*.browser.spec.ts` на drag.
 - **Rating:** `precision`, `(changeActive)`.
 
 Коммит: `feat(material): add Checkbox, Radio, Switch, Slider and Rating wrappers`.
@@ -1071,7 +1071,7 @@ TDD-список (`SchematicTestRunner`; тестовое дерево созд�
   - `freeSolo`; `multiple` + `renderTags`/chips;
   - асинхронная загрузка — демо с `resource()`;
   - `(inputChange)`;
-  - `touched` по blur внутреннего input.
+  - `touch` по blur внутреннего input.
 
 Вернуть демо `select` у TextField.
 
