@@ -13,7 +13,7 @@
 | Этап | Название                                               | Статус | Коммит этапа | Коммит ревью                        | Ревью                           |
 | ---- | ------------------------------------------------------ | ------ | ------------ | ----------------------------------- | ------------------------------- |
 | 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`    | `fix(repo): address stage 0 review` | [stage-00](reviews/stage-00.md) |
-| 1    | Спайки S1–S10 и ADR                                    | ⬜     |              |                                     |                                 |
+| 1    | Спайки S1–S10 и ADR                                    | 🔄     |              |                                     |                                 |
 | 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ⬜     |              |                                     |                                 |
 | 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ⬜     |              |                                     |                                 |
 | 4    | Фундамент документации (NG-DOC)                        | ⬜     |              |                                     |                                 |
@@ -75,19 +75,19 @@
 
 ### Этап 1 — Спайки
 
-- [ ] S1 Собственные props MUI через TS compiler API → ADR 0007
-- [ ] S2 Нативные события через хост, `MuiDomAttributes` → ADR 0002
-- [ ] S3 Сбор детей родителем (Tabs, FormControlLabel) → ADR 0004
-- [ ] S4 Контролы форм: `MuiFormControlBinding` + `FormValueControl` → ADR 0005
-- [ ] S5 NG-DOC + interop + MUI, пререндер с `provideReactInteropServer` → ADR 0003, 0006
-- [ ] S6 i18n NG-DOC (EN/RU) → ADR 0008
-- [ ] S7 Композиция Charts в SVG → ADR 0009
-- [ ] S8 DataGrid: jsdom vs chromium, `apiRef` → ADR 0010
-- [ ] S9 Table/List с `display: contents` и a11y → дополнение ADR 0004
-- [ ] S10 `ng add` из tarball → ADR 0011
-- [ ] 1.2 ADR 0002–0011 записаны, PLAN §1.3–1.10 обновлён при отклонениях
-- [ ] 1.3 Pitfalls в CLAUDE.md
-- [ ] 1.4 `spikes/` и временные проекты удалены
+- [x] S1 Собственные props MUI через TS compiler API → ADR 0007
+- [x] S2 Нативные события через хост, `MuiDomAttributes` → ADR 0002
+- [x] S3 Сбор детей родителем (Tabs, FormControlLabel) → ADR 0004
+- [x] S4 Контролы форм: `MuiFormControlBinding` + `FormValueControl` → ADR 0005
+- [x] S5 NG-DOC + interop + MUI, пререндер с `provideReactInteropServer` → ADR 0003, 0006
+- [x] S6 i18n NG-DOC (EN/RU) → ADR 0008
+- [x] S7 Композиция Charts в SVG → ADR 0009
+- [x] S8 DataGrid: jsdom vs chromium, `apiRef` → ADR 0010
+- [x] S9 Table/List с `display: contents` и a11y → дополнение ADR 0004
+- [x] S10 `ng add` из tarball → ADR 0011
+- [x] 1.2 ADR 0002–0011 записаны, PLAN §1.3–1.10 обновлён при отклонениях
+- [x] 1.3 Pitfalls в CLAUDE.md
+- [x] 1.4 `spikes/` и временные проекты удалены
 
 ### Этап 2 — Core
 
@@ -574,19 +574,24 @@
 
 ## Открытые вопросы и решения
 
-| #   | Дата       | Вопрос                                                                                                     | Решение                                                                                                                                                                    |
-| --- | ---------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1  | 2026-11-28 | Платформа документации                                                                                     | NG-DOC (ответ пользователя)                                                                                                                                                |
-| Q2  | 2026-11-28 | Структура пакетов                                                                                          | Один пакет + entry points (ответ пользователя)                                                                                                                             |
-| Q3  | 2026-11-28 | MUI X Pro/Premium                                                                                          | Сначала Community, Pro/Premium после 1.0 (ответ пользователя)                                                                                                              |
-| Q4  | 2026-11-28 | Языки docs                                                                                                 | EN + RU (ответ пользователя)                                                                                                                                               |
-| Q5  | 2026-11-28 | Установка                                                                                                  | `ng add` + ручная (запрос пользователя)                                                                                                                                    |
-| Q6  | 2026-11-28 | Формы                                                                                                      | Host-директивы в самих контролах, страница Forms с полной формой (запрос пользователя); ADR 0005                                                                           |
-| Q7  | открыт     | Нужен ли entry point `lab` (`@mui/lab`, prerelease)                                                        | спросить до этапа 19                                                                                                                                                       |
-| Q8  | открыт     | Создать GitHub-репозиторий `mokeev1995/ngx-mui-material`                                                   | спросить на шаге 0.14                                                                                                                                                      |
-| Q9  | открыт     | Бэклог: CDK harnesses, сервисы Dialog/Snackbar, `ng update`, visual regression, release-please, size-limit | решает пользователь                                                                                                                                                        |
-| D1  | 2026-11-28 | Шаг 0.5: ставить runtime-зависимости сразу?                                                                | Нет (YAGNI, knip): `react`, `@mui/material`, `ngx-react-interop` и т. д. ставятся в корень при первом использовании (этап 1–2). Peers библиотеки объявлены сразу           |
-| D2  | 2026-11-28 | Один ESLint-конфиг или по проектам                                                                         | Один корневой `eslint.config.mjs` (как в interop); per-project конфиг и lint-таргет от `ng add angular-eslint` удалены, `cli.schematicCollections` = `@schematics/angular` |
+| #   | Дата       | Вопрос                                                                                                                                                   | Решение                                                                                                                                                                    |
+| --- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | 2026-11-28 | Платформа документации                                                                                                                                   | NG-DOC (ответ пользователя)                                                                                                                                                |
+| Q2  | 2026-11-28 | Структура пакетов                                                                                                                                        | Один пакет + entry points (ответ пользователя)                                                                                                                             |
+| Q3  | 2026-11-28 | MUI X Pro/Premium                                                                                                                                        | Сначала Community, Pro/Premium после 1.0 (ответ пользователя)                                                                                                              |
+| Q4  | 2026-11-28 | Языки docs                                                                                                                                               | EN + RU (ответ пользователя)                                                                                                                                               |
+| Q5  | 2026-11-28 | Установка                                                                                                                                                | `ng add` + ручная (запрос пользователя)                                                                                                                                    |
+| Q6  | 2026-11-28 | Формы                                                                                                                                                    | Host-директивы в самих контролах, страница Forms с полной формой (запрос пользователя); ADR 0005                                                                           |
+| Q7  | открыт     | Нужен ли entry point `lab` (`@mui/lab`, prerelease)                                                                                                      | спросить до этапа 19                                                                                                                                                       |
+| Q8  | 2026-11-28 | Создать GitHub-репозиторий `mokeev1995/ngx-mui-material`                                                                                                 | Создан публичным, `main` запушен (ответ пользователя)                                                                                                                      |
+| Q10 | открыт     | Собранным детям (ADR 0004) нужен маппинг props без монтирования: добавить `injectReactProps()` в `ngx-react-interop` 1.1 или держать свой маппинг в core | спросить пользователя (изменение соседнего репозитория); до решения — свой маппинг за `ɵcollectableChild()`                                                                |
+| Q9  | открыт     | Бэклог: CDK harnesses, сервисы Dialog/Snackbar, `ng update`, visual regression, release-please, size-limit                                               | решает пользователь                                                                                                                                                        |
+| D1  | 2026-11-28 | Шаг 0.5: ставить runtime-зависимости сразу?                                                                                                              | Нет (YAGNI, knip): `react`, `@mui/material`, `ngx-react-interop` и т. д. ставятся в корень при первом использовании (этап 1–2). Peers библиотеки объявлены сразу           |
+| D2  | 2026-11-28 | Один ESLint-конфиг или по проектам                                                                                                                       | Один корневой `eslint.config.mjs` (как в interop); per-project конфиг и lint-таргет от `ng add angular-eslint` удалены, `cli.schematicCollections` = `@schematics/angular` |
+| D3  | 2026-11-28 | Сбор детей (ADR 0004)                                                                                                                                    | Применяется и к структурным родителям: List, Table, Menu, ImageList, композиция Charts (S7, S9). Содержимое ребёнка — `<ng-template #content><ng-content /></ng-template>` |
+| D4  | 2026-11-28 | Контракт Signal Forms в Angular 22                                                                                                                       | `touched` — input, касание — output `touch` (не `model`); accessor ставится только при `instanceof NgControl` (ADR 0005)                                                   |
+| D5  | 2026-11-28 | Языки docs                                                                                                                                               | Две сборки через `DOCS_LOCALE` + Vite `define`; `index.md`/`index.ru.md` (ADR 0008)                                                                                        |
+| D6  | 2026-11-28 | CI и dependabot                                                                                                                                          | commitlint пропускает сообщения dependabot «Bump …»; мажорные версии TypeScript игнорируются (их диктует Angular)                                                          |
 
 ## После 1.0 — Pro/Premium
 

@@ -31,7 +31,9 @@ nvmrc
 oneline
 Orama
 playwright
+prerendered
 prerendering
+prerenders
 publint
 rolldown
 Sankey

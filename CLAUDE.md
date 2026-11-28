@@ -92,7 +92,18 @@ Scripts added by later stages (see PLAN §3.4): `test:schematics`, `check:props`
 
 ## Pitfalls
 
-_Filled in from the stage 1 spikes._
+Found by the stage 1 spikes (details in the ADRs):
+
+- An output named like a DOM event (`click`) fires `(click)` twice: the output and the bubbling DOM event (ADR 0002).
+- A host directive must not `inject()` its host component in the constructor (NG0200 cycle): read it lazily through `Injector` (ADR 0005).
+- `[formField]` provides its own `NgControl` that is not an `NgControl` subclass. Never set `valueAccessor` on it, or Signal Forms take the CVA path and drop `FormValueControl` (ADR 0005).
+- Angular calls `registerOnChange(noop)` again while destroying a control; subscribe only once. `FormControlName.control` is set only after registration (ADR 0005).
+- Wrappers nested inside an SVG or a list/table parent break the namespace or the DOM structure: such parents collect their children (ADR 0004, 0009).
+- jsdom does not virtualize the Data Grid (it renders a full page of 100 rows); virtualization and layout go to `*.browser.spec.ts` (ADR 0010).
+- `ng-doc.page.ts` runs in Node **and** in the browser bundle; read the docs locale only as `process.env.DOCS_LOCALE` (Vite `define`) (ADR 0008).
+- Schematics: `addDependency(…, { type: DependencyType.Dev })` (not `'dev'`); `addRootProvider` is not idempotent (ADR 0011).
+- AOT: component `selector`/`template` must be static strings; tests cannot build components in a loop or from a factory.
+- Vitest in the Angular builder hides `console.log` of passing tests; print diagnostics through a failing `expect` while exploring, never commit it.
 
 ## Docs
 
