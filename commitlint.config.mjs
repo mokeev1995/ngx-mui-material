@@ -1,6 +1,8 @@
 // Conventional Commits with the scopes of this repository (see CLAUDE.md, "Commits").
 export default {
   extends: ['@commitlint/config-conventional'],
+  // Dependabot writes "chore(deps-dev): Bump x from 1 to 2"; its messages are not ours to restyle.
+  ignores: [(message) => /^\w+(\([\w-]+\))?: Bump /.test(message)],
   rules: {
     'scope-enum': [
       2,
