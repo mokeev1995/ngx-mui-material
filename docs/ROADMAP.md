@@ -1,0 +1,608 @@
+# ROADMAP — `ngx-mui-material`
+
+Единственный трекер выполнения [плана](PLAN.md). Обновляется в момент начала и завершения каждой задачи (скилл `track-roadmap`). Согласованность с каталогом docs проверяет `npm run check:catalog` (с этапа 3).
+
+## Легенда
+
+- Списки задач: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` won't do (с причиной) · `⏸` blocked (с причиной).
+- Таблицы компонентов: ⬜ todo · 🔄 in progress · ✅ done · ➖ не применимо · ⛔ won't do (с причиной). `?` — существование компонента в установленной версии MUI проверяется на этапе.
+- Колонки таблиц: _Children_ — результат аудита (`context` / `collect` / `data` / `—`, PLAN §1.5); _Props_ — `check:props` без пропусков; _Контрол_ — `value`/`checked` + `describeFormControlContract` зелёный (PLAN §1.6); _В Forms_ — контрол есть в главном демо страницы Forms; _Demos_ — сделано/всего разделов MUI.
+
+## Сводка этапов
+
+| Этап | Название                                               | Статус | Коммит этапа | Коммит ревью | Ревью                           |
+| ---- | ------------------------------------------------------ | ------ | ------------ | ------------ | ------------------------------- |
+| 0    | Bootstrap репозитория, инструменты, документы          | 🔄     |              |              | [stage-00](reviews/stage-00.md) |
+| 1    | Спайки S1–S10 и ADR                                    | ⬜     |              |              |                                 |
+| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ⬜     |              |              |                                 |
+| 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ⬜     |              |              |                                 |
+| 4    | Фундамент документации (NG-DOC)                        | ⬜     |              |              |                                 |
+| 5    | Material — кнопки                                      | ⬜     |              |              |                                 |
+| 6    | `ng add`                                               | ⬜     |              |              |                                 |
+| 7    | Material — текстовые поля и обвязка форм               | ⬜     |              |              |                                 |
+| 8    | Material — выбор                                       | ⬜     |              |              |                                 |
+| 9    | Material — Select и Autocomplete                       | ⬜     |              |              |                                 |
+| 10   | Material — Data display I                              | ⬜     |              |              |                                 |
+| 11   | Material — Data display II                             | ⬜     |              |              |                                 |
+| 12   | Material — Feedback                                    | ⬜     |              |              |                                 |
+| 13   | Material — Surfaces                                    | ⬜     |              |              |                                 |
+| 14   | Material — Navigation I                                | ⬜     |              |              |                                 |
+| 15   | Material — Navigation II                               | ⬜     |              |              |                                 |
+| 16   | Material — Layout                                      | ⬜     |              |              |                                 |
+| 17   | Material — Utils                                       | ⬜     |              |              |                                 |
+| 18   | Angular Router (`/router`)                             | ⬜     |              |              |                                 |
+| 19   | Lab (требует подтверждения)                            | ⬜     |              |              |                                 |
+| 20   | Data Grid — ядро                                       | ⬜     |              |              |                                 |
+| 21   | Data Grid — страницы функций                           | ⬜     |              |              |                                 |
+| 22   | Pickers — даты                                         | ⬜     |              |              |                                 |
+| 23   | Pickers — время, дата-время, гайды                     | ⬜     |              |              |                                 |
+| 24   | Страница Forms и полная демо-форма                     | ⬜     |              |              |                                 |
+| 25   | Charts — типы графиков                                 | ⬜     |              |              |                                 |
+| 26   | Charts — композиция и функции                          | ⬜     |              |              |                                 |
+| 27   | Tree View                                              | ⬜     |              |              |                                 |
+| 28   | Scheduler (experimental)                               | ⬜     |              |              |                                 |
+| 29   | Chat (experimental)                                    | ⬜     |              |              |                                 |
+| 30   | Сквозное качество (SSR, a11y, бандл)                   | ⬜     |              |              |                                 |
+| 31   | Релиз 1.0.0                                            | ⬜     |              |              |                                 |
+
+## Активные гейты `npm run verify`
+
+- [x] format:check · lint · spell · typecheck · knip · test:coverage · test · build · check:package (этап 0)
+- [ ] test:browser (появится с первым `*.browser.spec.ts`, этап 1–2)
+- [ ] test:schematics · check:props · check:catalog (этап 3)
+- [ ] build:docs · test:e2e (этап 4)
+- [ ] test:ng-add (этап 6)
+
+## Предварительные и сквозные задачи
+
+### Этап 0 — Bootstrap
+
+- [x] 0.1 Workspace `ng new --create-application=false`
+- [x] 0.2 `git init -b main`
+- [x] 0.3 Библиотека `ng generate library ngx-mui-material --prefix=mui`, пример удалён
+- [x] 0.4 `package.json` библиотеки: метаданные, peers, optional peers, `exports`
+- [x] 0.5 Корневые зависимости (см. решение D1: runtime-зависимости ставятся при первом использовании)
+- [x] 0.6 `tsconfig.json` (strict, `paths` на исходники, `jsx: react-jsx`)
+- [x] 0.7 Тест-таргет, coverage-гейт 90 %, конфигурация `browser`, первый TDD-цикл (`VERSION`)
+- [x] 0.8 ESLint (`ng add angular-eslint`, flat config `eslint.config.mjs`)
+- [x] 0.9 Prettier, EditorConfig
+- [x] 0.10 cspell (EN+RU), knip, lefthook, commitlint, publint, attw
+- [x] 0.11 `.gitignore`
+- [x] 0.12 README, CLAUDE, CONTRIBUTING, CHANGELOG, LICENSE, SECURITY, PLAN, ROADMAP, ADR 0001, CHECKLIST
+- [x] 0.13 Скиллы, `.claude/launch.json`, `.vscode`
+- [x] 0.14 GitHub Actions (`ci.yml`: quality, unit, build; `codeql.yml`), dependabot, шаблоны PR/issue. Вопрос про `gh repo create` — Q8
+- [x] 0.15 `npm run verify` зелёный
+
+### Этап 1 — Спайки
+
+- [ ] S1 Собственные props MUI через TS compiler API → ADR 0007
+- [ ] S2 Нативные события через хост, `MuiDomAttributes` → ADR 0002
+- [ ] S3 Сбор детей родителем (Tabs, FormControlLabel) → ADR 0004
+- [ ] S4 Контролы форм: `MuiFormControlBinding` + `FormValueControl` → ADR 0005
+- [ ] S5 NG-DOC + interop + MUI, пререндер с `provideReactInteropServer` → ADR 0003, 0006
+- [ ] S6 i18n NG-DOC (EN/RU) → ADR 0008
+- [ ] S7 Композиция Charts в SVG → ADR 0009
+- [ ] S8 DataGrid: jsdom vs chromium, `apiRef` → ADR 0010
+- [ ] S9 Table/List с `display: contents` и a11y → дополнение ADR 0004
+- [ ] S10 `ng add` из tarball → ADR 0011
+- [ ] 1.2 ADR 0002–0011 записаны, PLAN §1.3–1.10 обновлён при отклонениях
+- [ ] 1.3 Pitfalls в CLAUDE.md
+- [ ] 1.4 `spikes/` и временные проекты удалены
+
+### Этап 2 — Core
+
+- [ ] `provideMui`, `withMuiTheme`, `withCssBaseline`, `withStyledEngine`, порядок провайдеров
+- [ ] `provideMuiScope`
+- [ ] `injectMuiTheme`, `muiMediaQuery`, `injectColorScheme`
+- [ ] `MuiProps`, `MuiDomAttributes` (`MUI_DOM_ATTRIBUTES`)
+- [ ] `ɵinjectChildCollector` / `ɵcollectableChild`
+- [ ] `ɵoutputValue`
+- [ ] `MuiFormControlBinding`, `provideMuiValueHost`, `injectMuiFieldState`, `withMuiFormErrors`
+- [ ] Entry point `ngx-mui-material/testing`: `provideMuiTesting()`
+- [ ] `test/contract.ts`, `test/forms-contract.ts`, `test/render.ts`
+- [ ] TSDoc, CHANGELOG
+
+### Этап 3 — Dev-схематики и проверки
+
+- [ ] 3.1 Коллекция `tools/schematics`, регистрация в `angular.json`
+- [ ] 3.2 `naming.cjs` + тесты таблицы R1–R5
+- [ ] 3.3 `props.cjs` + тесты
+- [ ] 3.4 Схематик `entry-point`
+- [ ] 3.5 Схематик `wrapper` (`--spec-only`, `--form-control`, `--collector`, `--collected-by`)
+- [ ] 3.6 Схематик `docs-page`
+- [ ] 3.7 `check-props.mjs`
+- [ ] 3.8 `check-catalog.mjs`
+- [ ] 3.9 CI: `test:schematics`, `check:props`, `check:catalog`
+
+### Этап 4 — Документация
+
+- [ ] 4.1 `ng generate application docs` + `ng add @ng-doc/add`
+- [ ] 4.2 SSR/prerender (S5), сборки EN/RU и переключатель языка (S6)
+- [ ] 4.3 Shell: навбар, поиск, тема NG-DOC ↔ MUI, футер
+- [ ] 4.4 `catalog.ts` со всеми записями + тест
+- [ ] 4.5 Лендинг и галерея `/components`
+- [ ] 4.5a Галерея на `mui-text-field` (фильтр) — этап 7
+- [ ] 4.5b Карточки галереи на `mui-card` — этап 13
+- [ ] 4.6 `/preview/:id` + `docs-previews.mjs`, заглушки planned
+- [ ] 4.7 Гайды-скелеты EN+RU (см. «Страницы документации»)
+- [ ] 4.8 Категории навигации
+- [ ] 4.9 E2E: pages, a11y, i18n, search
+- [ ] 4.10 `.claude/launch.json`, CI job `docs`, `docs.yml`
+
+### Этап 6 — `ng add`
+
+- [ ] 6.1 `projects/ngx-mui-material/schematics` (`collection.json`, `ng-add`, `schema.json`, `versions.ts`)
+- [ ] 6.2 `build:schematics`, поля `schematics`/`ng-add` в `package.json`
+- [ ] 6.3 `tools/ng-add-smoke.mjs`
+- [ ] 6.4 CI job `ng-add`, `test:ng-add` в verify
+- [ ] 6.5 Гайд Installation, README quick start через `ng add`
+- [ ] Опция `packages`: `x-data-grid` (этап 20) · `x-date-pickers` + `dateAdapter` (22) · `x-charts` (25) · `x-tree-view` (27) · `x-scheduler` (28) · `x-chat` (29) · `lab` (19, если подтверждён)
+
+### Этап 18 — Router
+
+- [ ] `MuiRouterLink` (`muiRouterLink`) + `muiRouterLinkActive`
+- [ ] Поддержка на: button, link, list-item-button, menu-item, tab, bottom-navigation-action, fab, icon-button, card-action-area, pagination-item
+- [ ] Гайд Router links, демо в Breadcrumbs, Tabs, List, BottomNavigation
+
+### Этап 24 — Страница Forms
+
+- [ ] 24.1 `FakeRegistrationApi` + тесты
+- [ ] 24.2 `registration-fields.ts`: опции, сообщения EN/RU, валидаторы + тесты
+- [ ] 24.3 Три реализации (Signal / Reactive / template-driven) + панель управления
+- [ ] 24.4 Сценарии 1–14
+- [ ] 24.5 Сводка ошибок, `focusFirstInvalid`
+- [ ] 24.6 EN/RU, превью, запись каталога `forms`
+- [ ] 24.7 `forms.e2e.ts`
+- [ ] 24.8 Проверка «каждый контрол в главном демо» в `check:catalog`
+
+### Этап 30 — Сквозное качество
+
+- [ ] 30.1 SSR (по ADR 0006), SSR формы
+- [ ] 30.2 a11y по всем страницам
+- [ ] 30.3 Бандл и tree-shaking
+- [ ] 30.4 Compat-матрица, Supported platforms, `test:ng-add` на 22 и latest
+- [ ] 30.5 Гайды без заглушек, FAQ
+
+### Этап 31 — Релиз 1.0.0
+
+- [ ] verify · версия · CHANGELOG · `test:ng-add` + ручной smoke CSR/SSR · `chore(release): 1.0.0`
+- [ ] Разрешение пользователя → tag `v1.0.0` → push → publish → деплой docs
+
+## Компоненты
+
+### Этап 5 — Material — Inputs: кнопки (`ngx-mui-material/material`)
+
+| Экспорт              | Страница                 | Селектор                  | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| -------------------- | ------------------------ | ------------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiButton            | `button`                 | `mui-button`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiIconButton        | `button`                 | `mui-icon-button`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiButtonBase        | `button`                 | `mui-button-base`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiButtonGroup       | `button-group`           | `mui-button-group`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFab               | `floating-action-button` | `mui-fab`                 | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiToggleButton      | `toggle-button`          | `mui-toggle-button`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiToggleButtonGroup | `toggle-button`          | `mui-toggle-button-group` | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 7 — Material — Inputs: текстовые поля (`ngx-mui-material/material`)
+
+| Экспорт             | Страница            | Селектор                | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------- | ------------------- | ----------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiTextField        | `text-field`        | `mui-text-field`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFormControl      | `text-field`        | `mui-form-control`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFormHelperText   | `text-field`        | `mui-form-helper-text`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiInputLabel       | `text-field`        | `mui-input-label`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiInputAdornment   | `text-field`        | `mui-input-adornment`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiInputBase        | `text-field`        | `mui-input-base`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiInput            | `text-field`        | `mui-input`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFilledInput      | `text-field`        | `mui-filled-input`      | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiOutlinedInput    | `text-field`        | `mui-outlined-input`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTextareaAutosize | `textarea-autosize` | `mui-textarea-autosize` | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiNumberField ?    | `number-field`      | `mui-number-field`      | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 8 — Material — Inputs: выбор (`ngx-mui-material/material`)
+
+| Экспорт             | Страница      | Селектор                 | Children | Spec | Wrapper | Props | Контрол      | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------- | ------------- | ------------------------ | -------- | ---- | ------- | ----- | ------------ | ------- | --- | --- | ----- | ------- | ------- |
+| MuiCheckbox         | `checkbox`    | `mui-checkbox`           | ⬜       | ⬜   | ⬜      | ⬜    | `checked` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFormControlLabel | `checkbox`    | `mui-form-control-label` | ⬜       | ⬜   | ⬜      | ⬜    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFormGroup        | `checkbox`    | `mui-form-group`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiRadio            | `radio-group` | `mui-radio`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiRadioGroup       | `radio-group` | `mui-radio-group`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜   | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFormLabel        | `radio-group` | `mui-form-label`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSwitch           | `switch`      | `mui-switch`             | ⬜       | ⬜   | ⬜      | ⬜    | `checked` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSlider           | `slider`      | `mui-slider`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜   | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiRating           | `rating`      | `mui-rating`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜   | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 9 — Material — Inputs: Select и Autocomplete (`ngx-mui-material/material`)
+
+| Экспорт                                | Страница        | Селектор            | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| -------------------------------------- | --------------- | ------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiSelect                              | `select`        | `mui-select`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiNativeSelect                        | `select`        | `mui-native-select` | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMenuItem                            | `select`        | `mui-menu-item`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| createFilterOptions (re-export)        | `autocomplete`  | ➖                  | ➖       | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Transfer List (рецепт своего контрола) | `transfer-list` | ➖                  | ➖       | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 10 — Material — Data display I (`ngx-mui-material/material`)
+
+| Экспорт                  | Страница         | Селектор           | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------------ | ---------------- | ------------------ | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiAvatar                | `avatar`         | `mui-avatar`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAvatarGroup           | `avatar`         | `mui-avatar-group` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiBadge                 | `badge`          | `mui-badge`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChip                  | `chip`           | `mui-chip`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDivider               | `divider`        | `mui-divider`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiIcon                  | `icons`          | `mui-icon`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSvgIcon               | `icons`          | `mui-svg-icon`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiIcon (Material Icons) | `material-icons` | ➖                 | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTooltip               | `tooltip`        | `mui-tooltip`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTypography            | `typography`     | `mui-typography`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 11 — Material — Data display II (`ngx-mui-material/material`)
+
+| Экспорт            | Страница | Селектор               | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------ | -------- | ---------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiList            | `list`   | `mui-list`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiListItem        | `list`   | `mui-list-item`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiListItemButton  | `list`   | `mui-list-item-button` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiListItemIcon    | `list`   | `mui-list-item-icon`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiListItemAvatar  | `list`   | `mui-list-item-avatar` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiListItemText    | `list`   | `mui-list-item-text`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiListSubheader   | `list`   | `mui-list-subheader`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTable           | `table`  | `mui-table`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTableContainer  | `table`  | `mui-table-container`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTableHead       | `table`  | `mui-table-head`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTableBody       | `table`  | `mui-table-body`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTableFooter     | `table`  | `mui-table-footer`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTableRow        | `table`  | `mui-table-row`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTableCell       | `table`  | `mui-table-cell`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTablePagination | `table`  | `mui-table-pagination` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTableSortLabel  | `table`  | `mui-table-sort-label` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 12 — Material — Feedback (`ngx-mui-material/material`)
+
+| Экспорт              | Страница   | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| -------------------- | ---------- | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiAlert             | `alert`    | `mui-alert`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAlertTitle        | `alert`    | `mui-alert-title`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiBackdrop          | `backdrop` | `mui-backdrop`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDialog            | `dialog`   | `mui-dialog`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDialogTitle       | `dialog`   | `mui-dialog-title`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDialogContent     | `dialog`   | `mui-dialog-content`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDialogContentText | `dialog`   | `mui-dialog-content-text` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDialogActions     | `dialog`   | `mui-dialog-actions`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCircularProgress  | `progress` | `mui-circular-progress`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiLinearProgress    | `progress` | `mui-linear-progress`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSkeleton          | `skeleton` | `mui-skeleton`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSnackbar          | `snackbar` | `mui-snackbar`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSnackbarContent   | `snackbar` | `mui-snackbar-content`    | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 13 — Material — Surfaces (`ngx-mui-material/material`)
+
+| Экспорт             | Страница    | Селектор                | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------- | ----------- | ----------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiAccordion        | `accordion` | `mui-accordion`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAccordionSummary | `accordion` | `mui-accordion-summary` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAccordionDetails | `accordion` | `mui-accordion-details` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAccordionActions | `accordion` | `mui-accordion-actions` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAppBar           | `app-bar`   | `mui-app-bar`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiToolbar          | `app-bar`   | `mui-toolbar`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCard             | `card`      | `mui-card`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCardHeader       | `card`      | `mui-card-header`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCardMedia        | `card`      | `mui-card-media`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCardContent      | `card`      | `mui-card-content`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCardActions      | `card`      | `mui-card-actions`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCardActionArea   | `card`      | `mui-card-action-area`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPaper            | `paper`     | `mui-paper`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 14 — Material — Navigation I (`ngx-mui-material/material`)
+
+| Экспорт                   | Страница            | Селектор                       | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------------- | ------------------- | ------------------------------ | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiBottomNavigation       | `bottom-navigation` | `mui-bottom-navigation`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiBottomNavigationAction | `bottom-navigation` | `mui-bottom-navigation-action` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiBreadcrumbs            | `breadcrumbs`       | `mui-breadcrumbs`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiLink                   | `link`              | `mui-link`                     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPagination             | `pagination`        | `mui-pagination`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPaginationItem         | `pagination`        | `mui-pagination-item`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDrawer                 | `drawer`            | `mui-drawer`                   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSwipeableDrawer        | `drawer`            | `mui-swipeable-drawer`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 15 — Material — Navigation II (`ngx-mui-material/material`)
+
+| Экспорт            | Страница     | Селектор                | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------ | ------------ | ----------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiMenu            | `menu`       | `mui-menu`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMenuList        | `menu`       | `mui-menu-list`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMenubar ?       | `menubar`    | `mui-menubar`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTabs            | `tabs`       | `mui-tabs`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTab             | `tabs`       | `mui-tab`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTabScrollButton | `tabs`       | `mui-tab-scroll-button` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStepper         | `stepper`    | `mui-stepper`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStep            | `stepper`    | `mui-step`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStepLabel       | `stepper`    | `mui-step-label`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStepButton      | `stepper`    | `mui-step-button`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStepContent     | `stepper`    | `mui-step-content`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStepConnector   | `stepper`    | `mui-step-connector`    | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStepIcon        | `stepper`    | `mui-step-icon`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMobileStepper   | `stepper`    | `mui-mobile-stepper`    | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSpeedDial       | `speed-dial` | `mui-speed-dial`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSpeedDialAction | `speed-dial` | `mui-speed-dial-action` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSpeedDialIcon   | `speed-dial` | `mui-speed-dial-icon`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 16 — Material — Layout (`ngx-mui-material/material`)
+
+| Экспорт             | Страница     | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ------------------- | ------------ | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiBox              | `box`        | `mui-box`                 | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiContainer        | `container`  | `mui-container`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiGrid             | `grid`       | `mui-grid`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStack            | `stack`      | `mui-stack`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiImageList        | `image-list` | `mui-image-list`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiImageListItem    | `image-list` | `mui-image-list-item`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiImageListItemBar | `image-list` | `mui-image-list-item-bar` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 17 — Material — Utils (`ngx-mui-material/material`)
+
+| Экспорт              | Страница              | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| -------------------- | --------------------- | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiClickAwayListener | `click-away-listener` | `mui-click-away-listener` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCssBaseline       | `css-baseline`        | `mui-css-baseline`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiScopedCssBaseline | `css-baseline`        | `mui-scoped-css-baseline` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiGlobalStyles      | `css-baseline`        | `mui-global-styles`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiModal             | `modal`               | `mui-modal`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiNoSsr             | `no-ssr`              | `mui-no-ssr`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPopover           | `popover`             | `mui-popover`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPopper            | `popper`              | `mui-popper`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPortal            | `portal`              | `mui-portal`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiCollapse          | `transitions`         | `mui-collapse`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFade              | `transitions`         | `mui-fade`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiGrow              | `transitions`         | `mui-grow`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSlide             | `transitions`         | `mui-slide`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiZoom              | `transitions`         | `mui-zoom`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| muiMediaQuery()      | `use-media-query`     | ➖                        | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| injectColorScheme()  | `dark-mode`           | ➖                        | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 19 — Lab (требует подтверждения) (`ngx-mui-material/lab`)
+
+| Экспорт                    | Страница   | Селектор                        | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| -------------------------- | ---------- | ------------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiMasonry                 | `masonry`  | `mui-masonry`                   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimeline                | `timeline` | `mui-timeline`                  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimelineItem            | `timeline` | `mui-timeline-item`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimelineSeparator       | `timeline` | `mui-timeline-separator`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimelineConnector       | `timeline` | `mui-timeline-connector`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimelineContent         | `timeline` | `mui-timeline-content`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimelineDot             | `timeline` | `mui-timeline-dot`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimelineOppositeContent | `timeline` | `mui-timeline-opposite-content` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTabContext              | `lab-tabs` | `mui-tab-context`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTabList                 | `lab-tabs` | `mui-tab-list`                  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTabPanel                | `lab-tabs` | `mui-tab-panel`                 | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 20 — Data Grid — ядро (`ngx-mui-material/x-data-grid`)
+
+| Экспорт                     | Страница            | Селектор                    | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| --------------------------- | ------------------- | --------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiDataGrid                 | `data-grid`         | `mui-data-grid`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| muiGridCell (directive)     | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| muiGridEditCell (directive) | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| muiGridHeader (directive)   | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| injectGridApiRef()          | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiToolbar                  | `data-grid-toolbar` | `mui-toolbar`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiToolbarButton            | `data-grid-toolbar` | `mui-toolbar-button`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiColumnsPanelTrigger      | `data-grid-toolbar` | `mui-columns-panel-trigger` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFilterPanelTrigger       | `data-grid-toolbar` | `mui-filter-panel-trigger`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiExportCsv                | `data-grid-toolbar` | `mui-export-csv`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiExportPrint              | `data-grid-toolbar` | `mui-export-print`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiQuickFilter              | `data-grid-toolbar` | `mui-quick-filter`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiQuickFilterControl       | `data-grid-toolbar` | `mui-quick-filter-control`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiQuickFilterClear         | `data-grid-toolbar` | `mui-quick-filter-clear`    | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiQuickFilterTrigger       | `data-grid-toolbar` | `mui-quick-filter-trigger`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 22 — Date and Time Pickers — даты (`ngx-mui-material/x-date-pickers`)
+
+| Экспорт                 | Страница                  | Селектор                    | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ----------------------- | ------------------------- | --------------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
+| withDatePickers()       | `date-pickers-quickstart` | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiLocalizationProvider | `date-pickers-quickstart` | `mui-localization-provider` | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDatePicker           | `date-components`         | `mui-date-picker`           | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDesktopDatePicker    | `date-components`         | `mui-desktop-date-picker`   | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMobileDatePicker     | `date-components`         | `mui-mobile-date-picker`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStaticDatePicker     | `date-components`         | `mui-static-date-picker`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDateCalendar         | `date-components`         | `mui-date-calendar`         | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMonthCalendar        | `date-components`         | `mui-month-calendar`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiYearCalendar         | `date-components`         | `mui-year-calendar`         | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPickersDay           | `date-components`         | `mui-pickers-day`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDateField            | `date-fields`             | `mui-date-field`            | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 23 — Date and Time Pickers — время и дата-время (`ngx-mui-material/x-date-pickers`)
+
+| Экспорт                     | Страница               | Селектор                          | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| --------------------------- | ---------------------- | --------------------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiTimePicker               | `time-components`      | `mui-time-picker`                 | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDesktopTimePicker        | `time-components`      | `mui-desktop-time-picker`         | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMobileTimePicker         | `time-components`      | `mui-mobile-time-picker`          | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStaticTimePicker         | `time-components`      | `mui-static-time-picker`          | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimeClock                | `time-components`      | `mui-time-clock`                  | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDigitalClock             | `time-components`      | `mui-digital-clock`               | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMultiSectionDigitalClock | `time-components`      | `mui-multi-section-digital-clock` | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDateTimePicker           | `date-time-components` | `mui-date-time-picker`            | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDesktopDateTimePicker    | `date-time-components` | `mui-desktop-date-time-picker`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMobileDateTimePicker     | `date-time-components` | `mui-mobile-date-time-picker`     | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiStaticDateTimePicker     | `date-time-components` | `mui-static-date-time-picker`     | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimeField                | `date-fields`          | `mui-time-field`                  | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiDateTimeField            | `date-fields`          | `mui-date-time-field`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 25 — Charts — типы графиков (`ngx-mui-material/x-charts`)
+
+| Экспорт               | Страница             | Селектор                   | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| --------------------- | -------------------- | -------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiBarChart           | `bars`               | `mui-bar-chart`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiLineChart          | `lines`              | `mui-line-chart`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPieChart           | `pie`                | `mui-pie-chart`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiScatterChart       | `scatter`            | `mui-scatter-chart`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiSparkLineChart     | `sparkline`          | `mui-spark-line-chart`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiGauge              | `gauge`              | `mui-gauge`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiGaugeContainer     | `gauge`              | `mui-gauge-container`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiRadarChart         | `radar`              | `mui-radar-chart`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiRadialBarChart ?   | `radial`             | `mui-radial-bar-chart`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiRadialLineChart ?  | `radial`             | `mui-radial-line-chart`    | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsDataProvider | `charts-composition` | `mui-charts-data-provider` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 26 — Charts — композиция (состав по ADR 0009) (`ngx-mui-material/x-charts`)
+
+| Экспорт                | Страница             | Селектор                    | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ---------------------- | -------------------- | --------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiChartContainer      | `charts-composition` | `mui-chart-container`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsSurface       | `charts-composition` | `mui-charts-surface`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiBarPlot             | `charts-composition` | `mui-bar-plot`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiLinePlot            | `charts-composition` | `mui-line-plot`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiAreaPlot            | `charts-composition` | `mui-area-plot`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiMarkPlot            | `charts-composition` | `mui-mark-plot`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiScatterPlot         | `charts-composition` | `mui-scatter-plot`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiPiePlot             | `charts-composition` | `mui-pie-plot`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsXAxis         | `charts-composition` | `mui-charts-x-axis`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsYAxis         | `charts-composition` | `mui-charts-y-axis`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsGrid          | `charts-composition` | `mui-charts-grid`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsLegend        | `charts-composition` | `mui-charts-legend`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsTooltip       | `charts-composition` | `mui-charts-tooltip`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsReferenceLine | `charts-composition` | `mui-charts-reference-line` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsAxisHighlight | `charts-composition` | `mui-charts-axis-highlight` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiChartsClipPath      | `charts-composition` | `mui-charts-clip-path`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 27 — Tree View (`ngx-mui-material/x-tree-view`)
+
+| Экспорт                | Страница           | Селектор               | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| ---------------------- | ------------------ | ---------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiSimpleTreeView      | `simple-tree-view` | `mui-simple-tree-view` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTreeItem            | `simple-tree-view` | `mui-tree-item`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiRichTreeView        | `rich-tree-view`   | `mui-rich-tree-view`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| injectTreeViewApiRef() | `rich-tree-view`   | ➖                     | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 28 — Scheduler (experimental) (`ngx-mui-material/x-scheduler`)
+
+| Экспорт               | Страница         | Селектор             | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| --------------------- | ---------------- | -------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiEventCalendar      | `event-calendar` | `mui-event-calendar` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| (+ по инвентаризации) | `event-calendar` | ➖                   | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+### Этап 29 — Chat (experimental) (`ngx-mui-material/x-chat`)
+
+| Экспорт               | Страница   | Селектор       | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
+| --------------------- | ---------- | -------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
+| MuiChatBox            | `chat-box` | `mui-chat-box` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| (+ по инвентаризации) | `chat-box` | ➖             | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+
+## Страницы документации
+
+### Гайды
+
+- [ ] Getting started: Installation · Usage · Supported platforms
+- [ ] Customization: Theming · Dark mode · `sx` and `className` · Styled engine and CSP · Icons
+- [ ] Integration: Events and two-way binding · Content and slots · Passing any prop · Router links · Server rendering · Testing
+- [ ] FAQ · Roadmap · Changelog
+- [ ] Лендинг `/` · Галерея `/components` · Material Icons (поиск)
+
+### Integration → Forms (этапы 7 → 24)
+
+- [ ] Гайд v1 (разделы 1–7, этап 7)
+- [ ] 1 Значение без форм · 2 Signal Forms · 3 Reactive Forms · 4 Template-driven
+- [ ] 5 Сообщения об ошибках · 6 Когда показывать ошибки · 7 disabled/readonly
+- [ ] 8 Асинхронная валидация · 9 Кросс-полевая · 10 Динамические поля
+- [ ] 11 Серверные ошибки · 12 Состояния отправки · 13 Фокус на невалидное · 14 Свой контрол (Transfer List)
+- [ ] Главное демо «Event registration»: Signal Forms · Reactive Forms · template-driven
+- [ ] Результаты: success · server validation error · network error · пустой submit
+
+### Data Grid (этапы 20–21)
+
+- [ ] Overview · Quickstart · Features · Demos
+- [ ] Layout
+- [ ] Columns: Definition · Dimensions · Visibility · Custom columns · Header · Menu · Autogeneration · Spanning · Groups · Recipes · Ordering (Pro-плашка) · Pinning (Pro-плашка)
+- [ ] Rows: Definition · Updates · Height · Spanning · Master detail (Pro) · Ordering (Pro) · Pinning (Pro) · Lazy loading (Pro)
+- [ ] Cells
+- [ ] Editing: Overview · Persistence · Custom edit component · Recipes
+- [ ] Sorting
+- [ ] Filtering: Overview · Quick filter · Customization · Server-side · Header filters (Pro) · Multi-filters (Pro)
+- [ ] Pagination
+- [ ] Selection: Row selection · Cell selection (Premium)
+- [ ] Export (CSV, Print; Excel — Premium) · Copy and paste · Virtualization · Accessibility · Localization · Scrolling · List view (Pro) · Server-side data
+- [ ] Components: Usage · Toolbar · Export · Quick Filter · Prompt Field · Formula Bar
+- [ ] Customization: Styling basics · Styling recipes · Overlays · Custom subcomponents
+- [ ] Resources: API object · Events · State · Performance
+- [ ] Плашки Pro/Premium: Tree data · Row grouping · Aggregation · Pivoting · Formulas · Undo-redo · Charts integration · AI Assistant
+- [ ] Сверка с текущей навигацией MUI X в начале этапа 21
+
+### Date and Time Pickers (этапы 22–23)
+
+- [ ] Overview · Quickstart · Base concepts
+- [ ] Date components · Time components · Date Time components · Field components
+- [ ] Плашки Pro: Date Range · Time Range · Date Time Range
+- [ ] Validation · Components lifecycle · Shortcuts · Accessibility
+- [ ] Localization: Translated components · Date format and localization · UTC and timezones · Calendar systems
+- [ ] Customization: Custom subcomponents · Custom layout · Custom field · Custom opening button · Customization playground
+
+### Charts (этапы 25–26)
+
+- [ ] Overview · Quickstart · Examples
+- [ ] Bars · Lines · Pie · Scatter · Sparkline · Gauge · Radar · Radial
+- [ ] Плашки Pro/Premium: Heatmap · Funnel · Sankey · Candlestick · Export · Zoom and pan
+- [ ] Accessibility · Animation · Axes · Brush · Custom components · Composition · Dataset · Highlighting · Label · Legend · Localization · Performance · Stacking · Styling · Radial axes · References · Toolbar · Tooltip · CSP · Data Grid integration
+
+### Tree View (этап 27)
+
+- [ ] Overview · Quickstart
+- [ ] Simple Tree View: Items · Selection · Expansion · Customization · Focus
+- [ ] Rich Tree View: Items · Selection · Expansion · Customization · Focus · Label editing
+- [ ] Плашки Pro: Virtualization · Lazy loading · Ordering
+- [ ] Accessibility · Item customization
+
+### Scheduler (этап 28)
+
+- [ ] Overview · Quickstart · Timezones · Accessibility
+- [ ] Event Calendar: Events · Resources · Navigation · Drag interactions · Editing · Views · Responsiveness · Preferences · Localization
+- [ ] Event dialog
+- [ ] Плашки Premium: Recurring events · Lazy loading · Event Timeline
+
+### Chat (этап 29)
+
+- [ ] Инвентаризация компонентов (all-components + экспорты пакета)
+- [ ] Overview · Quickstart · Components · Accessibility
+- [ ] ChatBox · Backend Connection · Error Handling
+- [ ] Customization: Overview · Look & Feel · Structure
+- [ ] Advanced: Building Blocks · Display · Behavior · Multi-conversation · AI and agents
+- [ ] Reference: Hooks · Selectors · Events & Callbacks · Performance
+
+## Открытые вопросы и решения
+
+| #   | Дата       | Вопрос                                                                                                     | Решение                                                                                                                                                                    |
+| --- | ---------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | 2026-11-28 | Платформа документации                                                                                     | NG-DOC (ответ пользователя)                                                                                                                                                |
+| Q2  | 2026-11-28 | Структура пакетов                                                                                          | Один пакет + entry points (ответ пользователя)                                                                                                                             |
+| Q3  | 2026-11-28 | MUI X Pro/Premium                                                                                          | Сначала Community, Pro/Premium после 1.0 (ответ пользователя)                                                                                                              |
+| Q4  | 2026-11-28 | Языки docs                                                                                                 | EN + RU (ответ пользователя)                                                                                                                                               |
+| Q5  | 2026-11-28 | Установка                                                                                                  | `ng add` + ручная (запрос пользователя)                                                                                                                                    |
+| Q6  | 2026-11-28 | Формы                                                                                                      | Host-директивы в самих контролах, страница Forms с полной формой (запрос пользователя); ADR 0005                                                                           |
+| Q7  | открыт     | Нужен ли entry point `lab` (`@mui/lab`, prerelease)                                                        | спросить до этапа 19                                                                                                                                                       |
+| Q8  | открыт     | Создать GitHub-репозиторий `mokeev1995/ngx-mui-material`                                                   | спросить на шаге 0.14                                                                                                                                                      |
+| Q9  | открыт     | Бэклог: CDK harnesses, сервисы Dialog/Snackbar, `ng update`, visual regression, release-please, size-limit | решает пользователь                                                                                                                                                        |
+| D1  | 2026-11-28 | Шаг 0.5: ставить runtime-зависимости сразу?                                                                | Нет (YAGNI, knip): `react`, `@mui/material`, `ngx-react-interop` и т. д. ставятся в корень при первом использовании (этап 1–2). Peers библиотеки объявлены сразу           |
+| D2  | 2026-11-28 | Один ESLint-конфиг или по проектам                                                                         | Один корневой `eslint.config.mjs` (как в interop); per-project конфиг и lint-таргет от `ng add angular-eslint` удалены, `cli.schematicCollections` = `@schematics/angular` |
+
+## После 1.0 — Pro/Premium
+
+- [ ] P0 `withMuiXLicense(key)`, опция `licenseKey` в `ng add`, секрет `MUI_X_LICENSE_KEY`
+- [ ] P1 `x-data-grid-pro`
+- [ ] P2 `x-data-grid-premium`
+- [ ] P3 `x-date-pickers-pro`
+- [ ] P4 `x-charts-pro` / premium
+- [ ] P5 `x-tree-view-pro`
+- [ ] P6 `x-scheduler-premium`
+
+## Бэклог (решает пользователь)
+
+- [ ] Angular CDK component harnesses
+- [ ] `MuiDialogService`, `MuiSnackbarService`
+- [ ] `ng update` миграции
+- [ ] Visual regression превью
+- [ ] `release-please`
+- [ ] `size-limit`, stylelint

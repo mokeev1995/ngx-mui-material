@@ -1,0 +1,24 @@
+import manifest from '../package.json';
+
+/**
+ * Guards the package layout: every entry point declared in `exports` must be importable through its
+ * public package name (resolved via tsconfig `paths`, exactly as consumers import it) and export at
+ * least one symbol.
+ */
+const entryPointLoaders: Record<string, () => Promise<Record<string, unknown>>> = {
+  '.': () => import('ngx-mui-material'),
+};
+
+describe('package entry points', () => {
+  it('declares exactly the known entry points in package.json exports', () => {
+    expect(Object.keys(manifest.exports).sort()).toEqual(Object.keys(entryPointLoaders).sort());
+  });
+
+  it.each(Object.entries(entryPointLoaders))(
+    'entry point %s exports symbols',
+    async (_name, load) => {
+      const entryPoint = await load();
+      expect(Object.keys(entryPoint).length).toBeGreaterThan(0);
+    },
+  );
+});

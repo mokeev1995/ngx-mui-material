@@ -1,0 +1,115 @@
+# CLAUDE.md
+
+Guidance for Claude Code (and humans) working in this repository.
+
+## Project
+
+`ngx-mui-material` is an npm library of Angular components that wrap **Material UI** and the **MUI X Community** packages (Data Grid, Date and Time Pickers, Charts, Tree View, Scheduler, Chat) for **zoneless, signal-based Angular (≥ 22)** with **React (≥ 19)**. Wrappers are built on [`ngx-react-interop`](https://github.com/mokeev1995/ngx-react-interop) (`../angular-react-interop` locally, `^1.0.0` on npm).
+
+- Plan and architecture: [`docs/PLAN.md`](docs/PLAN.md) (Russian). Read §1 before writing a wrapper.
+- Progress tracker: [`docs/ROADMAP.md`](docs/ROADMAP.md) (Russian). Update it at the start and the end of every task.
+- Decisions: [`docs/adr/`](docs/adr). Read the relevant ADR before changing architecture; add an ADR for every architectural decision.
+
+## Layout
+
+```
+projects/ngx-mui-material/        library (@angular/build:library; entry points = package.json "exports")
+  src/                            core: provideMui, theme, DOM attributes, form control binding, children collectors
+  material/ router/ testing/ …    secondary entry points (each: src/public-api.ts)
+  schematics/                     shipped schematics (ng add), compiled separately with tsc
+  test/                           test setup, contract helpers, package-level tests
+projects/docs/                    NG-DOC documentation app (stage 4)
+tools/schematics/                 dev-only schematics of this repo: wrapper, entry-point, docs-page (stage 3)
+tools/*.mjs                       check-props, check-catalog, docs-previews, release-notes, ng-add-smoke
+docs/                             PLAN.md, ROADMAP.md, adr/, reviews/
+.claude/skills/                   project skills (see below)
+```
+
+Imports between entry points and from docs use the package name (`ngx-mui-material/material`). Root `tsconfig.json` `paths` map these names to the sources. Do not confuse `tools/schematics` (generators for developing this repo) with `projects/ngx-mui-material/schematics` (`ng add`, shipped to users).
+
+## Commands
+
+| Task                                | Command                                                                    |
+| ----------------------------------- | -------------------------------------------------------------------------- |
+| Library unit tests (Vitest, jsdom)  | `npm run test:watch` · single run: `npm test`                              |
+| One test file                       | `npx ng test ngx-mui-material --watch=false --include='**/button.spec.ts'` |
+| Browser tests (`*.browser.spec.ts`) | `npm run test:browser`                                                     |
+| Coverage (≥ 90 % gate)              | `npm run test:coverage`                                                    |
+| Lint / format / types / spelling    | `npm run lint` · `npm run format` · `npm run typecheck` · `npm run spell`  |
+| Unused code and dependencies        | `npm run knip`                                                             |
+| Build library + package checks      | `npm run build && npm run check:package`                                   |
+| **All gates**                       | `npm run verify`                                                           |
+
+Scripts added by later stages (see PLAN §3.4): `test:schematics`, `check:props`, `check:catalog`, `build:docs`, `test:e2e`, `docs:previews`, `test:ng-add`, `start` (docs dev server).
+
+## Non-negotiable rules
+
+### Process
+
+- **TDD.** A failing test first, then the simplest code that passes, then refactor. No production code without a test that needed it. Use the `tdd` skill.
+- **Generate with the Angular CLI.** Wrappers, entry points and docs pages come from the repo schematics (`npx ng g ./tools/schematics:wrapper …`), other Angular classes from `ng g component|directive|service|class`. Edit the generated files; do not create component files by hand.
+- **Definition of done** for a wrapper (DoD-W, PLAN §4): spec green · `check:props` clean · form contract (for controls) and the control added to the Forms demo · TSDoc · docs page EN + RU · one demo per MUI section · playground · previews light/dark · catalog entry · CHANGELOG · ROADMAP.
+- Run `npm run verify` before every commit.
+- **Stages:** stage commit → review (`stage-review` skill, notes in `docs/reviews/stage-NN.md`) → fix commit. Commit without asking; **never push, create the GitHub repository or publish without the user's explicit permission.**
+
+### Principles applied here
+
+- **SRP:** a wrapper maps one MUI component. Providers, DOM attributes, the form control binding, field state and child collectors are separate units.
+- **OCP:** integrations are directives or host directives (`contributeReactProps`), never edits of every wrapper.
+- **DIP:** `MuiFormControlBinding` depends on the `MUI_VALUE_HOST` token, not on concrete components.
+- **KISS / YAGNI:** nothing beyond MUI except the Angular integrations in the plan. Install a dependency when the first code needs it.
+- **DRY:** shared core primitives, contract test helpers, one docs catalog. `tools/schematics/naming.cjs` is the only source of output names; `versions.ts` is the only source of versions for `ng add`. Reuse `ngx-react-interop`, never copy it.
+
+### Angular
+
+- Signal APIs only: `input()`, `model()`, `output()`, `viewChild()`, `contentChild(ren)()`, `inject()`, `host: {}`. ESLint bans `@Input/@Output/@ViewChild/@ContentChild/@HostBinding/@HostListener/NgZone`.
+- Zoneless: state that drives templates is signals.
+- Standalone, `ChangeDetectionStrategy.OnPush`, `@if/@for`. File names have no type suffix (`button.ts` → `MuiButton`).
+- Angular classes live in `.ts`, never `.tsx`. Build React elements with `createElement`.
+- Selectors: library `mui-` (elements, kebab-case) / `mui` (attributes, camelCase); docs `docs-`.
+- Wrapper anatomy: PLAN §1.3 rules 1–12 (host `display: contents`, all own MUI props as inputs, `MUI_DOM_ATTRIBUTES`, native DOM events via the host, `reactSlot` templates for ReactNode props).
+- Output names: PLAN §1.4 table (R1 `x` + `onXChange` → `model`; R2 value + `onChange` → `model`; R3 native names → `closed`, `opened`, `errored`, …; R4 `onFooBar` → `fooBar`).
+
+### Forms (PLAN §1.6, ADR 0005)
+
+- A control declares `hostDirectives: [MUI_DOM_ATTRIBUTES, MuiFormControlBinding]`, `providers: [provideMuiValueHost(() => Cmp)]`, the Signal Forms contract fields and uses `injectMuiFieldState`. Users write only `formControlName`, `ngModel` or `[formField]`; no `reactValueAccessor` attribute.
+- `ReactValueAccessor` from interop is **not** used as a host directive: its options are inputs only, and it always contributes `value`, overriding `[(value)]`.
+
+### React
+
+- Function components and hooks only; Rules of Hooks; StrictMode-safe effects. `.tsx` only for internal React helpers.
+
+### SSR
+
+- No `window`/`document` at module top level; DOM through `inject(DOCUMENT)`. Follow the SSR rules of `ngx-react-interop` (its CLAUDE.md, ADR 0013).
+
+## Testing notes
+
+- `IS_REACT_ACT_ENVIRONMENT` is set in `projects/ngx-mui-material/test/setup.ts`.
+- Contract helpers (stage 2): `describeWrapperContract`, `describeFormControlContract`, `renderWrapper`; flush Angular and React together with `flushReact` from `ngx-react-interop/testing`; `provideMuiTesting()` turns off transitions and ripples.
+- Layout-dependent behavior (virtualization, positioning, drag) goes to `*.browser.spec.ts` (Chromium).
+- MUI animates colors: wrap computed-style assertions in `waitFor`.
+
+## Pitfalls
+
+_Filled in from the stage 1 spikes._
+
+## Docs
+
+NG-DOC app in `projects/docs` (stage 4). Pages in English (`index.md`) and Russian (`index.ru.md`), one demo per section of the MUI page, demo texts through `t()`, previews via `npm run docs:previews`, every page registered in `catalog.ts`. Write texts in your own words and link to MUI. Use the `write-docs` skill.
+
+## Commits
+
+Conventional Commits with the scopes from `commitlint.config.mjs` (`repo, core, forms, material, lab, router, testing, ng-add, data-grid, date-pickers, charts, tree-view, scheduler, chat, docs, schematics, tools, ci, deps, release, adr`). Examples: `feat(material): add Button and IconButton wrappers`, `fix(material): address stage 5 review`, `docs(adr): record forms decision`. End commit messages with the `Co-Authored-By` trailer.
+
+## Skills
+
+`tdd`, `create-wrapper`, `create-form-control`, `write-docs`, `verify`, `stage-review`, `track-roadmap`, `release`, `upgrade-deps` (in `.claude/skills/`).
+
+## Don't
+
+- Add `@mui/*` or `@emotion/*` to the library's `dependencies` (optional peers only).
+- Publish public API without TSDoc, docs EN/RU and demos.
+- Copy MUI documentation text verbatim.
+- Push, create the GitHub repository or publish without the user's permission.
+- Change `ngx-react-interop` from this repository; interop changes go to its own repository, with the user's agreement.

@@ -1,0 +1,10 @@
+dist
+coverage
+.angular
+node_modules
+package-lock.json
+ng-doc
+.cache
+.tmp
+out-tsc
+projects/docs/public/previews

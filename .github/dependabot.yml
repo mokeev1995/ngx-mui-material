@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+      include: scope
+    groups:
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*', '@schematics/*', 'angular-eslint']
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      mui:
+        patterns: ['@mui/*', '@emotion/*']
+      tooling:
+        patterns: ['*']
+        exclude-patterns:
+          [
+            '@angular/*',
+            '@angular-devkit/*',
+            '@schematics/*',
+            'angular-eslint',
+            'react',
+            'react-dom',
+            '@types/react*',
+            '@mui/*',
+            '@emotion/*',
+          ]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

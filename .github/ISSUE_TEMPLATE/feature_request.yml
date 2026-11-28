@@ -1,0 +1,14 @@
+name: Feature request
+description: A missing MUI component, prop or Angular integration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need, and why?
+    validations:
+      required: true
+  - type: input
+    id: mui
+    attributes:
+      label: Link to the MUI documentation (if it is a MUI feature)

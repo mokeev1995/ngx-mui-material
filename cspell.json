@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en,ru",
+  "import": ["@cspell/dict-ru_ru/cspell-ext.json"],
+  "dictionaries": ["typescript", "node", "npm", "html", "css", "en_us", "ru_ru", "project-words"],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./project-words.txt",
+      "addWords": true
+    }
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "coverage",
+    ".angular",
+    "out-tsc",
+    "ng-doc",
+    ".cache",
+    ".tmp",
+    "package-lock.json",
+    "project-words.txt",
+    "projects/docs/public/previews"
+  ],
+  "ignoreRegExpList": ["/ɵ\\w+/g"]
+}
