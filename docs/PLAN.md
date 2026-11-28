@@ -571,7 +571,7 @@ ngx-mui-material/
 | Сообщения коммитов                           | commitlint (`@commitlint/config-conventional` + `scope-enum`)                                  | хук `commit-msg`, CI                 |
 | Git-хуки                                     | lefthook: `pre-commit` — prettier, eslint и cspell на staged-файлах; `commit-msg` — commitlint | `npx lefthook install` (в `prepare`) |
 
-Scopes коммитов (`scope-enum`): `repo, core, forms, material, lab, router, testing, ng-add, data-grid, date-pickers, charts, tree-view, scheduler, chat, docs, schematics, tools, ci, deps, release`.
+Scopes коммитов (`scope-enum`): `repo, core, forms, material, lab, router, testing, ng-add, data-grid, date-pickers, charts, tree-view, scheduler, chat, docs, schematics, tools, ci, deps, release, adr` (`adr` — для `docs(adr): …`).
 
 Примеры:
 
