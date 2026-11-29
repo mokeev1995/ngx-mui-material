@@ -35,6 +35,12 @@ const NATIVE_EVENTS = getNativeEventNames();
  */
 const VALUE_PROPS = ['checked', 'value', 'expanded', 'page'];
 
+/** Controlled pairs whose callback is not named `on<Prop>Change` (R1). */
+const PAIRS = Object.freeze({
+  inputValue: 'onInputChange',
+  highlightedItem: 'onHighlightChange',
+});
+
 /** Props passed by `MUI_DOM_ATTRIBUTES` instead of inputs. */
 const DOM_ATTRIBUTES = new Set(['id', 'tabIndex', 'role', 'title']);
 
@@ -103,10 +109,11 @@ function classifyProps(props) {
   const result = { inputs: [], models: [], outputs: [], excluded: [], content: false };
   const handled = new Set();
 
-  // R1: `x` + `onXChange` → model x.
+  // R1: `x` + `onXChange` (or a known irregular pair) → model x.
+  const pairedValue = new Map(Object.entries(PAIRS).map(([value, callback]) => [callback, value]));
   for (const prop of props) {
     const match = /^on([A-Z]\w*)Change$/.exec(prop.name);
-    const valueName = match?.[1] ? lowerFirst(match[1]) : undefined;
+    const valueName = pairedValue.get(prop.name) ?? (match?.[1] ? lowerFirst(match[1]) : undefined);
     const value = valueName ? byName.get(valueName) : undefined;
     if (!prop.callback || !value || value.callback) continue;
     result.models.push({
@@ -131,7 +138,7 @@ function classifyProps(props) {
       callback: 'onChange',
       map:
         params.length >= 2
-          ? 'ɵsecondArgument'
+          ? significantArgument(params)
           : valueProp.name === 'checked'
             ? 'ɵtargetChecked'
             : 'ɵtargetValue',
@@ -172,7 +179,15 @@ function classifyProps(props) {
       result.inputs.push({ name: prop.name, type: prop.type });
     }
   }
+  const members = new Set([...result.inputs, ...result.models].map((member) => member.name));
+  for (const output of result.outputs) {
+    if (members.has(output.name)) {
+      throw new Error(
+        `naming.cjs: output "${output.name}" clashes with the input of the same name (callback ${output.callback}); add it to RENAMES.`,
+      );
+    }
+  }
   return result;
 }
 
-module.exports = { RENAMES, classifyProps, outputName };
+module.exports = { PAIRS, RENAMES, classifyProps, outputName };

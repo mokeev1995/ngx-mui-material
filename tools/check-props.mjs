@@ -17,7 +17,7 @@ const BRIDGE_CALLS = { injectReactComponent: 0, injectReactProps: 0, ɵcollectab
 const SIGNAL_FACTORIES = new Set(['input', 'model', 'output']);
 
 /**
- * @typedef {{ file: string, className: string, component: string, missing: string[] }} PropsResult
+ * @typedef {{ file: string, className: string, component: string, missing: string[], problem?: string }} PropsResult
  */
 
 /**
@@ -48,7 +48,19 @@ export function checkProps({ files, tsconfig }) {
     for (const node of source.statements) {
       if (!ts.isClassDeclaration(node) || !node.name) continue;
       const bridge = findBridgeComponent(node);
-      if (!bridge) continue;
+      if (!bridge) {
+        if (isComponent(node) && !hasTag(node, 'muiNotWrapper')) {
+          results.push({
+            file,
+            className: node.name.text,
+            component: '?',
+            missing: [],
+            problem:
+              'no injectReactComponent / injectReactProps / ɵcollectableChild call as a property initializer; tag the class @muiNotWrapper if it is not a wrapper',
+          });
+        }
+        continue;
+      }
       const propsType = propsTypeOf(checker, bridge);
       if (!propsType) continue;
       const own = ownPropsOfType(checker, propsType, domHandlers);
@@ -69,6 +81,24 @@ export function checkProps({ files, tsconfig }) {
     }
   }
   return results;
+}
+
+/** @param {ts.ClassDeclaration} node */
+function isComponent(node) {
+  return (ts.getDecorators(node) ?? []).some(
+    (decorator) =>
+      ts.isCallExpression(decorator.expression) &&
+      ts.isIdentifier(decorator.expression.expression) &&
+      decorator.expression.expression.text === 'Component',
+  );
+}
+
+/**
+ * @param {ts.ClassDeclaration} node
+ * @param {string} name
+ */
+function hasTag(node, name) {
+  return ts.getJSDocTags(node).some((tag) => tag.tagName.text === name);
 }
 
 /**
@@ -177,21 +207,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     files: libraryFiles(root),
     tsconfig: path.join(root, 'projects/ngx-mui-material/tsconfig.lib.json'),
   });
-  const failing = results.filter((result) => result.missing.length > 0);
+  const failing = results.filter((result) => result.missing.length > 0 || result.problem);
   const report = [
     '# MUI prop coverage',
     '',
     '| Wrapper | Component | Missing props |',
     '| --- | --- | --- |',
-    ...results.map((r) => `| ${r.className} | ${r.component} | ${r.missing.join(', ') || '—'} |`),
+    ...results.map(
+      (r) => `| ${r.className} | ${r.component} | ${r.problem ?? (r.missing.join(', ') || '—')} |`,
+    ),
     '',
   ].join('\n');
   mkdirSync(path.join(root, 'dist/reports'), { recursive: true });
   writeFileSync(path.join(root, 'dist/reports/api-coverage.md'), report);
-  console.log(`check:props: ${results.length} wrapper(s), ${failing.length} with missing props.`);
+  console.log(`check:props: ${results.length} wrapper(s), ${failing.length} failing.`);
   for (const result of failing) {
     console.error(
-      `${path.relative(root, result.file)}: ${result.className} (${result.component}) misses ${result.missing.join(', ')}`,
+      `${path.relative(root, result.file)}: ${result.className} (${result.component}) ${result.problem ?? `misses ${result.missing.join(', ')}`}`,
     );
   }
   process.exit(failing.length > 0 ? 1 : 0);

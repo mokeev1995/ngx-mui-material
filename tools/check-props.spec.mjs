@@ -31,6 +31,15 @@ async function fixtures() {
         ' * MUI `Chip`.',
         ' * MUI `Chip`.\n *\n * @muiExclude variant — styled by the theme only',
       ),
+    'unrecognized.ts': complete.replace(
+      /readonly react = injectReactComponent\(Chip/,
+      'readonly react = Math.random() > 2 ? null : injectReactComponent(Chip',
+    ),
+    'not-a-wrapper.ts':
+      "import { ChangeDetectionStrategy, Component } from '@angular/core';\n" +
+      '/**\n * A plain component.\n *\n * @muiNotWrapper\n */\n' +
+      "@Component({ selector: 'mui-plain', template: '', changeDetection: ChangeDetectionStrategy.OnPush })\n" +
+      'export class MuiPlain {}\n',
     'aliased.ts': complete.replace(
       variantLine,
       "  readonly chipVariant = input<ChipProps['variant']>(undefined, { alias: 'variant' });\n",
@@ -75,6 +84,17 @@ describe('checkProps', () => {
 
   it('accepts props excluded with @muiExclude', () => {
     expect(result('excluded.ts').missing).toEqual([]);
+  });
+
+  it('reports a component whose bridge call it cannot find', () => {
+    expect(result('unrecognized.ts')).toMatchObject({
+      className: 'MuiChip',
+      problem: expect.stringMatching(/no injectReactComponent/),
+    });
+  });
+
+  it('skips components tagged @muiNotWrapper', () => {
+    expect(result('not-a-wrapper.ts')).toBeUndefined();
   });
 
   it('matches inputs by their public (aliased) name', () => {

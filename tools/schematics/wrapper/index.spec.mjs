@@ -115,6 +115,25 @@ describe('wrapper schematic: wrapper', () => {
     expect(wrapper).toContain('error: this.field.error()');
   });
 
+  it('form controls pass form props only when MUI has them, and keep the others out of React', async () => {
+    const wrapper = (
+      await generate({ name: 'slider', react: 'Slider', formControl: 'value' })
+    ).readText(`${DIR}/slider/slider.ts`);
+    expect(wrapper).toContain('readonly required = input(false);');
+    expect(wrapper).not.toContain('required: this.field.required()');
+    expect(wrapper).toContain('disabled: this.field.disabled()');
+    expect(wrapper).toMatch(/exclude: \[[^\]]*'required'/);
+  });
+
+  it('appends the export on its own line when public-api.ts has no trailing newline', async () => {
+    const tree = new HostTree();
+    tree.create(`${DIR}/public-api.ts`, "export { MuiChip } from './chip/chip';");
+    const result = await generate({ name: 'button', react: 'Button' }, tree);
+    expect(result.readText(`${DIR}/public-api.ts`)).toBe(
+      "export { MuiChip } from './chip/chip';\nexport { MuiButton } from './button/button';\n",
+    );
+  });
+
   it('collecting parents provide a collector; collected children register with it', async () => {
     let tree = await generate({ name: 'tabs', react: 'Tabs', collector: true });
     tree = await generate({ name: 'tab', react: 'Tab', collectedBy: 'tabs' }, tree);
@@ -133,13 +152,14 @@ describe('wrapper schematic: generated code type-checks against MUI', () => {
   const out = path.join(root, '.tmp/wrapper-schematic');
   afterAll(() => rmSync(out, { recursive: true, force: true }));
 
-  it('Button, Slider, Dialog, TextField (form control), Tabs + Tab (collector)', async () => {
+  it('Button, Slider, Dialog, TextField and Rating (form controls), Tabs + Tab (collector)', async () => {
     let tree = workspace();
     for (const options of [
       { name: 'button', react: 'Button' },
       { name: 'slider', react: 'Slider' },
       { name: 'dialog', react: 'Dialog' },
       { name: 'text-field', react: 'TextField', formControl: 'value' },
+      { name: 'rating', react: 'Rating', formControl: 'value' },
       { name: 'tabs', react: 'Tabs', collector: true },
       { name: 'tab', react: 'Tab', collectedBy: 'tabs' },
     ]) {

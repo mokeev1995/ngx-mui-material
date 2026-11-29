@@ -118,6 +118,52 @@ describe('classifyProps', () => {
     expect(result.outputs).toEqual([]);
   });
 
+  it('R2: onChange(value, context) (MUI X pickers) emits the first argument', () => {
+    const result = classifyProps([
+      { name: 'value', type: 'Date', callback: null, domHandler: false, optional: true },
+      {
+        name: 'onChange',
+        type: '(value, context) => void',
+        callback: { params: ['value', 'context'] },
+        domHandler: true,
+        optional: true,
+      },
+    ]);
+    expect(result.models).toEqual([
+      { name: 'value', type: 'Date', callback: 'onChange', map: null },
+    ]);
+  });
+
+  it('R1: known pairs with irregular names (Autocomplete inputValue/onInputChange)', () => {
+    const autocomplete = classifyProps(
+      listOwnProps({
+        module: '@mui/material/Autocomplete',
+        type: 'AutocompleteProps<unknown, boolean, boolean, boolean>',
+      }),
+    );
+    expect(find(autocomplete.models, 'inputValue')).toMatchObject({
+      callback: 'onInputChange',
+      map: 'ɵsecondArgument',
+    });
+    expect(find(autocomplete.outputs, 'inputChange')).toBeUndefined();
+    expect(find(autocomplete.models, 'value')).toMatchObject({ callback: 'onChange' });
+  });
+
+  it('fails when an output name clashes with an input, so RENAMES gets an entry', () => {
+    expect(() =>
+      classifyProps([
+        { name: 'expand', type: 'boolean', callback: null, domHandler: false, optional: true },
+        {
+          name: 'onExpand',
+          type: '(event) => void',
+          callback: { params: ['event', 'value'] },
+          domHandler: false,
+          optional: true,
+        },
+      ]),
+    ).toThrow(/output "expand" clashes with the input of the same name/);
+  });
+
   it('callbacks without parameters become void outputs', () => {
     const dialog = classify('@mui/material/Dialog', 'DialogProps');
     expect(find(dialog.outputs, 'transitionEnter')).toMatchObject({ arity: 0, map: null });

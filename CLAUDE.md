@@ -29,16 +29,20 @@ Imports between entry points and from docs use the package name (`ngx-mui-materi
 
 ## Commands
 
-| Task                                | Command                                                                    |
-| ----------------------------------- | -------------------------------------------------------------------------- |
-| Library unit tests (Vitest, jsdom)  | `npm run test:watch` · single run: `npm test`                              |
-| One test file                       | `npx ng test ngx-mui-material --watch=false --include='**/button.spec.ts'` |
-| Browser tests (`*.browser.spec.ts`) | `npm run test:browser`                                                     |
-| Coverage (≥ 90 % gate)              | `npm run test:coverage`                                                    |
-| Lint / format / types / spelling    | `npm run lint` · `npm run format` · `npm run typecheck` · `npm run spell`  |
-| Unused code and dependencies        | `npm run knip`                                                             |
-| Build library + package checks      | `npm run build && npm run check:package`                                   |
-| **All gates**                       | `npm run verify`                                                           |
+| Task                                | Command                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Library unit tests (Vitest, jsdom)  | `npm run test:watch` · single run: `npm test`                                                                                   |
+| One test file                       | `npx ng test ngx-mui-material --watch=false --include='**/button.spec.ts'`                                                      |
+| Browser tests (`*.browser.spec.ts`) | `npm run test:browser`                                                                                                          |
+| Coverage (≥ 90 % gate)              | `npm run test:coverage`                                                                                                         |
+| Lint / format / types / spelling    | `npm run lint` · `npm run format` · `npm run typecheck` · `npm run spell`                                                       |
+| Unused code and dependencies        | `npm run knip`                                                                                                                  |
+| Build library + package checks      | `npm run build && npm run check:package`                                                                                        |
+| Tools tests (schematics, checks)    | `npm run test:tools`                                                                                                            |
+| MUI prop coverage of wrappers       | `npm run check:props` (report: `dist/reports/api-coverage.md`)                                                                  |
+| Generate a wrapper (spec first)     | `npx ng g ./tools/schematics:wrapper <name> --entry=material --react=<Export> --spec-only`, then the same without `--spec-only` |
+| Add an entry point                  | `npx ng g ./tools/schematics:entry-point <name> --peer=@mui/<package>` (red until its first wrapper)                            |
+| **All gates**                       | `npm run verify`                                                                                                                |
 
 Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill). **The first version must be published by the user by hand: remind them at the end of every stage until ROADMAP task NPM1 is done.**
 

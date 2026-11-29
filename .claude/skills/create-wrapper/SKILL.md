@@ -20,6 +20,10 @@ Read PLAN §1.3 (anatomy), §1.4 (output names), §1.5 (children) first. Control
 7. **Bookkeeping.** Catalog `status: 'stable'` (or `experimental`), ROADMAP row ✅, CHANGELOG _Unreleased → Added_.
 8. `npm run verify`.
 
+## New entry point
+
+`npx ng g ./tools/schematics:entry-point <name> --peer=@mui/<package>` creates an empty public API: `test/entry-points.spec.ts` (every entry point exports something) stays red until the first wrapper of the entry point is generated. Generate the entry point and its first wrapper in the same task.
+
 ## Reminders
 
 - Inputs use MUI names and types (`ChipProps['variant']`); `sx`, `className`, `slots`, `slotProps` are inputs; `class` on the host does nothing (`display: contents`).

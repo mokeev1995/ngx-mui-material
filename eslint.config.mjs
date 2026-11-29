@@ -55,12 +55,7 @@ const restrictImports = (...patterns) => [
 ];
 
 const librarySources = ['projects/ngx-mui-material/**/*.ts', 'projects/ngx-mui-material/**/*.tsx'];
-const libraryTests = [
-  '**/*.spec.ts',
-  '**/*.spec.tsx',
-  'projects/ngx-mui-material/test/**',
-  'projects/ngx-mui-material/testing/**',
-];
+const libraryTests = ['**/*.spec.ts', '**/*.spec.tsx', 'projects/ngx-mui-material/test/**'];
 
 export default defineConfig([
   {
@@ -116,8 +111,14 @@ export default defineConfig([
   },
   {
     files: librarySources,
-    ignores: libraryTests,
+    ignores: [...libraryTests, 'projects/ngx-mui-material/testing/**'],
     rules: { 'no-restricted-imports': restrictImports('testing', 'relative') },
+  },
+  {
+    // The testing entry point may use the others by package name, never by relative path.
+    files: ['projects/ngx-mui-material/testing/**/*.ts'],
+    ignores: libraryTests,
+    rules: { 'no-restricted-imports': restrictImports('relative') },
   },
   {
     files: ['projects/ngx-mui-material/src/**/*.ts', 'projects/ngx-mui-material/src/**/*.tsx'],

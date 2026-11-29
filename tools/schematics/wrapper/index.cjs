@@ -71,7 +71,8 @@ function wrapper(options) {
     const line = `export { ${o.className} } from './${o.name}/${o.name}';\n`;
     const current = tree.exists(api) ? tree.readText(api) : '';
     if (!current.includes(line)) {
-      if (tree.exists(api)) tree.overwrite(api, current + line);
+      const separator = current === '' || current.endsWith('\n') ? '' : '\n';
+      if (tree.exists(api)) tree.overwrite(api, current + separator + line);
       else tree.create(api, line);
     }
     return tree;
@@ -158,7 +159,10 @@ function source(o, c) {
       exclude.push(name);
     }
     for (const [name, init] of Object.entries(FORM_DEFAULTS)) {
-      if (!declared.has(name) && name !== 'name') members.push(`  readonly ${name} = ${init};`);
+      if (declared.has(name) || name === 'name') continue;
+      // Part of the form contract, but not a prop of this MUI component: keep it out of React.
+      members.push(`  readonly ${name} = ${init};`);
+      exclude.push(name);
     }
     members.push(
       '  readonly touch = output();',
@@ -168,8 +172,8 @@ function source(o, c) {
     outputs.push("      touch: 'onBlur',");
     const own = new Set([...c.inputs, ...c.models].map((prop) => prop.name));
     const fieldProps = [
-      'disabled: this.field.disabled(),',
-      'required: this.field.required(),',
+      ...(own.has('disabled') ? ['disabled: this.field.disabled(),'] : []),
+      ...(own.has('required') ? ['required: this.field.required(),'] : []),
       ...(own.has('error') ? ['error: this.field.error(),'] : []),
       ...(own.has('helperText') ? ['helperText: this.field.helperText(),'] : []),
     ];
