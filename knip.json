@@ -11,5 +11,6 @@
     "projects/docs/vite.config.mjs",
     "projects/docs/e2e/*.ts"
   ],
-  "project": ["projects/**/*.{ts,tsx}", "tools/**/*.{mjs,cjs}"]
+  "project": ["projects/**/*.{ts,tsx}", "tools/**/*.{mjs,cjs}"],
+  "ignoreDependencies": ["@ng-doc/generated"]
 }
