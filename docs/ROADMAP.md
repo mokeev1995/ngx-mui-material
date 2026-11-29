@@ -10,40 +10,40 @@
 
 ## Сводка этапов
 
-| Этап | Название                                               | Статус | Коммит этапа | Коммит ревью                                      | Ревью                           |
-| ---- | ------------------------------------------------------ | ------ | ------------ | ------------------------------------------------- | ------------------------------- |
-| 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`    | `fix(repo): address stage 0 review`               | [stage-00](reviews/stage-00.md) |
-| 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`                | [stage-01](reviews/stage-01.md) |
-| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`    | `fix(core): address stage 2 review`               | [stage-02](reviews/stage-02.md) |
-| 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ✅     | `7d8589d`    | `fix(schematics): address stage 3 review`         | [stage-03](reviews/stage-03.md) |
-| 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`    | `fix(docs): address stage 4 review`               | [stage-04](reviews/stage-04.md) |
-| 5    | Material — кнопки                                      | ✅     | `d4ad408`    | `fix(material): address stage 5 review`           | [stage-05](reviews/stage-05.md) |
-| 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`             | [stage-06](reviews/stage-06.md) |
-| 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`           | [stage-07](reviews/stage-07.md) |
-| 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`           | [stage-08](reviews/stage-08.md) |
-| 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review` | [stage-09](reviews/stage-09.md) |
-| 10   | Material — Data display I                              | ✅     | `c811271`    | `fix(material): address stage 10 review`          | [stage-10](reviews/stage-10.md) |
-| 11   | Material — Data display II                             | ⬜     |              |                                                   |                                 |
-| 12   | Material — Feedback                                    | ⬜     |              |                                                   |                                 |
-| 13   | Material — Surfaces                                    | ⬜     |              |                                                   |                                 |
-| 14   | Material — Navigation I                                | ⬜     |              |                                                   |                                 |
-| 15   | Material — Navigation II                               | ⬜     |              |                                                   |                                 |
-| 16   | Material — Layout                                      | ⬜     |              |                                                   |                                 |
-| 17   | Material — Utils                                       | ⬜     |              |                                                   |                                 |
-| 18   | Angular Router (`/router`)                             | ⬜     |              |                                                   |                                 |
-| 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                   |                                 |
-| 20   | Data Grid — ядро                                       | ⬜     |              |                                                   |                                 |
-| 21   | Data Grid — страницы функций                           | ⬜     |              |                                                   |                                 |
-| 22   | Pickers — даты                                         | ⬜     |              |                                                   |                                 |
-| 23   | Pickers — время, дата-время, гайды                     | ⬜     |              |                                                   |                                 |
-| 24   | Страница Forms и полная демо-форма                     | ⬜     |              |                                                   |                                 |
-| 25   | Charts — типы графиков                                 | ⬜     |              |                                                   |                                 |
-| 26   | Charts — композиция и функции                          | ⬜     |              |                                                   |                                 |
-| 27   | Tree View                                              | ⬜     |              |                                                   |                                 |
-| 28   | Scheduler (experimental)                               | ⬜     |              |                                                   |                                 |
-| 29   | Chat (experimental)                                    | ⬜     |              |                                                   |                                 |
-| 30   | Сквозное качество (SSR, a11y, бандл)                   | ⬜     |              |                                                   |                                 |
-| 31   | Релиз 1.0.0                                            | ⬜     |              |                                                   |                                 |
+| Этап | Название                                               | Статус | Коммит этапа | Коммит ревью                                       | Ревью                           |
+| ---- | ------------------------------------------------------ | ------ | ------------ | -------------------------------------------------- | ------------------------------- |
+| 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`    | `fix(repo): address stage 0 review`                | [stage-00](reviews/stage-00.md) |
+| 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`                 | [stage-01](reviews/stage-01.md) |
+| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`    | `fix(core): address stage 2 review`                | [stage-02](reviews/stage-02.md) |
+| 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ✅     | `7d8589d`    | `fix(schematics): address stage 3 review`          | [stage-03](reviews/stage-03.md) |
+| 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`    | `fix(docs): address stage 4 review`                | [stage-04](reviews/stage-04.md) |
+| 5    | Material — кнопки                                      | ✅     | `d4ad408`    | `fix(material): address stage 5 review`            | [stage-05](reviews/stage-05.md) |
+| 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`              | [stage-06](reviews/stage-06.md) |
+| 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`            | [stage-07](reviews/stage-07.md) |
+| 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`            | [stage-08](reviews/stage-08.md) |
+| 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review`  | [stage-09](reviews/stage-09.md) |
+| 10   | Material — Data display I                              | ✅     | `c811271`    | `56bbe70` `fix(material): address stage 10 review` | [stage-10](reviews/stage-10.md) |
+| 11   | Material — Data display II                             | ⬜     |              |                                                    |                                 |
+| 12   | Material — Feedback                                    | ⬜     |              |                                                    |                                 |
+| 13   | Material — Surfaces                                    | ⬜     |              |                                                    |                                 |
+| 14   | Material — Navigation I                                | ⬜     |              |                                                    |                                 |
+| 15   | Material — Navigation II                               | ⬜     |              |                                                    |                                 |
+| 16   | Material — Layout                                      | ⬜     |              |                                                    |                                 |
+| 17   | Material — Utils                                       | ⬜     |              |                                                    |                                 |
+| 18   | Angular Router (`/router`)                             | ⬜     |              |                                                    |                                 |
+| 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                    |                                 |
+| 20   | Data Grid — ядро                                       | ⬜     |              |                                                    |                                 |
+| 21   | Data Grid — страницы функций                           | ⬜     |              |                                                    |                                 |
+| 22   | Pickers — даты                                         | ⬜     |              |                                                    |                                 |
+| 23   | Pickers — время, дата-время, гайды                     | ⬜     |              |                                                    |                                 |
+| 24   | Страница Forms и полная демо-форма                     | ⬜     |              |                                                    |                                 |
+| 25   | Charts — типы графиков                                 | ⬜     |              |                                                    |                                 |
+| 26   | Charts — композиция и функции                          | ⬜     |              |                                                    |                                 |
+| 27   | Tree View                                              | ⬜     |              |                                                    |                                 |
+| 28   | Scheduler (experimental)                               | ⬜     |              |                                                    |                                 |
+| 29   | Chat (experimental)                                    | ⬜     |              |                                                    |                                 |
+| 30   | Сквозное качество (SSR, a11y, бандл)                   | ⬜     |              |                                                    |                                 |
+| 31   | Релиз 1.0.0                                            | ⬜     |              |                                                    |                                 |
 
 ## Активные гейты `npm run verify`
 
