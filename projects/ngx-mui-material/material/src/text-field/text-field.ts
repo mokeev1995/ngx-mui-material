@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  contentChildren,
+  inject,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import type { ReactNode } from 'react';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { type TextFieldProps } from '@mui/material/TextField';
@@ -18,7 +26,8 @@ import {
 } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 import { TextFieldWithAdornments, splitInputAttributes } from '../internal/text-input';
-import { SELECT_COLLECTOR } from '../select/select';
+import { SELECT_COLLECTOR } from '../internal/select-collector';
+import { MuiMenuItem } from '../menu-item/menu-item';
 
 /**
  * MUI `TextField`, a form control: bind `[(value)]`, `formControlName`, `ngModel` or `[formField]`.
@@ -128,6 +137,7 @@ export class MuiTextField implements FormValueControl<string> {
   private readonly field = injectMuiFieldState(this);
   private readonly attributes = inject(MuiDomAttributes, { self: true });
   private readonly collector = ɵinjectCollector(SELECT_COLLECTOR);
+  private readonly items = contentChildren(MuiMenuItem, { descendants: true });
 
   readonly react = injectReactComponent(TextFieldWithAdornments, {
     exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors'],
@@ -141,7 +151,12 @@ export class MuiTextField implements FormValueControl<string> {
       const slotInput = slotProps?.input;
       return {
         id,
-        children: this.select() ? ɵrenderCollected(this.collector) : undefined,
+        children: this.select()
+          ? ɵrenderCollected(
+              this.collector,
+              this.items().map((item) => item.child),
+            )
+          : undefined,
         name: this.name() || undefined,
         disabled: this.field.disabled(),
         required: this.field.required(),

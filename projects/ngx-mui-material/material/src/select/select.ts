@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   type InputSignal,
+  contentChildren,
   inject,
   input,
   model,
@@ -16,17 +17,15 @@ import {
   MuiFormControlBinding,
   injectMuiFieldState,
   provideMuiValueHost,
-  ɵcreateCollector,
   ɵinjectCollector,
   ɵprovideCollector,
   ɵrenderCollected,
 } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
+import { SELECT_COLLECTOR } from '../internal/select-collector';
+import { MuiMenuItem } from '../menu-item/menu-item';
 import { SelectWithItems } from '../internal/select-items';
 import { splitInputAttributes } from '../internal/text-input';
-
-/** Children of `mui-select` register with this collector (ADR 0004). */
-export const SELECT_COLLECTOR = ɵcreateCollector('select');
 
 /**
  * MUI `Select`, a form control: bind `[(value)]`, `formControlName`, `ngModel` or `[formField]`.
@@ -169,6 +168,7 @@ export class MuiSelect implements FormValueControl<unknown> {
 
   private readonly attributes = inject(MuiDomAttributes, { self: true });
   private readonly collector = ɵinjectCollector(SELECT_COLLECTOR);
+  private readonly items = contentChildren(MuiMenuItem, { descendants: true });
 
   readonly react = injectReactComponent(SelectWithItems, {
     exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors'],
@@ -184,6 +184,8 @@ export class MuiSelect implements FormValueControl<unknown> {
     props: () => {
       const { id, native } = splitInputAttributes(this.attributes.attributes());
       return {
+        // MUI throws when `multiple` has a non-array value (the model's default is '').
+        ...(this.multiple() && !Array.isArray(this.value()) ? { value: [] } : {}),
         name: this.name() || undefined,
         // `undefined`, not `false`: MUI then takes the state of a surrounding `FormControl`.
         disabled: this.field.disabled() || undefined,
@@ -192,7 +194,10 @@ export class MuiSelect implements FormValueControl<unknown> {
         readOnly: this.readOnly() || this.field.readonly() || undefined,
         inputProps: { ...this.inputProps(), ...native },
         SelectDisplayProps: { ...this.SelectDisplayProps(), ...(id ? { id } : {}) },
-        children: ɵrenderCollected(this.collector),
+        children: ɵrenderCollected(
+          this.collector,
+          this.items().map((item) => item.child),
+        ),
       };
     },
   });

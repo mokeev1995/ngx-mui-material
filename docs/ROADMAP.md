@@ -281,7 +281,7 @@
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для `select` и `autocomplete`
 - [ ] Отложено: Select — Grouping (`ListSubheader`) и Customization (этапы 11, 13); Autocomplete — Fixed options, Checkboxes, Search as you type с подсветкой, Virtualization, Country select, Custom filter, Hint
 - [ ] Отложено: Transfer List — после `List` (этап 11)
-- [ ] Отложено: текст выбранного пункта обновляется только при создании пункта (динамический текст — через `renderValue`)
+- [ ] Отложено: текст выбранного пункта читается один раз после первого рендера в браузере: динамический текст — через `renderValue`, а при SSR поле Select до гидратации показывает пустой текст (ревью этапа 9, №2)
 - [ ] Отложено: добавить контролы в главное демо Forms (этап 24)
 
 ### Этап 10 — Material — Data display I (`ngx-mui-material/material`)

@@ -92,7 +92,30 @@ describeFormControlContract<Value>({
   hasError: (el) => el.querySelector('.MuiInputBase-root')!.classList.contains('Mui-error'),
 });
 
+@Component({
+  imports: [MuiNativeSelect],
+  template: `<mui-native-select [(value)]="value" [options]="options" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Numeric {
+  readonly value = signal<string | number>(1);
+  readonly options: MuiNativeOption[] = [
+    { value: 1, label: 'One' },
+    { value: 2, label: 'Two' },
+  ];
+}
+
 describe('MuiNativeSelect', () => {
+  it('gives back the number of a numeric option, not its text', async () => {
+    const { el, host } = await renderHost(Numeric);
+    await flush();
+    const target = select(el);
+    target.value = '2';
+    target.dispatchEvent(new Event('change', { bubbles: true }));
+    await flush();
+    expect(host.value()).toBe(2);
+  });
+
   it('renders one <option> per entry of options, with its label and disabled state', async () => {
     const { el } = await renderHost(Plain);
     await flush();

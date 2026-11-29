@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormField, form, required } from '@angular/forms/signals';
+import MenuList from '@mui/material/MenuList';
+import { createElement } from 'react';
 import { flush } from '../../../test/act';
 import { describeFormControlContract } from '../../../test/forms-contract';
 import { describeWrapperContract } from '../../../test/contract';
@@ -141,7 +143,64 @@ class WithDisabledItem {
   readonly value = signal('a');
 }
 
+@Component({
+  imports: [MuiSelect, MuiMenuItem],
+  template: `<mui-select [(value)]="value">
+    <mui-menu-item value="a">Alpha</mui-menu-item>
+    @if (show()) {
+      <mui-menu-item value="b">Beta</mui-menu-item>
+    }
+    <mui-menu-item value="c">Gamma</mui-menu-item>
+  </mui-select>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Conditional {
+  readonly value = signal('a');
+  readonly show = signal(false);
+}
+
+@Component({
+  imports: [MuiSelect, MuiMenuItem],
+  template: `<mui-select [multiple]="true">
+    <mui-menu-item value="a">Alpha</mui-menu-item>
+  </mui-select>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class MultipleUnbound {}
+
+@Component({
+  imports: [MuiSelect, MuiMenuItem],
+  template: `<mui-select [(value)]="value" [MenuProps]="menuProps">
+    <mui-menu-item value="a">Alpha</mui-menu-item>
+  </mui-select>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class CustomList {
+  readonly value = signal('a');
+  readonly menuProps = {
+    slots: {
+      list: (props: object) => createElement(MenuList, { ...props, className: 'custom-list' }),
+    },
+  };
+}
+
 describe('MuiSelect', () => {
+  it('keeps a MenuProps list slot of the user and still shows the item text', async () => {
+    const { el } = await renderHost(CustomList);
+    await flush();
+    combobox(el).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+    await flush();
+    expect(document.body.querySelector('.custom-list')).not.toBeNull();
+    expect(options()[0]!.textContent).toBe('Alpha');
+  });
+
+  it('renders a multiple select that has no value bound', async () => {
+    const { el } = await renderHost(MultipleUnbound);
+    await flush();
+    // MUI shows a zero-width space for an empty value.
+    expect(combobox(el).textContent?.replace(/\u200b/g, '')).toBe('');
+  });
+
   afterEach(() => {
     document.body.querySelectorAll('.MuiPopover-root').forEach((node) => node.remove());
   });
@@ -199,5 +258,14 @@ describe('MuiSelect', () => {
     options()[1]!.click();
     await flush();
     expect(host.value()).toBe('a');
+  });
+
+  it('keeps the template order of a menu item that appears later', async () => {
+    const { el, host } = await renderHost(Conditional);
+    host.show.set(true);
+    await flush();
+    combobox(el).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+    await flush();
+    expect(options().map((option) => option.textContent)).toEqual(['Alpha', 'Beta', 'Gamma']);
   });
 });

@@ -154,7 +154,14 @@ export class MuiNativeSelect implements FormValueControl<string | number> {
   readonly react = injectReactComponent(NativeSelect, {
     exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors'],
     outputs: {
-      valueChange: { prop: 'onChange', map: ɵtargetValue },
+      valueChange: {
+        prop: 'onChange',
+        // The DOM gives a string: return the option's own value (it may be a number).
+        map: (event: { target: { value: string } }) => {
+          const text = ɵtargetValue(event);
+          return this.options().find((option) => String(option.value) === text)?.value ?? text;
+        },
+      },
       touch: 'onBlur',
     },
     props: () => ({

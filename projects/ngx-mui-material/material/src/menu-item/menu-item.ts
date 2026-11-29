@@ -14,7 +14,7 @@ import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem';
 import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
 import { createElement } from 'react';
 import { MenuItemContent } from '../internal/select-items';
-import { SELECT_COLLECTOR } from '../select/select';
+import { SELECT_COLLECTOR } from '../internal/select-collector';
 
 /**
  * MUI `MenuItem`: an option of `mui-select`. Its text is the projected content; `value` is what the

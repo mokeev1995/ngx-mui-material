@@ -35,19 +35,35 @@ export function MenuItemContent({ template, label }: MenuItemContentProps): Reac
   return inSelect && !inMenu ? label : createElement(AngularTemplate, { template });
 }
 
-/** The `MenuList` of the select's menu, telling its items that they are in the menu. */
-const MenuListInMenu = (props: object): ReactNode =>
-  createElement(InMenu.Provider, { value: true }, createElement(MenuList, props));
+/** Wrappers by list component: one stable component per list, or React would remount the list. */
+const listsInMenu = new WeakMap<ComponentType<never>, ComponentType<object>>();
+
+/** The list of the select's menu (`MenuList` or the user's own), telling its items they are in the menu. */
+function listInMenu(
+  list: ComponentType<never> = MenuList as ComponentType<never>,
+): ComponentType<object> {
+  let wrapped = listsInMenu.get(list);
+  if (!wrapped) {
+    const List = list as ComponentType<object>;
+    wrapped = (props: object): ReactNode =>
+      createElement(InMenu.Provider, { value: true }, createElement(List, props));
+    listsInMenu.set(list, wrapped);
+  }
+  return wrapped;
+}
 
 /**
  * Props for a `Select` (or a `TextField` in `select` mode) whose menu lists items that tell where
  * they are rendered, see {@link MenuItemContent}.
  */
 export function withItemsInMenu<P extends { MenuProps?: unknown }>(props: P): P {
-  const menuProps = props.MenuProps as { slots?: object } | undefined;
+  const menuProps = props.MenuProps as { slots?: { list?: ComponentType<never> } } | undefined;
   return {
     ...props,
-    MenuProps: { ...menuProps, slots: { ...menuProps?.slots, list: MenuListInMenu } },
+    MenuProps: {
+      ...menuProps,
+      slots: { ...menuProps?.slots, list: listInMenu(menuProps?.slots?.list) },
+    },
   };
 }
 

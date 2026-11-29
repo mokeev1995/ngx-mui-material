@@ -37,7 +37,8 @@ type Props = AutocompleteProps<unknown, boolean, boolean, boolean>;
  * error and its message, `required`, `disabled` and `readonly` follow the form, and the control is
  * touched on blur. `id`, `aria-*` and `tabindex` of the host go to the native `<input>`. Each option
  * renders through an `<ng-template #option let-option>` in the content, or `renderOption`; the text
- * typed in the input arrives as `(inputChange)`.
+ * typed in the input arrives as `(inputChange)`. With your own `renderInput`, you place the form's
+ * state and the host's attributes on that input yourself.
  *
  * @see https://mui.com/material-ui/react-autocomplete/
  *
@@ -187,8 +188,11 @@ export class MuiAutocomplete implements FormValueControl<unknown> {
   readonly inputChange = output<{ value: string; reason: AutocompleteInputChangeReason }>();
   /** MUI `onClose`. */
   readonly closed = output<Parameters<NonNullable<Props['onClose']>>[1]>();
-  /** MUI `onHighlightChange`. */
-  readonly highlightChange = output<Parameters<NonNullable<Props['onHighlightChange']>>[1]>();
+  /** MUI `onHighlightChange`: the highlighted option (`null` when none) and why it changed. */
+  readonly highlightChange = output<{
+    option: unknown;
+    reason: Parameters<NonNullable<Props['onHighlightChange']>>[2];
+  }>();
   /** MUI `onOpen`. */
   readonly opened = output<Parameters<NonNullable<Props['onOpen']>>[0]>();
 
@@ -235,7 +239,7 @@ export class MuiAutocomplete implements FormValueControl<unknown> {
       closed: { prop: 'onClose', map: (_event: unknown, reason: unknown) => reason },
       highlightChange: {
         prop: 'onHighlightChange',
-        map: (_event: unknown, _option: unknown, reason: unknown) => reason,
+        map: (_event: unknown, option: unknown, reason: unknown) => ({ option, reason }),
       },
       opened: 'onOpen',
       touch: 'onBlur',

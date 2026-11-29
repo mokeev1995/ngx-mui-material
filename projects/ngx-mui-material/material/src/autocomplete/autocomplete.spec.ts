@@ -140,7 +140,31 @@ class FreeSolo {
   readonly value = signal<Value>(null);
 }
 
+@Component({
+  imports: [MuiAutocomplete],
+  template: `<mui-autocomplete
+    [options]="options"
+    [(value)]="value"
+    (highlightChange)="highlighted.set($event)"
+  />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Highlight {
+  readonly options = fruits;
+  readonly value = signal<Value>(null);
+  readonly highlighted = signal<unknown>(undefined);
+}
+
 describe('MuiAutocomplete', () => {
+  it('emits the highlighted option with the reason of highlightChange', async () => {
+    const { el, host } = await renderHost(Highlight);
+    await flush();
+    await open(el);
+    input(el).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    await flush();
+    expect(host.highlighted()).toEqual({ option: 'Alpha', reason: 'keyboard' });
+  });
+
   it('renders a labelled text field, with the helper text and the placeholder', async () => {
     const { el } = await renderHost(Multiple);
     await flush();
