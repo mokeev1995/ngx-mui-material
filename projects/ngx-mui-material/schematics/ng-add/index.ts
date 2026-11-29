@@ -1,6 +1,7 @@
 import { SchematicsException, chain, noop, type Rule, type Tree } from '@angular-devkit/schematics';
 import {
   DependencyType,
+  ExistingBehavior,
   addDependency,
   addRootProvider,
   readWorkspace,
@@ -87,7 +88,8 @@ function checkStandalone(tree: Tree, project: ProjectDefinition): void {
 function dependencies(options: Schema): Rule {
   const rules: Rule[] = [];
   const add = (name: string, version: string | undefined, type = DependencyType.Default) => {
-    if (version) rules.push(addDependency(name, version, { type, existing: 0 }));
+    if (version)
+      rules.push(addDependency(name, version, { type, existing: ExistingBehavior.Skip }));
   };
   for (const name of RUNTIME_PEERS) add(name, PEER_VERSIONS[name]);
   if (options.font === 'fontsource')

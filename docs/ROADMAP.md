@@ -18,7 +18,7 @@
 | 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ✅     | `7d8589d`    | `fix(schematics): address stage 3 review` | [stage-03](reviews/stage-03.md) |
 | 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`    | `fix(docs): address stage 4 review`       | [stage-04](reviews/stage-04.md) |
 | 5    | Material — кнопки                                      | ✅     | `d4ad408`    | `fix(material): address stage 5 review`   | [stage-05](reviews/stage-05.md) |
-| 6    | `ng add`                                               | ✅     |              |                                           |                                 |
+| 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`     | [stage-06](reviews/stage-06.md) |
 | 7    | Material — текстовые поля и обвязка форм               | ⬜     |              |                                           |                                 |
 | 8    | Material — выбор                                       | ⬜     |              |                                           |                                 |
 | 9    | Material — Select и Autocomplete                       | ⬜     |              |                                           |                                 |
