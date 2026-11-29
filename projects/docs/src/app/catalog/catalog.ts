@@ -138,14 +138,14 @@ function material(
   id: string,
   title: string,
   exports: readonly string[],
-  options: { formControl?: boolean; mui?: string } = {},
+  options: { formControl?: boolean; mui?: string; status?: CatalogStatus } = {},
 ): CatalogEntry {
   return {
     id,
     title,
     section,
     stage,
-    status: 'planned',
+    status: options.status ?? 'planned',
     exports,
     mui: options.mui ?? `${MATERIAL}react-${id}/`,
     ...(options.formControl ? { formControl: true } : {}),
@@ -186,8 +186,10 @@ export const CATALOG: readonly CatalogEntry[] = [
     ['MuiAutocomplete', 'createFilterOptions'],
     control,
   ),
-  material('inputs', 5, 'button', 'Button', ['MuiButton', 'MuiIconButton', 'MuiButtonBase']),
-  material('inputs', 5, 'button-group', 'Button Group', ['MuiButtonGroup']),
+  material('inputs', 5, 'button', 'Button', ['MuiButton', 'MuiIconButton', 'MuiButtonBase'], {
+    status: 'stable',
+  }),
+  material('inputs', 5, 'button-group', 'Button Group', ['MuiButtonGroup'], { status: 'stable' }),
   material(
     'inputs',
     8,
@@ -196,7 +198,9 @@ export const CATALOG: readonly CatalogEntry[] = [
     ['MuiCheckbox', 'MuiFormControlLabel', 'MuiFormGroup'],
     control,
   ),
-  material('inputs', 5, 'floating-action-button', 'Floating Action Button', ['MuiFab']),
+  material('inputs', 5, 'floating-action-button', 'Floating Action Button', ['MuiFab'], {
+    status: 'stable',
+  }),
   material('inputs', 7, 'number-field', 'Number Field', ['MuiNumberField'], control),
   material(
     'inputs',
@@ -245,7 +249,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     'toggle-button',
     'Toggle Button',
     ['MuiToggleButton', 'MuiToggleButtonGroup'],
-    control,
+    { ...control, status: 'stable' },
   ),
   material('inputs', 9, 'transfer-list', 'Transfer List', []),
   // Data display

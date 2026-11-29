@@ -42,7 +42,14 @@ for (const entry of CATALOG.filter((e) => e.status !== 'planned')) {
     request,
   }) => {
     const html = await (await request.get(routeOf(entry))).text();
-    expect(html).toMatch(/class="[^"]*Mui[A-Z]\w+-root/);
+    const root = /class="([^"]*Mui[A-Z]\w+-root[^"]*)"/.exec(html);
+    expect(root, 'MUI markup in the server HTML').not.toBeNull();
+    // Emotion's styles of that element are in the server HTML too (no unstyled flash, PLAN 4.11).
+    const emotionClass = root?.[1]?.split(' ').find((name) => /^(mui|css)-\w+$/.test(name));
+    expect(emotionClass, 'an Emotion class on the MUI element').toBeDefined();
+    expect(html).toContain(`<style data-emotion="`);
+    expect(html).toContain(`.${emotionClass}{`);
+
     await open(page, routeOf(entry));
     await expect(page.locator('ng-doc-demo').first()).toBeVisible();
   });

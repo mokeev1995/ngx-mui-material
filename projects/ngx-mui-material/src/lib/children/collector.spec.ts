@@ -83,7 +83,9 @@ class WrappedStep {}
         <test-wrapped-step />
       }
     </test-steps>
-    <section id="alone"><test-step label="alone" /></section>
+    <section id="alone">
+      <test-step label="alone"><em>alone body</em></test-step>
+    </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -134,6 +136,11 @@ describe('collected children', () => {
   it('mount themselves when there is no collecting parent', async () => {
     const { el } = await render();
     expect(el.querySelector('#alone li button')?.textContent).toBe(':alone');
+  });
+
+  it('render their projected content when they mount themselves', async () => {
+    const { el } = await render();
+    expect(el.querySelector('#alone li em')?.textContent).toBe('alone body');
   });
 });
 

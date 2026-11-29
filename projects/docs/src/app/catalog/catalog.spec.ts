@@ -31,8 +31,8 @@ describe('catalog', () => {
   });
 
   it('shows the planned placeholder until a page exists', () => {
-    const button = CATALOG.find((entry) => entry.id === 'button') as CatalogEntry;
-    expect(previewOf(button)).toBe('planned');
-    expect(previewOf({ ...button, status: 'stable' })).toBe('button');
+    const chip = CATALOG.find((entry) => entry.id === 'chip') as CatalogEntry;
+    expect(previewOf(chip)).toBe('planned');
+    expect(previewOf({ ...chip, status: 'stable' })).toBe('chip');
   });
 });

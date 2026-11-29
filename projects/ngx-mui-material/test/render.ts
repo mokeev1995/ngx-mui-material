@@ -70,3 +70,19 @@ export async function renderWrapper<T>(
     },
   };
 }
+
+/**
+ * Creates a host component (a spec's own template) with `provideMuiTesting()` and flushes Angular
+ * and React until nested wrappers have mounted.
+ */
+export async function renderHost<T>(
+  type: Type<T>,
+  providers: readonly (Provider | EnvironmentProviders)[] = [],
+) {
+  TestBed.configureTestingModule({
+    providers: [provideMuiTesting(), ...(providers as Provider[])],
+  });
+  const fixture = TestBed.createComponent(type);
+  await settle(4);
+  return { fixture, host: fixture.componentInstance, el: fixture.nativeElement as HTMLElement };
+}

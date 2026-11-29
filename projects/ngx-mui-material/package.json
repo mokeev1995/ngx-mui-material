@@ -60,6 +60,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts",
-    "./testing": "./testing/src/public-api.ts"
+    "./testing": "./testing/src/public-api.ts",
+    "./material": "./material/src/public-api.ts"
   }
 }

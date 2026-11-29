@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { CATALOG, routeOf } from '../src/app/catalog/catalog';
 import { expect, open, test } from './fixtures';
 
 const PAGES = [
@@ -8,15 +9,18 @@ const PAGES = [
   'customization/theming',
   'api',
   'ru/',
+  // Component pages: their live demos are checked too.
+  ...CATALOG.filter((entry) => entry.status !== 'planned').map(routeOf),
 ];
 
 for (const path of PAGES) {
   test(`${path} has no serious accessibility violations`, async ({ page }) => {
     await open(page, path);
-    // NG-DOC's own search field and code blocks have known issues outside this project.
+    // NG-DOC's own search field, code blocks and playground inputs have known issues outside this project.
     const { violations } = await new AxeBuilder({ page })
       .exclude('.ng-doc-search-field')
       .exclude('ng-doc-code')
+      .exclude('ng-doc-playground-properties')
       .analyze();
     const serious = violations
       .filter((v) => v.impact === 'critical' || v.impact === 'serious')

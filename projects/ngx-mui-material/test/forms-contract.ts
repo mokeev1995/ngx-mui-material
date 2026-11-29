@@ -1,8 +1,8 @@
 import type { Type, WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { FormControl } from '@angular/forms';
-import { provideMuiTesting } from 'ngx-mui-material/testing';
 import { flush, settle } from './act';
+import { renderHost } from './render';
 
 /**
  * Host components a control spec declares once (templates must be static under AOT). Each binds
@@ -41,11 +41,9 @@ export interface FormControlContract<V> {
 }
 
 async function render<T>(type: Type<T>) {
-  TestBed.configureTestingModule({ providers: [provideMuiTesting()] });
-  const fixture = TestBed.createComponent(type);
-  await settle(4);
+  const rendered = await renderHost(type);
   await settle();
-  return { fixture, host: fixture.componentInstance, el: fixture.nativeElement as HTMLElement };
+  return rendered;
 }
 
 /**

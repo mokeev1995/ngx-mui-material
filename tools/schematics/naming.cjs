@@ -165,8 +165,10 @@ function classifyProps(props) {
     } else if (/^default[A-Z]/.test(prop.name) && models.has(lowerFirst(prop.name.slice(7)))) {
       exclude(`uncontrolled default of the "${lowerFirst(prop.name.slice(7))}" model`);
     } else if (prop.callback && /^on[A-Z]/.test(prop.name)) {
-      if (prop.domHandler && prop.callback.params.length <= 1) {
-        exclude('native DOM event: bind (event) on the host');
+      const base = lowerFirst(prop.name.slice(2));
+      const nativeName = NATIVE_EVENTS.has(base.toLowerCase()) && !(base in RENAMES);
+      if ((prop.domHandler && prop.callback.params.length <= 1) || nativeName) {
+        exclude(`native DOM event: bind (${base.toLowerCase()}) on the host`);
       } else {
         result.outputs.push({
           name: outputName(prop.name),

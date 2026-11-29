@@ -2,7 +2,52 @@
 
 > [Material UI](https://mui.com/material-ui/) and [MUI X](https://mui.com/x/) components for **zoneless, signal-based Angular 22+** applications, built on [`ngx-react-interop`](https://github.com/mokeev1995/ngx-react-interop).
 
-> **Status: in development.** Nothing is published yet. See the [plan](docs/PLAN.md) and the [roadmap](docs/ROADMAP.md).
+> **Status: in development.** Nothing is published yet; the button components are ready. See the [plan](docs/PLAN.md) and the [roadmap](docs/ROADMAP.md).
+
+## Quick start
+
+`ng add ngx-mui-material` will set everything up (stage 6). Until then, install by hand:
+
+```bash
+npm install ngx-mui-material ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled
+npm install --save-dev @types/react @types/react-dom
+```
+
+Provide MUI once in `app.config.ts`:
+
+```ts
+import { ApplicationConfig } from '@angular/core';
+import { createTheme } from '@mui/material/styles';
+import { provideMui, withCssBaseline, withMuiTheme } from 'ngx-mui-material';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideMui(withMuiTheme(createTheme()), withCssBaseline())],
+};
+```
+
+Use the components:
+
+```ts
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { MuiButton, MuiToggleButton, MuiToggleButtonGroup } from 'ngx-mui-material/material';
+
+@Component({
+  selector: 'app-root',
+  imports: [MuiButton, MuiToggleButtonGroup, MuiToggleButton],
+  template: `
+    <mui-toggle-button-group [exclusive]="true" [(value)]="view" aria-label="View">
+      <mui-toggle-button value="list">List</mui-toggle-button>
+      <mui-toggle-button value="grid">Grid</mui-toggle-button>
+    </mui-toggle-button-group>
+    <mui-button variant="contained" (click)="save()">Save</mui-button>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class App {
+  readonly view = signal<string | null>('list');
+  save() {}
+}
+```
 
 ## Goals
 
@@ -20,7 +65,7 @@
 | -------------------------------------- | --------------- |
 | `@angular/core`                        | ≥ 22 (zoneless) |
 | `react`, `react-dom`                   | ≥ 19            |
-| `ngx-react-interop`                    | ^1.0.0          |
+| `ngx-react-interop`                    | ^1.1.1          |
 | `@mui/material`                        | ^9              |
 | `@mui/x-*` (optional, per entry point) | ^9              |
 

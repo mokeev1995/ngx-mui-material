@@ -25,10 +25,14 @@ export interface WrapperContract<T> {
   readonly noClick?: boolean;
 }
 
+type Bridge = { props?: Signal<Record<string, unknown>> } | undefined;
+
 function props(instance: unknown): Record<string, unknown> {
-  const react = (instance as { react?: { props?: Signal<Record<string, unknown>> } }).react;
-  if (!react?.props) throw new Error('The wrapper must expose its bridge as `react`.');
-  return react.props();
+  // `react` for wrappers that mount themselves, `child` for children a parent can collect.
+  const { react, child } = instance as { react?: Bridge; child?: Bridge };
+  const bridge = react?.props ?? child?.props;
+  if (!bridge) throw new Error('The wrapper must expose its bridge as `react` or `child`.');
+  return bridge();
 }
 
 function rootOf(host: HTMLElement, selector: string): HTMLElement {

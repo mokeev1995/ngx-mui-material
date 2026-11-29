@@ -124,6 +124,11 @@ Found by the stage 1 spikes (details in the ADRs):
 - Docs: `npm run typecheck` does not cover `projects/docs/src` (it imports `@ng-doc/generated`, created by the docs build); the docs build and `ng test docs` type-check it.
 - Docs: `catalog.ts` is imported by Node tools with type stripping: plain data, erasable TypeScript only, no imports. The root `package.json` is `"type": "module"` for that.
 - Docs: NG-DOC's search tokenizer is English and drops Cyrillic words (ROADMAP 4.14).
+- A collected child (ADR 0004) has no host element in the DOM: native events bound on it never fire. Parents that only count their children (button groups) do not collect; they give each child its position class (ADR 0004 addendum).
+- A `model()` takes MUI's new value at once, even with a one-way `[value]`: to refuse a change, set the model back (`group.value.set(…)`), as the toggle button "enforce value set" demo does.
+- Boolean inputs are bound as properties (`[disabled]="true"`); a bare attribute (`disabled`) is a type error (ROADMAP Q11).
+- Docs Markdown is a Nunjucks template: wrap code samples that contain `{{ … }}` in `{% raw %}…{% endraw %}`.
+- Gallery images are copied at build time: after `npm run docs:previews`, run `npm run build:docs` again before `test:e2e`.
 - Vitest in the Angular builder hides `console.log` of passing tests; print diagnostics through a failing `expect` while exploring, never commit it.
 
 ## Docs

@@ -8,6 +8,7 @@ import manifest from '../package.json';
 const entryPointLoaders: Record<string, () => Promise<Record<string, unknown>>> = {
   '.': () => import('ngx-mui-material'),
   './testing': () => import('ngx-mui-material/testing'),
+  './material': () => import('ngx-mui-material/material'),
   // <entry-point-loaders>
 };
 

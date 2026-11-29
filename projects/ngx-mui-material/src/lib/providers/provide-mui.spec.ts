@@ -42,8 +42,10 @@ function emotionStyles(): string {
     .join('\n');
 }
 
-afterEach(() => {
+afterEach(async () => {
   TestBed.resetTestingModule();
+  // React unmounts Emotion's Global styles after the reset: let it remove its own <style> first.
+  await flush();
   document.head.querySelectorAll('style[data-emotion]').forEach((style) => style.remove());
 });
 

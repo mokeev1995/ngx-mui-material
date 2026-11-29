@@ -110,7 +110,20 @@ export function ɵcollectableChild<C extends AnyComponent>(
   if (collector) {
     inject(DestroyRef).onDestroy(collector.add(child));
   } else {
-    injectReactComponent(component, options);
+    // The content sits in a template, so the host has no nodes to project: render the template.
+    const template = child.content;
+    injectReactComponent(component, {
+      ...options,
+      props: () => {
+        const own = options.props?.() ?? {};
+        const content = template?.();
+        return (
+          content
+            ? { children: createElement(AngularTemplate, { template: content }), ...own }
+            : own
+        ) as Partial<ComponentProps<C>>;
+      },
+    });
   }
   return child;
 }

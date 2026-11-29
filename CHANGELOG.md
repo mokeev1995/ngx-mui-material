@@ -12,4 +12,9 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 - `MUI_DOM_ATTRIBUTES` / `MuiDomAttributes`: `id`, `aria-*`, `title`, `tabindex`, `role`, `data-testid` move from a wrapper's host to the MUI element; `MUI_MANUAL_DOM_ATTRIBUTES` lets a wrapper place them itself. `[muiProps]` (`MuiProps`) passes any other prop.
 - Form control primitives: `MuiFormControlBinding` host directive + `provideMuiValueHost()` (Reactive and template-driven forms without extra attributes; Signal Forms bind through `FormValueControl` / `FormCheckboxControl`), `injectMuiFieldState()` (disabled, read-only, required, pending, error and message from all form APIs) and `withMuiFormErrors({ messages, showWhen })`.
 - `ngx-mui-material/testing`: `provideMuiTesting(...features)` (no transitions or ripples, `act()` environment, StrictMode) and `muiTestingTheme(theme)`.
+- `ngx-mui-material/material` entry point with the button components: `MuiButton` (`mui-button`), `MuiIconButton`, `MuiButtonBase`, `MuiButtonGroup`, `MuiFab`, `MuiToggleButton` and `MuiToggleButtonGroup`. Every MUI prop is an input; `startIcon`/`endIcon` take `<ng-template reactSlot>`; buttons inside a group get the group's settings and their first / middle / last position, also with `@for`. `MuiToggleButtonGroup` is a form control (`[(value)]`, `formControlName`, `ngModel`, `[formField]`).
 - Release workflow with npm Trusted Publishing (OIDC).
+
+### Fixed
+
+- A collectable child (`ɵcollectableChild`) that mounts itself now renders its projected content.

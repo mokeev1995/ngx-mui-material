@@ -34,6 +34,13 @@ describe('outputName (PLAN §1.4)', () => {
 });
 
 describe('classifyProps', () => {
+  it('rule 8: an own callback named like a native DOM event is excluded, even with more arguments', () => {
+    // ToggleButton declares onClick(event, value): (click) on the host still fires (ADR 0002).
+    const toggle = classify('@mui/material/ToggleButton', 'ToggleButtonProps');
+    expect(find(toggle.excluded, 'onClick')?.reason).toMatch(/native DOM event/);
+    expect(names(toggle.outputs)).not.toContain('click');
+  });
+
   it('R2: Slider value + onChange(event, value) → model with the second argument', () => {
     const slider = classify('@mui/material/Slider', 'SliderProps');
     expect(find(slider.models, 'value')).toMatchObject({

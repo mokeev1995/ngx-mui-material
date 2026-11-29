@@ -15,6 +15,11 @@ const api: NgDocApi = {
       route: 'testing',
       include: 'projects/ngx-mui-material/testing/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/material',
+      route: 'material',
+      include: 'projects/ngx-mui-material/material/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

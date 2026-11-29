@@ -32,3 +32,13 @@ Children register themselves with the parent's `ɵCollector` (a child nested in 
 
 - Natural Angular syntax (`<mui-tabs><mui-tab label="A" /></mui-tabs>`) for every MUI composition.
 - Collected children are created even when not projected; their host elements are not in the DOM.
+
+## Addendum (stage 5): parents that only count their children
+
+`ButtonGroup` and `ToggleButtonGroup` look at `children` only to give the first, middle and last button a position class (`getValidReactChildren(children).length`). Everything else (`variant`, `size`, `disabled`, the toggle group's `value` and `onChange`, roving tab index) reaches the buttons through React context, which works across portals.
+
+Collecting these buttons would cost more than it gives: a collected child does not mount, so its host element is not in the DOM and native events bound on it (`<mui-button (click)>`) never fire.
+
+Decision for such parents: the children mount themselves (no collector). The Angular parent lists them with `contentChildren(ITEM_TOKEN, { descendants: true })` (each child provides the token with `useExisting`, so the parent imports no child class), and each child adds its position class from MUI's `buttonGroupClasses` / `toggleButtonGroupClasses` to `className` (`material/src/internal/group-position.ts`). The MUI styles target these classes, so the result is the same as in React; `@for` and `@if` keep the positions right.
+
+Also fixed in stage 5: a collectable child that mounts itself (no parent collecting it) now renders its projected content; before, the content stayed in the unused `<ng-template #content>`.
