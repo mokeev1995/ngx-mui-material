@@ -17,6 +17,14 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/inputs/floating-action-button/demos/floating-action-button-basic-demo').then(
       (m) => m.FloatingActionButtonBasicDemo,
     ),
+  autocomplete: () =>
+    import('../pages/material/inputs/autocomplete/demos/autocomplete-basic-demo').then(
+      (m) => m.AutocompleteBasicDemo,
+    ),
+  select: () =>
+    import('../pages/material/inputs/select/demos/select-basic-demo').then(
+      (m) => m.SelectBasicDemo,
+    ),
   checkbox: () =>
     import('../pages/material/inputs/checkbox/demos/checkbox-basic-demo').then(
       (m) => m.CheckboxBasicDemo,

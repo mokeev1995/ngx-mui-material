@@ -8,6 +8,7 @@ import { describeFormControlContract } from '../../../test/forms-contract';
 import { renderHost } from '../../../test/render';
 import { ReactSlot } from 'ngx-react-interop';
 import { MuiInputAdornment } from '../input-adornment/input-adornment';
+import { MuiMenuItem } from '../menu-item/menu-item';
 import { MuiTextField } from './text-field';
 
 describeWrapperContract({
@@ -267,5 +268,38 @@ describe('MuiTextField slotProps', () => {
   it('keeps a readOnly set through slotProps.input', async () => {
     const { el } = await renderHost(SlotReadOnly);
     expect(input(el).readOnly).toBe(true);
+  });
+});
+
+@Component({
+  imports: [MuiTextField, MuiMenuItem],
+  template: `<mui-text-field [select]="true" label="Currency" [(value)]="value">
+    <mui-menu-item value="usd">Dollar</mui-menu-item>
+    <mui-menu-item value="eur">Euro</mui-menu-item>
+  </mui-text-field>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SelectMode {
+  readonly value = signal('usd');
+}
+
+describe('MuiTextField select mode', () => {
+  afterEach(() => {
+    document.body.querySelectorAll('.MuiPopover-root').forEach((node) => node.remove());
+  });
+
+  it('shows the chosen menu item and changes the value through the menu', async () => {
+    const { el, host } = await renderHost(SelectMode);
+    await flush();
+    const combobox = el.querySelector<HTMLElement>('[role="combobox"]')!;
+    expect(combobox.textContent).toBe('Dollar');
+    combobox.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+    await flush();
+    const options = Array.from(document.body.querySelectorAll<HTMLElement>('[role="option"]'));
+    expect(options.map((o) => o.textContent)).toEqual(['Dollar', 'Euro']);
+    options[1]!.click();
+    await flush();
+    expect(host.value()).toBe('eur');
+    expect(combobox.textContent).toBe('Euro');
   });
 });

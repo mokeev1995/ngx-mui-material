@@ -27,3 +27,8 @@ export { MuiRadio } from './radio/radio';
 export { MuiRadioGroup } from './radio-group/radio-group';
 export { MuiSlider } from './slider/slider';
 export { MuiRating } from './rating/rating';
+export { MuiNativeSelect } from './native-select/native-select';
+export { MuiSelect } from './select/select';
+export { MuiMenuItem } from './menu-item/menu-item';
+export { MuiAutocomplete } from './autocomplete/autocomplete';
+export { createFilterOptions } from '@mui/material/Autocomplete';

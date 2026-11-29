@@ -58,7 +58,8 @@ for (const entry of CATALOG.filter((e) => e.status !== 'planned')) {
     const emotionClass = root?.[1]?.split(' ').find((name) => /^(mui|css)-\w+$/.test(name));
     expect(emotionClass, 'an Emotion class on the MUI element').toBeDefined();
     expect(html).toContain(`<style data-emotion="`);
-    expect(html).toContain(`.${emotionClass}{`);
+    // Some roots (Autocomplete) have only nested rules: `.cls .Part{`, `.cls:hover{`, `.cls.Mui-x{`.
+    expect(html).toMatch(new RegExp(`\\.${emotionClass}[{ .:]`));
 
     await open(page, routeOf(entry));
     await expect(page.locator('ng-doc-demo').first()).toBeVisible();

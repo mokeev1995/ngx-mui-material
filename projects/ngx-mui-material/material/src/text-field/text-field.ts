@@ -11,10 +11,14 @@ import {
   MuiFormControlBinding,
   injectMuiFieldState,
   provideMuiValueHost,
+  ɵinjectCollector,
+  ɵprovideCollector,
+  ɵrenderCollected,
   ɵtargetValue,
 } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 import { TextFieldWithAdornments, splitInputAttributes } from '../internal/text-input';
+import { SELECT_COLLECTOR } from '../select/select';
 
 /**
  * MUI `TextField`, a form control: bind `[(value)]`, `formControlName`, `ngModel` or `[formField]`.
@@ -23,7 +27,8 @@ import { TextFieldWithAdornments, splitInputAttributes } from '../internal/text-
  * `helperText` inputs win. It is touched on blur. `id`, `aria-*`, `title` and `tabindex` of the
  * host go to the native `<input>`.
  *
- * The `select` mode needs `mui-menu-item` and arrives with `mui-select` (ROADMAP stage 9).
+ * With `select`, the nested `mui-menu-item`s are its options and the value is the chosen item's
+ * `value` (one value; use `mui-select` for `multiple`).
  *
  * @see https://mui.com/material-ui/react-text-field/
  *
@@ -42,6 +47,7 @@ import { TextFieldWithAdornments, splitInputAttributes } from '../internal/text-
   hostDirectives: [MUI_DOM_ATTRIBUTES, MuiFormControlBinding],
   providers: [
     provideMuiValueHost(() => MuiTextField),
+    ɵprovideCollector(SELECT_COLLECTOR),
     { provide: MUI_MANUAL_DOM_ATTRIBUTES, useValue: true },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -121,6 +127,7 @@ export class MuiTextField implements FormValueControl<string> {
 
   private readonly field = injectMuiFieldState(this);
   private readonly attributes = inject(MuiDomAttributes, { self: true });
+  private readonly collector = ɵinjectCollector(SELECT_COLLECTOR);
 
   readonly react = injectReactComponent(TextFieldWithAdornments, {
     exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors'],
@@ -134,6 +141,7 @@ export class MuiTextField implements FormValueControl<string> {
       const slotInput = slotProps?.input;
       return {
         id,
+        children: this.select() ? ɵrenderCollected(this.collector) : undefined,
         name: this.name() || undefined,
         disabled: this.field.disabled(),
         required: this.field.required(),

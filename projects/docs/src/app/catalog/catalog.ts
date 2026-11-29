@@ -184,7 +184,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     'autocomplete',
     'Autocomplete',
     ['MuiAutocomplete', 'createFilterOptions'],
-    control,
+    { ...control, status: 'stable' },
   ),
   material('inputs', 5, 'button', 'Button', ['MuiButton', 'MuiIconButton', 'MuiButtonBase'], {
     status: 'stable',
@@ -214,14 +214,10 @@ export const CATALOG: readonly CatalogEntry[] = [
     },
   ),
   material('inputs', 8, 'rating', 'Rating', ['MuiRating'], { ...control, status: 'stable' }),
-  material(
-    'inputs',
-    9,
-    'select',
-    'Select',
-    ['MuiSelect', 'MuiNativeSelect', 'MuiMenuItem'],
-    control,
-  ),
+  material('inputs', 9, 'select', 'Select', ['MuiSelect', 'MuiNativeSelect', 'MuiMenuItem'], {
+    ...control,
+    status: 'stable',
+  }),
   material('inputs', 8, 'slider', 'Slider', ['MuiSlider'], { ...control, status: 'stable' }),
   material('inputs', 8, 'switch', 'Switch', ['MuiSwitch'], { ...control, status: 'stable' }),
   material(

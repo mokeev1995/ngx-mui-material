@@ -7,6 +7,7 @@ import InputBase from '@mui/material/InputBase';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import TextField, { type TextFieldProps } from '@mui/material/TextField';
 import type { MuiDomAttributeProps, MuiFieldState } from 'ngx-mui-material';
+import { inSelect, withItemsInMenu } from './select-items';
 
 /**
  * The end adornment of a text input: the user's own one and, while the form control is pending
@@ -97,7 +98,7 @@ export function TextFieldWithAdornments({
     startAdornment?: ReactNode;
     endAdornment?: ReactNode;
   };
-  return createElement(TextField, {
+  const field = createElement(TextField, {
     ...rest,
     slotProps: {
       ...slotProps,
@@ -106,8 +107,13 @@ export function TextFieldWithAdornments({
         startAdornment: startAdornment ?? input.startAdornment,
         endAdornment: withPendingAdornment(endAdornment ?? input.endAdornment, !!pending),
       },
-    },
+      // The select slot may also be a function of the owner state: such a slot is left as it is.
+      ...(rest.select && typeof slotProps?.select !== 'function'
+        ? { select: withItemsInMenu((slotProps?.select ?? {}) as { MenuProps?: unknown }) }
+        : {}),
+    } as TextFieldProps['slotProps'],
   });
+  return rest.select ? inSelect(field) : field;
 }
 
 /** What {@link inputFieldProps} reads from the control's own inputs. */

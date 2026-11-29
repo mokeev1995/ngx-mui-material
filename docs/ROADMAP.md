@@ -21,7 +21,7 @@
 | 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`     | [stage-06](reviews/stage-06.md) |
 | 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`   | [stage-07](reviews/stage-07.md) |
 | 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`   | [stage-08](reviews/stage-08.md) |
-| 9    | Material — Select и Autocomplete                       | ⬜     |              |                                           |                                 |
+| 9    | Material — Select и Autocomplete                       | 🔄     |              |                                           |                                 |
 | 10   | Material — Data display I                              | ⬜     |              |                                           |                                 |
 | 11   | Material — Data display II                             | ⬜     |              |                                           |                                 |
 | 12   | Material — Feedback                                    | ⬜     |              |                                           |                                 |
@@ -260,14 +260,29 @@
 
 ### Этап 9 — Material — Inputs: Select и Autocomplete (`ngx-mui-material/material`)
 
-| Экспорт                                | Страница        | Селектор            | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| -------------------------------------- | --------------- | ------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiSelect                              | `select`        | `mui-select`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiNativeSelect                        | `select`        | `mui-native-select` | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiMenuItem                            | `select`        | `mui-menu-item`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| createFilterOptions (re-export)        | `autocomplete`  | ➖                  | ➖       | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| Transfer List (рецепт своего контрола) | `transfer-list` | ➖                  | ➖       | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт                                | Страница        | Селектор            | Children                           | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos          | Preview | Статус                           |
+| -------------------------------------- | --------------- | ------------------- | ---------------------------------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | -------------- | ------- | -------------------------------- |
+| MuiSelect                              | `select`        | `mui-select`        | collect (`mui-menu-item`)          | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 10/10          | ✅      | ✅ done                          |
+| MuiNativeSelect                        | `select`        | `mui-native-select` | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (select)       | ✅      | ✅ done                          |
+| MuiMenuItem                            | `select`        | `mui-menu-item`     | collect (в `select`, `text-field`) | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (select)       | ✅      | ✅ done                          |
+| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 11/13          | ✅      | ✅ done                          |
+| createFilterOptions (re-export)        | `autocomplete`  | ➖                  | ➖                                 | ➖   | ➖      | ➖    | ➖         | ➖      | ✅  | ✅  | (autocomplete) | ➖      | ✅ done                          |
+| Transfer List (рецепт своего контрола) | `transfer-list` | ➖                  | ➖                                 | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/1            | ⬜      | ⬜ после этапа 11 (нужен `List`) |
+
+Задачи этапа 9:
+
+- [x] Аудит детей: `Select` клонирует `children` (`value`, `selected`, `onClick`) — `mui-select` собирает `mui-menu-item` (ADR 0004); `TextField` в режиме `select` собирает их же (`select`-режим TextField, демо «Select»)
+- [x] `ɵrenderCollected` не затирает `props.children` ребёнка, когда у того нет шаблона содержимого (тест в `collector.spec.ts`)
+- [x] Содержимое пункта (`ng-content`) живёт только в одном месте, а `Select` рисует пункт дважды (меню и поле): меню получает живой шаблон, поле — текст пункта, прочитанный один раз (`internal/select-items.ts`, D23)
+- [x] Контролы формы: `Select` (`value`, массив с `multiple`), `NativeSelect` (`value`), `Autocomplete` (`value`: вариант, массив с `multiple`, строка с `freeSolo`); `touch` по blur; ошибка и `helperText` формы доходят до поля ввода Autocomplete
+- [x] `NativeSelect`: варианты данными (`options`), нативный `<select>` принимает только настоящие `<option>`
+- [x] `Autocomplete`: `renderInput` по умолчанию — `TextField` (`label`, `placeholder`, `helperText`, `error`, `variant`); `renderOption` через `<ng-template #option>`; `(inputChange)` вместо `inputValue`-model (смена uncontrolled→controlled)
+- [x] `createFilterOptions` реэкспортирован
+- [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для `select` и `autocomplete`
+- [ ] Отложено: Select — Grouping (`ListSubheader`) и Customization (этапы 11, 13); Autocomplete — Fixed options, Checkboxes, Search as you type с подсветкой, Virtualization, Country select, Custom filter, Hint
+- [ ] Отложено: Transfer List — после `List` (этап 11)
+- [ ] Отложено: текст выбранного пункта обновляется только при создании пункта (динамический текст — через `renderValue`)
+- [ ] Отложено: добавить контролы в главное демо Forms (этап 24)
 
 ### Этап 10 — Material — Data display I (`ngx-mui-material/material`)
 
@@ -655,6 +670,7 @@
 | D20 | 2026-11-29 | Версии и сборка `ng add`                                                                                                                                               | `versions.ts` не генерируется: peer-диапазоны читаются из `package.json` пакета при запуске (`../../package.json`, одинаково в репозитории и в dist), остальное — константы в `versions.ts`. Сборка и копирование assets — один скрипт `tools/build-schematics.mjs` (вместо `copy-schematic-assets.mjs`); тесты схематика компилируют его в `.tmp/` (движок грузит только JS) и входят в `test:tools`. Опция `packages` принимает пустой список (`maxItems: 0`); `dateAdapter` появится с `x-date-pickers`                                                 |
 | D21 | 2026-11-29 | Декоративные элементы и `pending` у текстовых полей                                                                                                                    | `TextField` и семейство `InputBase` рендерятся через внутренние React-обёртки (`TextFieldWithAdornments`, `*WithPending`): `endAdornment` из `<ng-template reactSlot>` приходит обычным prop-ом, поэтому индикатор `pending` добавляется после него, а не затирает его. Для `TextField` `startAdornment`/`endAdornment` — свои inputs (MUI держит их в `slotProps.input`)                                                                                                                                                                                  |
 | D22 | 2026-11-29 | Переключатели, группа радио, слайдер и рейтинг как контролы                                                                                                            | `Checkbox`/`Switch` не `implements FormCheckboxControl`: у них есть MUI-prop `value`, а контракт запрещает его (во время выполнения `[formField]` берёт `checked`). У `Slider` `min`/`max` не совпадают с типами `FormValueControl`. `Radio.checked` — `input` + `checkedChange`, не `model`: внутри группы решает её значение, иначе нажатый радио остаётся отмеченным после `setValue`. У MUI `RadioGroup` нет `disabled`: `RadioGroupWithDisabled` передаёт его радио через React-контекст. `id` — prop, остальные атрибуты хоста — в `slotProps.input` |
+| D23 | 2026-11-29 | Пункты `Select`: содержимое и текст                                                                                                                                    | Пункт рисуется `Select`-ом дважды (в меню и как показанное значение), а проецируемое содержимое (`ng-content`) живёт в последнем созданном представлении шаблона. Меню получает живой шаблон, поле — текст пункта: он читается один раз из временного представления после первого рендера (`MenuItemContent` в `internal/select-items.ts`; контекст `InSelect`/`InMenu` через слот `list` меню). `ɵrenderCollected` не передаёт `children` аргументом, когда у ребёнка нет шаблона                                                                         |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## После 1.0 — Pro/Premium

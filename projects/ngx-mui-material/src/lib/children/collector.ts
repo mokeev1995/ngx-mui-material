@@ -146,10 +146,10 @@ export function ɵrenderCollected(
   ];
   return children.map((child) => {
     const template = child.content?.();
-    return createElement(
-      child.component,
-      { key: child.key, ...child.props() },
-      template ? createElement(AngularTemplate, { template }) : undefined,
-    );
+    const props = { key: child.key, ...child.props() };
+    // No `children` argument without a template: it would override `props.children`.
+    return template
+      ? createElement(child.component, props, createElement(AngularTemplate, { template }))
+      : createElement(child.component, props);
   });
 }

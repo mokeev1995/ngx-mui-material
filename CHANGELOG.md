@@ -19,6 +19,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 - Checkbox, Radio Group, Switch, Slider and Rating pages in English and Russian.
 - Forms guide (sections 1-7), Text Field and Textarea Autosize pages in English and Russian.
 - Release workflow with npm Trusted Publishing (OIDC).
+- Selects and autocomplete in `ngx-mui-material/material`: `MuiSelect` (with `multiple`), `MuiNativeSelect` (options as data) and `MuiAutocomplete` (value, array with `multiple`, string with `freeSolo`; `(inputChange)`; `<ng-template #option>`) are form controls (`[(value)]`, `formControlName`, `ngModel`, `[formField]`). `mui-menu-item` is collected by `mui-select` and by `mui-text-field` with `select`. `createFilterOptions` is re-exported. Pages Select and Autocomplete (EN/RU).
 
 ### Fixed
 

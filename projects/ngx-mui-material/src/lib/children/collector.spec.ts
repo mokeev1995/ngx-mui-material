@@ -14,6 +14,7 @@ import { injectReactComponent } from 'ngx-react-interop';
 import { flush, settle } from '../../../test/act';
 import {
   ɵcollectableChild,
+  ɵCollector,
   ɵcreateCollector,
   ɵinjectCollector,
   ɵprovideCollector,
@@ -163,5 +164,14 @@ describe('collected children: identity and nesting', () => {
       '2:c',
       '3:wrapped',
     ]);
+  });
+});
+
+describe('ɵrenderCollected children prop', () => {
+  it('keeps the children a child sets in its props when it has no content template', () => {
+    const collector = new ɵCollector();
+    collector.add({ key: 'k', component: StepView, props: signal({ children: 'own' } as never) });
+    const [element] = ɵrenderCollected(collector);
+    expect(element?.props).toEqual({ children: 'own' });
   });
 });
