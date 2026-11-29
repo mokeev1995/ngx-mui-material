@@ -30,7 +30,17 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - name: npm CLI with Trusted Publishing (>= 11.5.1)
-        run: npm install --global npm@^11.15.0 && npm --version
+        # The npm bundled with Node may be older than the minimum for Trusted Publishing: update it
+        # (to the latest release) only then.
+        run: |
+          current="$(npm --version)"
+          if node tools/semver-at-least.mjs "$current" 11.5.1; then
+            echo "npm $current supports Trusted Publishing"
+          else
+            echo "npm $current is older than 11.5.1, updating"
+            npm install --global npm@latest
+          fi
+          npm --version
       - run: npm ci
       - name: Tag matches the package version
         run: test "v$(node -p "require('./projects/ngx-mui-material/package.json').version")" = "${GITHUB_REF_NAME}"

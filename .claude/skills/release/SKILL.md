@@ -24,5 +24,5 @@ Publishing and pushing are outward-facing: confirm with the user before pushing 
 
 - The package settings on npmjs.com (Settings → Trusted publishing) name GitHub Actions, `mokeev1995/ngx-mui-material`, workflow `release.yml`. Renaming the workflow file breaks publishing.
 - `repository.url` in `projects/ngx-mui-material/package.json` must match the GitHub repository exactly.
-- The job needs `permissions: id-token: write`, a GitHub-hosted runner and npm CLI ≥ 11.5.1 (the workflow installs it).
+- The job needs `permissions: id-token: write`, a GitHub-hosted runner and npm CLI ≥ 11.5.1 (the workflow updates npm to the latest release only when the bundled one is older).
 - Trust can only be configured for a package that exists on npm: the very first version is published by the maintainer by hand (see CONTRIBUTING, "Releases").

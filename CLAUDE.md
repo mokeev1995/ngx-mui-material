@@ -40,7 +40,7 @@ Imports between entry points and from docs use the package name (`ngx-mui-materi
 | Build library + package checks      | `npm run build && npm run check:package`                                   |
 | **All gates**                       | `npm run verify`                                                           |
 
-Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill).
+Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill). **The first version must be published by the user by hand: remind them at the end of every stage until ROADMAP task NPM1 is done.**
 
 Scripts added by later stages (see PLAN §3.4): `test:schematics`, `check:props`, `check:catalog`, `build:docs`, `test:e2e`, `docs:previews`, `test:ng-add`, `start` (docs dev server).
 

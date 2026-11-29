@@ -55,6 +55,11 @@
 
 ## Предварительные и сквозные задачи
 
+### Публикация в npm (напоминание пользователю обязательно)
+
+- [ ] NPM1 **Напомнить пользователю о первой публикации** сразу после первого этапа, после которого библиотеку полезно ставить (план — этап 5 или 6), и повторять в конце каждого следующего этапа до подтверждения. Шаги: `npm install -g npm@latest` → `npm run build` → `npm login` → `cd dist/ngx-mui-material && npm publish --access public` (или `npm stage publish` + 2FA) → trusted publisher на npmjs.com (GitHub Actions: `mokeev1995` / `ngx-mui-material` / `release.yml`) или `npm trust github ngx-mui-material --file release.yml --repo mokeev1995/ngx-mui-material --allow-publish` → первый релиз через workflow в течение 2 дней → «Require two-factor authentication and disallow tokens». Причина: npm привязывает Trusted Publishing только к существующему пакету (D10).
+- [ ] NPM2 Тесты для `tools/semver-at-least.mjs` (проверка версии npm в `release.yml`) — вместе с инфраструктурой тестов `tools/` на этапе 3.
+
 ### Этап 0 — Bootstrap
 
 - [x] 0.1 Workspace `ng new --create-application=false`
