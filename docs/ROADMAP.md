@@ -19,7 +19,7 @@
 | 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`    | `fix(docs): address stage 4 review`       | [stage-04](reviews/stage-04.md) |
 | 5    | Material — кнопки                                      | ✅     | `d4ad408`    | `fix(material): address stage 5 review`   | [stage-05](reviews/stage-05.md) |
 | 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`     | [stage-06](reviews/stage-06.md) |
-| 7    | Material — текстовые поля и обвязка форм               | ⬜     |              |                                           |                                 |
+| 7    | Material — текстовые поля и обвязка форм               | 🔄     |              |                                           |                                 |
 | 8    | Material — выбор                                       | ⬜     |              |                                           |                                 |
 | 9    | Material — Select и Autocomplete                       | ⬜     |              |                                           |                                 |
 | 10   | Material — Data display I                              | ⬜     |              |                                           |                                 |
@@ -207,19 +207,31 @@
 
 ### Этап 7 — Material — Inputs: текстовые поля (`ngx-mui-material/material`)
 
-| Экспорт             | Страница            | Селектор                | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| ------------------- | ------------------- | ----------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiTextField        | `text-field`        | `mui-text-field`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiFormControl      | `text-field`        | `mui-form-control`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiFormHelperText   | `text-field`        | `mui-form-helper-text`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiInputLabel       | `text-field`        | `mui-input-label`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiInputAdornment   | `text-field`        | `mui-input-adornment`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiInputBase        | `text-field`        | `mui-input-base`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiInput            | `text-field`        | `mui-input`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiFilledInput      | `text-field`        | `mui-filled-input`      | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiOutlinedInput    | `text-field`        | `mui-outlined-input`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTextareaAutosize | `textarea-autosize` | `mui-textarea-autosize` | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiNumberField ?    | `number-field`      | `mui-number-field`      | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт              | Страница            | Селектор                | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos                   | Preview | Статус  |
+| -------------------- | ------------------- | ----------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----------------------- | ------- | ------- |
+| MuiTextField         | `text-field`        | `mui-text-field`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 12/13 (Select — этап 9) | ✅      | ✅ done |
+| MuiFormControl       | `text-field`        | `mui-form-control`      | context  | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiFormHelperText    | `text-field`        | `mui-form-helper-text`  | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInputLabel        | `text-field`        | `mui-input-label`       | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInputAdornment    | `text-field`        | `mui-input-adornment`   | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInputBase         | `text-field`        | `mui-input-base`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInput             | `text-field`        | `mui-input`             | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiFilledInput       | `text-field`        | `mui-filled-input`      | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiOutlinedInput     | `text-field`        | `mui-outlined-input`    | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiTextareaAutosize  | `textarea-autosize` | `mui-textarea-autosize` | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 3/3                     | ✅      | ✅ done |
+| MuiNumberField (N/A) | —                   | —                       | ➖       | ➖   | ➖      | ➖    | ➖         | ➖      | ➖  | ➖  | —                       | ➖      | ➖ N/A  |
+
+Задачи этапа 7:
+
+- [x] Аудит детей: `FormControl` — контекст для вложенных `InputLabel`/`FormHelperText`/`Input*`; `React.Children` читает только для начального `filled`/`adornedStart` в SSR. Остальные — без детей
+- [x] Контролы формы: `TextField`, `InputBase`, `Input`, `FilledInput`, `OutlinedInput`, `TextareaAutosize` (`value`, 9 сценариев контракта кроме «в Forms»). Явные `error`/`helperText` сильнее автоматических; `pending` — индикатор после end adornment; `readonly`; `id`/`aria-*` — на нативный `<input>` (D9)
+- [x] `startAdornment`/`endAdornment` у `TextField` — строка или `<ng-template reactSlot>`; у семейства `InputBase` — те же props MUI (D21)
+- [x] `MuiNumberField` → N/A: `@mui/material` 9.6 не экспортирует `NumberField`
+- [x] `MuiFormLabel` сделан здесь (этап 8: страница `radio-group`)
+- [x] Тест «быстрый ввод 20 символов не теряется»; контекст `FormControl`
+- [x] Гайд Forms v1: разделы 1–7 (`[(value)]`, Signal Forms, Reactive, template-driven, сообщения, `showWhen`, disabled/readonly) с живыми демо, EN/RU; docs-приложение подключает `withMuiFormErrors`
+- [ ] Отложено: `select`-режим TextField (демо «Select») — этап 9 (`mui-menu-item`)
+- [ ] Отложено: добавить TextField/Input* в главное демо Forms (этап 24)
 
 ### Этап 8 — Material — Inputs: выбор (`ngx-mui-material/material`)
 
@@ -230,7 +242,7 @@
 | MuiFormGroup        | `checkbox`    | `mui-form-group`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
 | MuiRadio            | `radio-group` | `mui-radio`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
 | MuiRadioGroup       | `radio-group` | `mui-radio-group`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜   | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiFormLabel        | `radio-group` | `mui-form-label`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiFormLabel        | `radio-group` | `mui-form-label`         | ⬜       | ✅   | ✅      | ✅    | ➖           | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
 | MuiSwitch           | `switch`      | `mui-switch`             | ⬜       | ⬜   | ⬜      | ⬜    | `checked` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
 | MuiSlider           | `slider`      | `mui-slider`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜   | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
 | MuiRating           | `rating`      | `mui-rating`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜   | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
@@ -630,6 +642,7 @@
 | D19 | 2026-11-29 | Отказ от изменения `model()` (enforce value set)                                                                                                                       | `model()` принимает значение сразу; отказ — вернуть значение через ссылку из шаблона (`group.value.set(…)`). Описано в гайде Events, покрыто тестом                                                                                                                                                                                                                                                                                                                                                        |
 | Q11 | открыт     | Булевы inputs как атрибуты (`<mui-button disabled>` вместо `[disabled]="true"`): `booleanAttribute`, сохраняющий `undefined` (иначе `false` перебивает контекст групп) | спросить пользователя                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | D20 | 2026-11-29 | Версии и сборка `ng add`                                                                                                                                               | `versions.ts` не генерируется: peer-диапазоны читаются из `package.json` пакета при запуске (`../../package.json`, одинаково в репозитории и в dist), остальное — константы в `versions.ts`. Сборка и копирование assets — один скрипт `tools/build-schematics.mjs` (вместо `copy-schematic-assets.mjs`); тесты схематика компилируют его в `.tmp/` (движок грузит только JS) и входят в `test:tools`. Опция `packages` принимает пустой список (`maxItems: 0`); `dateAdapter` появится с `x-date-pickers` |
+| D21 | 2026-11-29 | Декоративные элементы и `pending` у текстовых полей                                                                                                                    | `TextField` и семейство `InputBase` рендерятся через внутренние React-обёртки (`TextFieldWithAdornments`, `*WithPending`): `endAdornment` из `<ng-template reactSlot>` приходит обычным prop-ом, поэтому индикатор `pending` добавляется после него, а не затирает его. Для `TextField` `startAdornment`/`endAdornment` — свои inputs (MUI держит их в `slotProps.input`)                                                                                                                                  |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## После 1.0 — Pro/Premium

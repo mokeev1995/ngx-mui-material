@@ -201,7 +201,6 @@ export const CATALOG: readonly CatalogEntry[] = [
   material('inputs', 5, 'floating-action-button', 'Floating Action Button', ['MuiFab'], {
     status: 'stable',
   }),
-  material('inputs', 7, 'number-field', 'Number Field', ['MuiNumberField'], control),
   material(
     'inputs',
     8,
@@ -240,9 +239,12 @@ export const CATALOG: readonly CatalogEntry[] = [
       'MuiFilledInput',
       'MuiOutlinedInput',
     ],
-    control,
+    { ...control, status: 'stable' },
   ),
-  material('inputs', 7, 'textarea-autosize', 'Textarea Autosize', ['MuiTextareaAutosize'], control),
+  material('inputs', 7, 'textarea-autosize', 'Textarea Autosize', ['MuiTextareaAutosize'], {
+    ...control,
+    status: 'stable',
+  }),
   material(
     'inputs',
     5,

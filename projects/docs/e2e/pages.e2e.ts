@@ -36,12 +36,22 @@ for (const route of guides) {
   });
 }
 
+/** Pages whose MUI component renders bare HTML: no `Mui…-root` class and no Emotion styles. */
+const BARE = new Map([['textarea-autosize', '<textarea']]);
+
 for (const entry of CATALOG.filter((e) => e.status !== 'planned')) {
   test(`component page ${entry.id} has a demo and server-rendered MUI markup`, async ({
     page,
     request,
   }) => {
     const html = await (await request.get(routeOf(entry))).text();
+    const bare = BARE.get(entry.id);
+    if (bare) {
+      expect(html, 'server HTML of a bare component').toContain(bare);
+      await open(page, routeOf(entry));
+      await expect(page.locator('ng-doc-demo').first()).toBeVisible();
+      return;
+    }
     const root = /class="([^"]*Mui[A-Z]\w+-root[^"]*)"/.exec(html);
     expect(root, 'MUI markup in the server HTML').not.toBeNull();
     // Emotion's styles of that element are in the server HTML too (no unstyled flash, PLAN 4.11).

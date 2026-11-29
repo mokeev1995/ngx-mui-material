@@ -15,8 +15,9 @@ import { provideNgDocTexts } from '@ng-doc/app/providers/texts';
 import { NG_DOC_TEXTS_RU } from '@ng-doc/app/texts/ru';
 import { NG_DOC_ROUTING, provideNgDocContext } from '@ng-doc/generated';
 import { stemmer as russianStemmer } from '@orama/stemmers/russian';
-import { provideMui, withMuiTheme, withStyledEngine } from 'ngx-mui-material';
+import { provideMui, withMuiFormErrors, withMuiTheme, withStyledEngine } from 'ngx-mui-material';
 import { routes } from './app.routes';
+import { demoErrorMessages, demoShowErrorsWhen } from './forms-demo-config';
 import { DOCS_LOCALE } from './i18n/i18n';
 import { ColorScheme } from './theme/color-scheme';
 
@@ -43,6 +44,18 @@ export const appConfig: ApplicationConfig = {
     provideMui(
       withStyledEngine({ injectFirst: true }),
       withMuiTheme(() => inject(ColorScheme).muiTheme()),
+      withMuiFormErrors({
+        messages: demoErrorMessages,
+        // A function that reads a signal: the Forms guide switches it.
+        showWhen: (state) => {
+          const when = demoShowErrorsWhen();
+          return when === 'touched'
+            ? state.touched
+            : when === 'dirty'
+              ? state.dirty
+              : state.submitted;
+        },
+      }),
     ),
   ],
 };
