@@ -86,7 +86,7 @@ export class MuiButton {
   /** MUI `onFocusVisible`. */
   readonly focusVisible = output<Parameters<NonNullable<ButtonProps['onFocusVisible']>>[0]>();
 
-  private readonly position = injectGroupPosition(BUTTON_GROUP, buttonGroupClasses, this);
+  private readonly position = injectGroupPosition(BUTTON_GROUP, buttonGroupClasses);
 
   readonly react = injectReactComponent(Button, {
     props: () => ({ className: joinClasses(this.position(), this.className()) }),

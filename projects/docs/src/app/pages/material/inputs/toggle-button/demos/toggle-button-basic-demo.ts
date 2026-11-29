@@ -20,7 +20,7 @@ import { t } from '../../../../../i18n/i18n';
         <mui-toggle-button
           [value]="item.value"
           [aria-label]="item.label"
-          [disabled]="item.disabled ?? false"
+          [disabled]="item.disabled"
         >
           <react-component [component]="item.icon" />
         </mui-toggle-button>

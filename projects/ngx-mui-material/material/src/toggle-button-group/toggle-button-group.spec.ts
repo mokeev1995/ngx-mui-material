@@ -129,6 +129,21 @@ class Enforced {
   readonly view = signal('list');
 }
 
+@Component({
+  imports: [MuiToggleButtonGroup, MuiToggleButton, ReactiveFormsModule],
+  template: `
+    <mui-toggle-button-group [exclusive]="true" [formControl]="control" [readonly]="readonly()">
+      <mui-toggle-button value="left">L</mui-toggle-button>
+      <mui-toggle-button value="right">R</mui-toggle-button>
+    </mui-toggle-button-group>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class FormState {
+  readonly readonly = signal(false);
+  readonly control = new FormControl<Value>(null, { validators: Validators.required });
+}
+
 const positions = (el: HTMLElement) =>
   toggles(el).map((b) =>
     ['first', 'middle', 'last'].find((p) =>
@@ -168,6 +183,39 @@ describe('MuiToggleButtonGroup', () => {
     button(el, 'grid').click();
     await flush();
     expect(host.view()).toBe('grid');
+  });
+
+  it('ignores clicks while read-only', async () => {
+    const { el, host, fixture } = await renderHost(FormState);
+    host.readonly.set(true);
+    fixture.detectChanges();
+    await flush();
+    button(el, 'left').click();
+    await flush();
+    expect(host.control.value).toBeNull();
+    expect(button(el, 'left').getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('is touched when focus leaves the group, not when it moves between its buttons', async () => {
+    const { el, host } = await renderHost(FormState);
+    button(el, 'left').focus();
+    button(el, 'right').focus();
+    await flush();
+    expect(host.control.touched).toBe(false);
+
+    button(el, 'right').blur();
+    await flush();
+    expect(host.control.touched).toBe(true);
+  });
+
+  it('marks the group aria-invalid when it shows an error', async () => {
+    const { el, host } = await renderHost(FormState);
+    const group = el.querySelector('.MuiToggleButtonGroup-root') as HTMLElement;
+    expect(group.hasAttribute('aria-invalid')).toBe(false);
+    host.control.markAsTouched();
+    host.control.updateValueAndValidity();
+    await flush();
+    expect(group.getAttribute('aria-invalid')).toBe('true');
   });
 
   it('puts role="group" and the aria-label on the MUI root', async () => {

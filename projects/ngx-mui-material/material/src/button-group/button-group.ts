@@ -3,12 +3,13 @@ import {
   Component,
   contentChildren,
   forwardRef,
+  inject,
   input,
 } from '@angular/core';
 import ButtonGroup, { type ButtonGroupProps } from '@mui/material/ButtonGroup';
 import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
-import { BUTTON_GROUP, BUTTON_GROUP_ITEM, type GroupItems } from '../internal/group-position';
+import { BUTTON_GROUP, BUTTON_GROUP_ITEM, GroupItems } from '../internal/group-position';
 
 /**
  * MUI `ButtonGroup`. Nested `mui-button`s get the group's `variant`, `size`, `color` and
@@ -23,10 +24,15 @@ import { BUTTON_GROUP, BUTTON_GROUP_ITEM, type GroupItems } from '../internal/gr
   template: '<ng-content />',
   host: { style: 'display: contents' },
   hostDirectives: [MUI_DOM_ATTRIBUTES],
-  providers: [{ provide: BUTTON_GROUP, useExisting: forwardRef(() => MuiButtonGroup) }],
+  providers: [
+    {
+      provide: BUTTON_GROUP,
+      useFactory: () => inject(forwardRef(() => MuiButtonGroup)).buttons,
+    },
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MuiButtonGroup implements GroupItems {
+export class MuiButtonGroup {
   /** MUI `classes` prop. */
   readonly classes = input<ButtonGroupProps['classes']>();
   /** MUI `className` prop. */
@@ -54,8 +60,9 @@ export class MuiButtonGroup implements GroupItems {
   /** MUI `variant` prop. */
   readonly variant = input<ButtonGroupProps['variant']>();
 
-  /** The nested buttons, in template order. @internal */
-  readonly items = contentChildren(BUTTON_GROUP_ITEM, { descendants: true });
+  private readonly moves = contentChildren(BUTTON_GROUP_ITEM, { descendants: true });
+  /** The nested buttons. @internal */
+  readonly buttons = new GroupItems(this.moves);
 
   readonly react = injectReactComponent(ButtonGroup);
 }

@@ -90,11 +90,7 @@ export class MuiToggleButton {
   readonly focusVisible = output<Parameters<NonNullable<ToggleButtonProps['onFocusVisible']>>[0]>();
 
   private readonly group = inject(TOGGLE_BUTTON_GROUP, { optional: true });
-  private readonly position = injectGroupPosition(
-    TOGGLE_BUTTON_GROUP,
-    toggleButtonGroupClasses,
-    this,
-  );
+  private readonly position = injectGroupPosition(TOGGLE_BUTTON_GROUP, toggleButtonGroupClasses);
 
   readonly react = injectReactComponent(ToggleButton, {
     outputs: { changed: { prop: 'onChange', map: ɵsecondArgument } },

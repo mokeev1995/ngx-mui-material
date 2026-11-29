@@ -16,7 +16,7 @@ import { t } from '../../../../../i18n/i18n';
         [size]="size"
         [exclusive]="true"
         [(value)]="alignment"
-        [aria-label]="size"
+        [aria-label]="sizeLabels[size]"
       >
         @for (item of alignments.slice(0, 3); track item.value) {
           <mui-toggle-button [value]="item.value" [aria-label]="item.label">
@@ -39,6 +39,11 @@ import { t } from '../../../../../i18n/i18n';
 export class ToggleButtonSizeDemo {
   protected readonly t = t;
   protected readonly sizes = ['small', 'medium', 'large'] as const;
+  protected readonly sizeLabels = {
+    small: t({ en: 'Small alignment group', ru: 'Маленькая группа выравнивания' }),
+    medium: t({ en: 'Medium alignment group', ru: 'Средняя группа выравнивания' }),
+    large: t({ en: 'Large alignment group', ru: 'Большая группа выравнивания' }),
+  };
   protected readonly alignment = signal<string | null>('left');
   protected readonly alignments = [
     {

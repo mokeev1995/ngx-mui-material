@@ -3,12 +3,14 @@ import {
   Component,
   contentChildren,
   forwardRef,
+  inject,
   input,
   model,
   output,
 } from '@angular/core';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import ToggleButtonGroup, { type ToggleButtonGroupProps } from '@mui/material/ToggleButtonGroup';
+import type { FocusEvent } from 'react';
 import {
   MUI_DOM_ATTRIBUTES,
   MuiFormControlBinding,
@@ -20,13 +22,14 @@ import { injectReactComponent } from 'ngx-react-interop';
 import {
   TOGGLE_BUTTON_GROUP,
   TOGGLE_BUTTON_GROUP_ITEM,
-  type GroupItems,
+  GroupItems,
 } from '../internal/group-position';
 
 /**
  * MUI `ToggleButtonGroup`, a form control: bind `[(value)]`, `formControlName`, `ngModel` or
  * `[formField]`. With `exclusive` the value is the selected button's `value` (or `null`), otherwise
- * the array of selected values. Nested `mui-toggle-button`s get their position from the group.
+ * the array of selected values. A read-only field ignores clicks; the group is touched when focus
+ * leaves it. Nested `mui-toggle-button`s get their position from the group.
  *
  * @see https://mui.com/material-ui/react-toggle-button/
  *
@@ -40,13 +43,14 @@ import {
   hostDirectives: [MUI_DOM_ATTRIBUTES, MuiFormControlBinding],
   providers: [
     provideMuiValueHost(() => MuiToggleButtonGroup),
-    { provide: TOGGLE_BUTTON_GROUP, useExisting: forwardRef(() => MuiToggleButtonGroup) },
+    {
+      provide: TOGGLE_BUTTON_GROUP,
+      useFactory: () => inject(forwardRef(() => MuiToggleButtonGroup)).buttons,
+    },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MuiToggleButtonGroup
-  implements FormValueControl<ToggleButtonGroupProps['value']>, GroupItems
-{
+export class MuiToggleButtonGroup implements FormValueControl<ToggleButtonGroupProps['value']> {
   /** MUI `classes` prop. */
   readonly classes = input<ToggleButtonGroupProps['classes']>();
   /** MUI `className` prop. */
@@ -78,19 +82,24 @@ export class MuiToggleButtonGroup
   readonly required = input(false);
   readonly touch = output();
 
-  /** The nested toggle buttons, in template order. @internal */
-  readonly items = contentChildren(TOGGLE_BUTTON_GROUP_ITEM, { descendants: true });
+  private readonly moves = contentChildren(TOGGLE_BUTTON_GROUP_ITEM, { descendants: true });
+  /** The nested buttons. @internal */
+  readonly buttons = new GroupItems(this.moves);
 
   private readonly field = injectMuiFieldState(this);
 
   readonly react = injectReactComponent(ToggleButtonGroup, {
-    exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors', 'required'],
-    outputs: {
-      valueChange: { prop: 'onChange', map: ɵsecondArgument },
-      touch: 'onBlur',
-    },
+    exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors', 'required', 'touch'],
+    outputs: { valueChange: { prop: 'onChange', map: ɵsecondArgument } },
     props: () => ({
       disabled: this.field.disabled(),
+      'aria-invalid': this.field.error() || undefined,
+      onBlur: (event: FocusEvent<HTMLElement>) => {
+        // React's onBlur bubbles: focus moving between the buttons does not leave the group.
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) this.touch.emit();
+      },
+      // Read-only: MUI changes nothing without onChange.
+      ...(this.field.readonly() ? { onChange: undefined } : {}),
     }),
   });
 }

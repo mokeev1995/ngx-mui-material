@@ -39,6 +39,6 @@ Children register themselves with the parent's `ɵCollector` (a child nested in 
 
 Collecting these buttons would cost more than it gives: a collected child does not mount, so its host element is not in the DOM and native events bound on it (`<mui-button (click)>`) never fire.
 
-Decision for such parents: the children mount themselves (no collector). The Angular parent lists them with `contentChildren(ITEM_TOKEN, { descendants: true })` (each child provides the token with `useExisting`, so the parent imports no child class), and each child adds its position class from MUI's `buttonGroupClasses` / `toggleButtonGroupClasses` to `className` (`material/src/internal/group-position.ts`). The MUI styles target these classes, so the result is the same as in React; `@for` and `@if` keep the positions right.
+Decision for such parents: the children mount themselves (no collector). Each child registers its host element with the parent's `GroupItems` (found through DI, so buttons inside other components count too) and adds its position class from MUI's `buttonGroupClasses` / `toggleButtonGroupClasses` to `className` (`material/src/internal/group-position.ts`). Positions follow DOM order; the parent's `contentChildren` of an item token only signals moves made by `@for`. The MUI styles target these classes, so the result is the same as in React.
 
 Also fixed in stage 5: a collectable child that mounts itself (no parent collecting it) now renders its projected content; before, the content stayed in the unused `<ng-template #content>`.

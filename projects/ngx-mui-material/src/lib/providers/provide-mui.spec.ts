@@ -42,12 +42,9 @@ function emotionStyles(): string {
     .join('\n');
 }
 
-afterEach(async () => {
-  TestBed.resetTestingModule();
-  // React unmounts Emotion's Global styles after the reset: let it remove its own <style> first.
-  await flush();
-  document.head.querySelectorAll('style[data-emotion]').forEach((style) => style.remove());
-});
+// Emotion's shared sheet keeps references to its <style> tags: removing them between tests makes
+// the next insertion fail (NotFoundError). The assertions look for values unique to each test.
+afterEach(() => TestBed.resetTestingModule());
 
 describe('provideMui', () => {
   it('works without features: bridges render with the default MUI theme', async () => {

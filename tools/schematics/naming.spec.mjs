@@ -41,6 +41,16 @@ describe('classifyProps', () => {
     expect(names(toggle.outputs)).not.toContain('click');
   });
 
+  it('rule 8 only for callbacks that receive the event first: others still need a name', () => {
+    // e.g. Data Grid onResize(containerSize, event, details) is not a DOM event.
+    const resize = {
+      name: 'onResize',
+      type: '(…) => void',
+      callback: { params: ['containerSize', 'event', 'details'] },
+    };
+    expect(() => classifyProps([resize])).toThrow(/no Angular name for the native event "resize"/);
+  });
+
   it('R2: Slider value + onChange(event, value) → model with the second argument', () => {
     const slider = classify('@mui/material/Slider', 'SliderProps');
     expect(find(slider.models, 'value')).toMatchObject({

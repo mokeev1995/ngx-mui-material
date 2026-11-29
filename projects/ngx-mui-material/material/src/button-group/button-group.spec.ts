@@ -32,6 +32,27 @@ class Host {
   readonly clicked: string[] = [];
 }
 
+@Component({
+  selector: 'test-save-button',
+  imports: [MuiButton],
+  template: '<mui-button>save</mui-button>',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SaveButton {}
+
+@Component({
+  imports: [MuiButtonGroup, MuiButton, SaveButton],
+  template: `
+    <mui-button-group>
+      <mui-button>first</mui-button>
+      <test-save-button />
+      <mui-button>last</mui-button>
+    </mui-button-group>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Nested {}
+
 const positions = (el: HTMLElement) =>
   [...el.querySelectorAll('.MuiButton-root')].map((button) =>
     ['first', 'middle', 'last'].find((p) => button.classList.contains(`MuiButtonGroup-${p}Button`)),
@@ -64,6 +85,11 @@ describe('MuiButtonGroup', () => {
     await flush();
     expect(positions(el)).toEqual(['first', 'middle', 'last']);
     expect(el.querySelector('.MuiButtonGroup-firstButton')?.textContent).toBe('zero');
+  });
+
+  it('counts buttons inside other components, in DOM order', async () => {
+    const { el } = await renderHost(Nested);
+    expect(positions(el)).toEqual(['first', 'middle', 'last']);
   });
 
   it('keeps (click) on each nested button', async () => {
