@@ -1,4 +1,19 @@
 {
   "version": "0.0.1",
-  "configurations": []
+  "configurations": [
+    {
+      "name": "docs",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["ng", "serve", "docs", "--port", "4200"],
+      "port": 4200,
+      "url": "http://localhost:4200"
+    },
+    {
+      "name": "docs-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/docs-serve.mjs", "--port=4300"],
+      "port": 4300,
+      "url": "http://localhost:4300"
+    }
+  ]
 }

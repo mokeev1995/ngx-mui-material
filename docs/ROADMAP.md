@@ -16,7 +16,7 @@
 | 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`        | [stage-01](reviews/stage-01.md) |
 | 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`    | `fix(core): address stage 2 review`       | [stage-02](reviews/stage-02.md) |
 | 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ✅     | `7d8589d`    | `fix(schematics): address stage 3 review` | [stage-03](reviews/stage-03.md) |
-| 4    | Фундамент документации (NG-DOC)                        | ⬜     |              |                                           |                                 |
+| 4    | Фундамент документации (NG-DOC)                        | 🔄     |              |                                           |                                 |
 | 5    | Material — кнопки                                      | ⬜     |              |                                           |                                 |
 | 6    | `ng add`                                               | ⬜     |              |                                           |                                 |
 | 7    | Material — текстовые поля и обвязка форм               | ⬜     |              |                                           |                                 |
@@ -126,21 +126,22 @@
 
 ### Этап 4 — Документация
 
-- [ ] 4.1 `ng generate application docs` + `ng add @ng-doc/add`
-- [ ] 4.2 SSR/prerender (S5), сборки EN/RU и переключатель языка (S6)
-- [ ] 4.3 Shell: навбар, поиск, тема NG-DOC ↔ MUI, футер
-- [ ] 4.4 `catalog.ts` со всеми записями + тест
-- [ ] 4.5 Лендинг и галерея `/components`
+- [x] 4.1 `ng generate application docs` + `ng add @ng-doc/add` (Vite; Express-сервер `server.ts` удалён — сайт статический)
+- [x] 4.2 SSR/prerender с `provideReactInteropServer` (S5), сборки EN/RU (`tools/build-docs.mjs`, `DOCS_LOCALE`, `dist/docs/site` + `ru/`), переключатель языка, `NG_DOC_TEXTS_RU` (S6)
+- [x] 4.3 Shell: навбар (поиск, компоненты, язык, тема, GitHub), `ColorScheme` (тема NG-DOC → `withMuiTheme`), футер
+- [x] 4.4 `catalog.ts` со всеми записями (83 страницы, 14 секций) + тест
+- [x] 4.5 Лендинг и галерея `/components` (фильтр, превью light/dark, плашки Planned/Experimental)
 - [ ] 4.5a Галерея на `mui-text-field` (фильтр) — этап 7
 - [ ] 4.5b Карточки галереи на `mui-card` — этап 13
-- [ ] 4.6 `/preview/:id` + `docs-previews.mjs`, заглушки planned
-- [ ] 4.7 Гайды-скелеты EN+RU (см. «Страницы документации»)
-- [ ] 4.8 Категории навигации
-- [ ] 4.9 E2E: pages, a11y, i18n, search
-- [ ] 4.10 `.claude/launch.json`, CI job `docs`, `docs.yml`
-- [ ] 4.12 Схематик `docs-page` (перенесён с 3.6)
-- [ ] 4.13 `check-catalog.mjs` + CI (перенесён с 3.8)
-- [ ] 4.11 Проверить стили Emotion в SSR/prerender (Node): ключ кэша и `nonce` (D8)
+- [x] 4.6 `/preview/:id` (маршрут на каждую запись каталога) + `docs-previews.mjs`, заглушки `planned-{light,dark}.png`
+- [x] 4.7 Гайды EN+RU: написаны Installation, Supported platforms, Theming, Dark mode, sx и className, Styled engine и CSP, Passing any prop, Server rendering, Testing, FAQ, Roadmap, Changelog; заглушки с номером этапа — Usage (5), Events (5), Content and slots (5), Forms (7), Router links (18). Гайд Customization → Icons не нужен: его заменяет страница Icons (этап 10)
+- [x] 4.8 Категории навигации (`docs-page` создаёт их по каталогу) + API (`ng-doc.api.ts`, scope на entry point; схематик `entry-point` добавляет новые)
+- [x] 4.9 E2E: pages, a11y (axe, без поля поиска и блоков кода NG-DOC), i18n, search
+- [x] 4.10 `.claude/launch.json` (`docs`, `docs-site`), CI job `docs`, `docs.yml` (деплой вручную и из release)
+- [x] 4.12 Схематик `docs-page` (перенесён с 3.6)
+- [x] 4.13 `check-catalog.mjs` + CI (перенесён с 3.8); проверка демо Forms выключена до этапа 24 (`FORMS_DEMO_CHECK`)
+- [ ] 4.11 Стили Emotion в SSR/prerender (ключ кэша) — перенесено на этап 5: на страницах docs пока нет ни одного MUI-элемента, проверять нечего. E2E `pages.e2e.ts` уже требует MUI-разметку в серверном HTML каждой готовой страницы
+- [ ] 4.14 Русский полнотекстовый поиск: токенизатор Orama в NG-DOC английский и отбрасывает кириллицу (`NgDocDefaultSearchEngine` принимает `stemmer`, но не `language`). Варианты: issue/PR в NG-DOC или свой search engine — решает пользователь. E2E-тест помечен `fixme`
 
 ### Этап 6 — `ng add`
 
@@ -514,7 +515,8 @@
 - [ ] Customization: Theming · Dark mode · `sx` and `className` · Styled engine and CSP · Icons
 - [ ] Integration: Events and two-way binding · Content and slots · Passing any prop · Router links · Server rendering · Testing
 - [ ] FAQ · Roadmap · Changelog
-- [ ] Лендинг `/` · Галерея `/components` · Material Icons (поиск)
+- [x] Лендинг `/` · Галерея `/components`
+- [ ] Material Icons (поиск) — этап 10
 
 ### Integration → Forms (этапы 7 → 24)
 

@@ -5,7 +5,7 @@
     "ng": "ng",
     "build": "ng build ngx-mui-material",
     "watch": "ng build ngx-mui-material --watch --configuration development",
-    "test": "ng test ngx-mui-material --watch=false",
+    "test": "ng test ngx-mui-material --watch=false && ng test docs --watch=false",
     "test:watch": "ng test ngx-mui-material",
     "test:browser": "ng test ngx-mui-material --configuration=browser --watch=false",
     "test:coverage": "ng test ngx-mui-material --watch=false --coverage",
@@ -17,10 +17,15 @@
     "spell": "cspell --no-progress --dot \"**/*.{ts,tsx,md,html}\"",
     "knip": "knip",
     "check:package": "publint dist/ngx-mui-material && attw --pack dist/ngx-mui-material --profile esm-only",
-    "verify": "npm run format:check && npm run lint && npm run spell && npm run typecheck && npm run knip && npm run test:tools && npm run test:coverage && npm test && npm run test:browser && npm run build && npm run check:package && npm run check:props",
+    "verify": "npm run format:check && npm run lint && npm run spell && npm run typecheck && npm run knip && npm run test:tools && npm run test:coverage && npm test && npm run test:browser && npm run build && npm run check:package && npm run check:props && npm run check:catalog && npm run build:docs && npm run test:e2e",
     "prepare": "lefthook install",
     "test:tools": "vitest run --config vitest.tools.config.mjs",
-    "check:props": "node tools/check-props.mjs"
+    "check:props": "node tools/check-props.mjs",
+    "start": "ng serve docs",
+    "build:docs": "node tools/build-docs.mjs",
+    "test:e2e": "playwright test -c projects/docs/e2e/playwright.config.ts",
+    "docs:previews": "node tools/docs-previews.mjs",
+    "check:catalog": "node tools/check-catalog.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -30,10 +35,16 @@
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^9.6.0",
+    "@ng-doc/app": "22.2.1",
+    "@ng-doc/builder": "22.2.1",
+    "@ng-doc/core": "22.2.1",
+    "@ng-doc/ui-kit": "22.2.1",
     "ngx-react-interop": "^1.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -41,16 +52,20 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.8.0",
     "@angular-devkit/schematics": "^22.3.0",
     "@angular-eslint/utils": "^22.8.0",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@arethetypeswrong/cli": "^0.18.5",
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@cspell/dict-ru_ru": "^2.3.4",
     "@eslint/js": "^10.0.1",
+    "@orama/stemmers": "^2.1.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -70,9 +85,11 @@
     "publint": "^0.3.25",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.72.2",
+    "vite": "^8.3.0",
     "vitest": "^5.0.0"
   },
   "engines": {
     "node": ">=24.15.0"
-  }
+  },
+  "type": "module"
 }

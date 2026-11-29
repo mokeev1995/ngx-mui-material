@@ -1,0 +1,562 @@
+// The one list of documented components (PLAN §4, ADR 0003): the gallery, the previews, the e2e
+// tests and `npm run check:catalog` read it. Plain data with erasable TypeScript only, so Node
+// tools import it directly. Keep it in sync with docs/ROADMAP.md (check:catalog compares them).
+
+/** A product of the site. */
+export type CatalogProduct = 'material' | 'lab' | 'x';
+
+/** Where a component is in its life cycle. `planned` entries have no page yet. */
+type CatalogStatus = 'planned' | 'in-progress' | 'experimental' | 'stable';
+
+/** A localized text. */
+export interface Localized {
+  readonly en: string;
+  readonly ru: string;
+}
+
+/** A group of the gallery and a navigation category of the site. */
+export interface CatalogSection {
+  readonly id: string;
+  readonly product: CatalogProduct;
+  readonly title: Localized;
+  /** Route of the category, e.g. `material/inputs`. */
+  readonly route: string;
+  /** The upstream package is a pre-release: every entry is experimental. */
+  readonly experimental?: boolean;
+}
+
+/** One documentation page about a component (or a group of related exports). */
+export interface CatalogEntry {
+  /** Page id: the last route segment, the preview name and the ROADMAP "Страница" column. */
+  readonly id: string;
+  readonly title: string;
+  readonly section: string;
+  /** The stage of PLAN §5 that delivers it. */
+  readonly stage: number;
+  readonly status: CatalogStatus;
+  /** Exports of the library documented on the page. */
+  readonly exports: readonly string[];
+  /** The page documents a form control: it must appear in the Forms demo (stage 24). */
+  readonly formControl?: boolean;
+  /** The page of the MUI documentation it follows. */
+  readonly mui: string;
+}
+
+export const PRODUCTS: Readonly<Record<CatalogProduct, Localized>> = {
+  material: { en: 'Material UI', ru: 'Material UI' },
+  lab: { en: 'Lab', ru: 'Lab' },
+  x: { en: 'MUI X', ru: 'MUI X' },
+};
+
+export const SECTIONS: readonly CatalogSection[] = [
+  {
+    id: 'inputs',
+    product: 'material',
+    title: { en: 'Inputs', ru: 'Ввод' },
+    route: 'material/inputs',
+  },
+  {
+    id: 'data-display',
+    product: 'material',
+    title: { en: 'Data display', ru: 'Отображение данных' },
+    route: 'material/data-display',
+  },
+  {
+    id: 'feedback',
+    product: 'material',
+    title: { en: 'Feedback', ru: 'Обратная связь' },
+    route: 'material/feedback',
+  },
+  {
+    id: 'surfaces',
+    product: 'material',
+    title: { en: 'Surfaces', ru: 'Поверхности' },
+    route: 'material/surfaces',
+  },
+  {
+    id: 'navigation',
+    product: 'material',
+    title: { en: 'Navigation', ru: 'Навигация' },
+    route: 'material/navigation',
+  },
+  {
+    id: 'layout',
+    product: 'material',
+    title: { en: 'Layout', ru: 'Раскладка' },
+    route: 'material/layout',
+  },
+  {
+    id: 'utils',
+    product: 'material',
+    title: { en: 'Utils', ru: 'Утилиты' },
+    route: 'material/utils',
+  },
+  {
+    id: 'lab',
+    product: 'lab',
+    title: { en: 'Lab', ru: 'Lab' },
+    route: 'material/lab',
+    experimental: true,
+  },
+  {
+    id: 'data-grid',
+    product: 'x',
+    title: { en: 'Data Grid', ru: 'Data Grid' },
+    route: 'x/data-grid',
+  },
+  {
+    id: 'date-pickers',
+    product: 'x',
+    title: { en: 'Date and Time Pickers', ru: 'Выбор даты и времени' },
+    route: 'x/date-pickers',
+  },
+  { id: 'charts', product: 'x', title: { en: 'Charts', ru: 'Графики' }, route: 'x/charts' },
+  { id: 'tree-view', product: 'x', title: { en: 'Tree View', ru: 'Дерево' }, route: 'x/tree-view' },
+  {
+    id: 'scheduler',
+    product: 'x',
+    title: { en: 'Scheduler', ru: 'Планировщик' },
+    route: 'x/scheduler',
+    experimental: true,
+  },
+  {
+    id: 'chat',
+    product: 'x',
+    title: { en: 'Chat', ru: 'Чат' },
+    route: 'x/chat',
+    experimental: true,
+  },
+];
+
+const MATERIAL = 'https://mui.com/material-ui/';
+const X = 'https://mui.com/x/';
+
+/** A Material UI component page: `https://mui.com/material-ui/react-<id>/`. */
+function material(
+  section: string,
+  stage: number,
+  id: string,
+  title: string,
+  exports: readonly string[],
+  options: { formControl?: boolean; mui?: string } = {},
+): CatalogEntry {
+  return {
+    id,
+    title,
+    section,
+    stage,
+    status: 'planned',
+    exports,
+    mui: options.mui ?? `${MATERIAL}react-${id}/`,
+    ...(options.formControl ? { formControl: true } : {}),
+  };
+}
+
+/** An MUI X page. */
+function x(
+  section: string,
+  stage: number,
+  id: string,
+  title: string,
+  exports: readonly string[],
+  mui: string,
+  options: { formControl?: boolean } = {},
+): CatalogEntry {
+  return {
+    id,
+    title,
+    section,
+    stage,
+    status: 'planned',
+    exports,
+    mui: `${X}${mui}`,
+    ...(options.formControl ? { formControl: true } : {}),
+  };
+}
+
+const control = { formControl: true };
+
+export const CATALOG: readonly CatalogEntry[] = [
+  // Inputs
+  material(
+    'inputs',
+    9,
+    'autocomplete',
+    'Autocomplete',
+    ['MuiAutocomplete', 'createFilterOptions'],
+    control,
+  ),
+  material('inputs', 5, 'button', 'Button', ['MuiButton', 'MuiIconButton', 'MuiButtonBase']),
+  material('inputs', 5, 'button-group', 'Button Group', ['MuiButtonGroup']),
+  material(
+    'inputs',
+    8,
+    'checkbox',
+    'Checkbox',
+    ['MuiCheckbox', 'MuiFormControlLabel', 'MuiFormGroup'],
+    control,
+  ),
+  material('inputs', 5, 'floating-action-button', 'Floating Action Button', ['MuiFab']),
+  material('inputs', 7, 'number-field', 'Number Field', ['MuiNumberField'], control),
+  material(
+    'inputs',
+    8,
+    'radio-group',
+    'Radio Group',
+    ['MuiRadio', 'MuiRadioGroup', 'MuiFormLabel'],
+    {
+      ...control,
+      mui: `${MATERIAL}react-radio-button/`,
+    },
+  ),
+  material('inputs', 8, 'rating', 'Rating', ['MuiRating'], control),
+  material(
+    'inputs',
+    9,
+    'select',
+    'Select',
+    ['MuiSelect', 'MuiNativeSelect', 'MuiMenuItem'],
+    control,
+  ),
+  material('inputs', 8, 'slider', 'Slider', ['MuiSlider'], control),
+  material('inputs', 8, 'switch', 'Switch', ['MuiSwitch'], control),
+  material(
+    'inputs',
+    7,
+    'text-field',
+    'Text Field',
+    [
+      'MuiTextField',
+      'MuiFormControl',
+      'MuiFormHelperText',
+      'MuiInputLabel',
+      'MuiInputAdornment',
+      'MuiInputBase',
+      'MuiInput',
+      'MuiFilledInput',
+      'MuiOutlinedInput',
+    ],
+    control,
+  ),
+  material('inputs', 7, 'textarea-autosize', 'Textarea Autosize', ['MuiTextareaAutosize'], control),
+  material(
+    'inputs',
+    5,
+    'toggle-button',
+    'Toggle Button',
+    ['MuiToggleButton', 'MuiToggleButtonGroup'],
+    control,
+  ),
+  material('inputs', 9, 'transfer-list', 'Transfer List', []),
+  // Data display
+  material('data-display', 10, 'avatar', 'Avatar', ['MuiAvatar', 'MuiAvatarGroup']),
+  material('data-display', 10, 'badge', 'Badge', ['MuiBadge']),
+  material('data-display', 10, 'chip', 'Chip', ['MuiChip']),
+  material('data-display', 10, 'divider', 'Divider', ['MuiDivider']),
+  material('data-display', 10, 'icons', 'Icons', ['MuiIcon', 'MuiSvgIcon'], {
+    mui: `${MATERIAL}icons/`,
+  }),
+  material('data-display', 10, 'material-icons', 'Material Icons', ['MuiIcon'], {
+    mui: `${MATERIAL}material-icons/`,
+  }),
+  material('data-display', 11, 'list', 'List', [
+    'MuiList',
+    'MuiListItem',
+    'MuiListItemButton',
+    'MuiListItemIcon',
+    'MuiListItemAvatar',
+    'MuiListItemText',
+    'MuiListSubheader',
+  ]),
+  material('data-display', 11, 'table', 'Table', [
+    'MuiTable',
+    'MuiTableContainer',
+    'MuiTableHead',
+    'MuiTableBody',
+    'MuiTableFooter',
+    'MuiTableRow',
+    'MuiTableCell',
+    'MuiTablePagination',
+    'MuiTableSortLabel',
+  ]),
+  material('data-display', 10, 'tooltip', 'Tooltip', ['MuiTooltip']),
+  material('data-display', 10, 'typography', 'Typography', ['MuiTypography']),
+  // Feedback
+  material('feedback', 12, 'alert', 'Alert', ['MuiAlert', 'MuiAlertTitle']),
+  material('feedback', 12, 'backdrop', 'Backdrop', ['MuiBackdrop']),
+  material('feedback', 12, 'dialog', 'Dialog', [
+    'MuiDialog',
+    'MuiDialogTitle',
+    'MuiDialogContent',
+    'MuiDialogContentText',
+    'MuiDialogActions',
+  ]),
+  material('feedback', 12, 'progress', 'Progress', ['MuiCircularProgress', 'MuiLinearProgress']),
+  material('feedback', 12, 'skeleton', 'Skeleton', ['MuiSkeleton']),
+  material('feedback', 12, 'snackbar', 'Snackbar', ['MuiSnackbar', 'MuiSnackbarContent']),
+  // Surfaces
+  material('surfaces', 13, 'accordion', 'Accordion', [
+    'MuiAccordion',
+    'MuiAccordionSummary',
+    'MuiAccordionDetails',
+    'MuiAccordionActions',
+  ]),
+  material('surfaces', 13, 'app-bar', 'App Bar', ['MuiAppBar', 'MuiToolbar']),
+  material('surfaces', 13, 'card', 'Card', [
+    'MuiCard',
+    'MuiCardHeader',
+    'MuiCardMedia',
+    'MuiCardContent',
+    'MuiCardActions',
+    'MuiCardActionArea',
+  ]),
+  material('surfaces', 13, 'paper', 'Paper', ['MuiPaper']),
+  // Navigation
+  material('navigation', 14, 'bottom-navigation', 'Bottom Navigation', [
+    'MuiBottomNavigation',
+    'MuiBottomNavigationAction',
+  ]),
+  material('navigation', 14, 'breadcrumbs', 'Breadcrumbs', ['MuiBreadcrumbs']),
+  material('navigation', 14, 'drawer', 'Drawer', ['MuiDrawer', 'MuiSwipeableDrawer']),
+  material('navigation', 14, 'link', 'Link', ['MuiLink']),
+  material('navigation', 15, 'menu', 'Menu', ['MuiMenu', 'MuiMenuList']),
+  material('navigation', 15, 'menubar', 'Menubar', ['MuiMenubar']),
+  material('navigation', 14, 'pagination', 'Pagination', ['MuiPagination', 'MuiPaginationItem']),
+  material('navigation', 15, 'speed-dial', 'Speed Dial', [
+    'MuiSpeedDial',
+    'MuiSpeedDialAction',
+    'MuiSpeedDialIcon',
+  ]),
+  material('navigation', 15, 'stepper', 'Stepper', [
+    'MuiStepper',
+    'MuiStep',
+    'MuiStepLabel',
+    'MuiStepButton',
+    'MuiStepContent',
+    'MuiStepConnector',
+    'MuiStepIcon',
+    'MuiMobileStepper',
+  ]),
+  material('navigation', 15, 'tabs', 'Tabs', ['MuiTabs', 'MuiTab', 'MuiTabScrollButton']),
+  // Layout
+  material('layout', 16, 'box', 'Box', ['MuiBox']),
+  material('layout', 16, 'container', 'Container', ['MuiContainer']),
+  material('layout', 16, 'grid', 'Grid', ['MuiGrid']),
+  material('layout', 16, 'image-list', 'Image List', [
+    'MuiImageList',
+    'MuiImageListItem',
+    'MuiImageListItemBar',
+  ]),
+  material('layout', 16, 'stack', 'Stack', ['MuiStack']),
+  // Utils
+  material('utils', 17, 'click-away-listener', 'Click-Away Listener', ['MuiClickAwayListener']),
+  material('utils', 17, 'css-baseline', 'CSS Baseline', [
+    'MuiCssBaseline',
+    'MuiScopedCssBaseline',
+    'MuiGlobalStyles',
+  ]),
+  material('utils', 17, 'dark-mode', 'Dark mode', ['injectColorScheme'], {
+    mui: `${MATERIAL}customization/dark-mode/`,
+  }),
+  material('utils', 17, 'modal', 'Modal', ['MuiModal']),
+  material('utils', 17, 'no-ssr', 'No SSR', ['MuiNoSsr']),
+  material('utils', 17, 'popover', 'Popover', ['MuiPopover']),
+  material('utils', 17, 'popper', 'Popper', ['MuiPopper']),
+  material('utils', 17, 'portal', 'Portal', ['MuiPortal']),
+  material('utils', 17, 'transitions', 'Transitions', [
+    'MuiCollapse',
+    'MuiFade',
+    'MuiGrow',
+    'MuiSlide',
+    'MuiZoom',
+  ]),
+  material('utils', 17, 'use-media-query', 'Media queries', ['muiMediaQuery']),
+  // Lab
+  material('lab', 19, 'masonry', 'Masonry', ['MuiMasonry']),
+  material('lab', 19, 'timeline', 'Timeline', [
+    'MuiTimeline',
+    'MuiTimelineItem',
+    'MuiTimelineSeparator',
+    'MuiTimelineConnector',
+    'MuiTimelineContent',
+    'MuiTimelineDot',
+    'MuiTimelineOppositeContent',
+  ]),
+  material('lab', 19, 'lab-tabs', 'Tabs (Lab)', ['MuiTabContext', 'MuiTabList', 'MuiTabPanel'], {
+    mui: `${MATERIAL}react-tabs/`,
+  }),
+  // Data Grid
+  x(
+    'data-grid',
+    20,
+    'data-grid',
+    'Data Grid',
+    ['MuiDataGrid', 'MuiGridCell', 'MuiGridEditCell', 'MuiGridHeader', 'injectGridApiRef'],
+    'react-data-grid/',
+  ),
+  x(
+    'data-grid',
+    20,
+    'data-grid-toolbar',
+    'Data Grid Toolbar',
+    [
+      'MuiToolbar',
+      'MuiToolbarButton',
+      'MuiColumnsPanelTrigger',
+      'MuiFilterPanelTrigger',
+      'MuiExportCsv',
+      'MuiExportPrint',
+      'MuiQuickFilter',
+      'MuiQuickFilterControl',
+      'MuiQuickFilterClear',
+      'MuiQuickFilterTrigger',
+    ],
+    'react-data-grid/components/toolbar/',
+  ),
+  // Date and Time Pickers
+  x(
+    'date-pickers',
+    22,
+    'date-pickers-quickstart',
+    'Date and Time Pickers',
+    ['withDatePickers', 'MuiLocalizationProvider'],
+    'react-date-pickers/quickstart/',
+  ),
+  x(
+    'date-pickers',
+    22,
+    'date-components',
+    'Date Picker',
+    [
+      'MuiDatePicker',
+      'MuiDesktopDatePicker',
+      'MuiMobileDatePicker',
+      'MuiStaticDatePicker',
+      'MuiDateCalendar',
+      'MuiMonthCalendar',
+      'MuiYearCalendar',
+      'MuiPickersDay',
+    ],
+    'react-date-pickers/date-picker/',
+    control,
+  ),
+  x(
+    'date-pickers',
+    22,
+    'date-fields',
+    'Date and Time Fields',
+    ['MuiDateField', 'MuiTimeField', 'MuiDateTimeField'],
+    'react-date-pickers/fields/',
+    control,
+  ),
+  x(
+    'date-pickers',
+    23,
+    'time-components',
+    'Time Picker',
+    [
+      'MuiTimePicker',
+      'MuiDesktopTimePicker',
+      'MuiMobileTimePicker',
+      'MuiStaticTimePicker',
+      'MuiTimeClock',
+      'MuiDigitalClock',
+      'MuiMultiSectionDigitalClock',
+    ],
+    'react-date-pickers/time-picker/',
+    control,
+  ),
+  x(
+    'date-pickers',
+    23,
+    'date-time-components',
+    'Date Time Picker',
+    [
+      'MuiDateTimePicker',
+      'MuiDesktopDateTimePicker',
+      'MuiMobileDateTimePicker',
+      'MuiStaticDateTimePicker',
+    ],
+    'react-date-pickers/date-time-picker/',
+    control,
+  ),
+  // Charts
+  x('charts', 25, 'bars', 'Bar Chart', ['MuiBarChart'], 'react-charts/bars/'),
+  x('charts', 25, 'lines', 'Line Chart', ['MuiLineChart'], 'react-charts/lines/'),
+  x('charts', 25, 'pie', 'Pie Chart', ['MuiPieChart'], 'react-charts/pie/'),
+  x('charts', 25, 'scatter', 'Scatter Chart', ['MuiScatterChart'], 'react-charts/scatter/'),
+  x('charts', 25, 'sparkline', 'Sparkline', ['MuiSparkLineChart'], 'react-charts/sparkline/'),
+  x('charts', 25, 'gauge', 'Gauge', ['MuiGauge', 'MuiGaugeContainer'], 'react-charts/gauge/'),
+  x('charts', 25, 'radar', 'Radar Chart', ['MuiRadarChart'], 'react-charts/radar/'),
+  x(
+    'charts',
+    25,
+    'radial',
+    'Radial Charts',
+    ['MuiRadialBarChart', 'MuiRadialLineChart'],
+    'react-charts/',
+  ),
+  x(
+    'charts',
+    25,
+    'charts-composition',
+    'Chart composition',
+    [
+      'MuiChartsDataProvider',
+      'MuiChartContainer',
+      'MuiChartsSurface',
+      'MuiBarPlot',
+      'MuiLinePlot',
+      'MuiAreaPlot',
+      'MuiMarkPlot',
+      'MuiScatterPlot',
+      'MuiPiePlot',
+      'MuiChartsXAxis',
+      'MuiChartsYAxis',
+      'MuiChartsGrid',
+      'MuiChartsLegend',
+      'MuiChartsTooltip',
+      'MuiChartsReferenceLine',
+      'MuiChartsAxisHighlight',
+      'MuiChartsClipPath',
+    ],
+    'react-charts/composition/',
+  ),
+  // Tree View
+  x(
+    'tree-view',
+    27,
+    'simple-tree-view',
+    'Simple Tree View',
+    ['MuiSimpleTreeView', 'MuiTreeItem'],
+    'react-tree-view/simple-tree-view/items/',
+  ),
+  x(
+    'tree-view',
+    27,
+    'rich-tree-view',
+    'Rich Tree View',
+    ['MuiRichTreeView', 'injectTreeViewApiRef'],
+    'react-tree-view/rich-tree-view/items/',
+  ),
+  // Scheduler and Chat (pre-release upstream)
+  x('scheduler', 28, 'event-calendar', 'Event Calendar', ['MuiEventCalendar'], 'react-scheduler/'),
+  x('chat', 29, 'chat-box', 'Chat Box', ['MuiChatBox'], 'react-chat/'),
+];
+
+/** The section of an entry. */
+export function sectionOf(entry: CatalogEntry): CatalogSection {
+  const section = SECTIONS.find((s) => s.id === entry.section);
+  if (!section) throw new Error(`Unknown catalog section "${entry.section}" of "${entry.id}"`);
+  return section;
+}
+
+/** The route of an entry's page, without the site base: `material/inputs/button`. */
+export function routeOf(entry: CatalogEntry): string {
+  return `${sectionOf(entry).route}/${entry.id}`;
+}
+
+/** The name of an entry's preview image (`public/previews/<name>-light.png`): `planned` without a page. */
+export function previewOf(entry: CatalogEntry): string {
+  return entry.status === 'planned' ? 'planned' : entry.id;
+}

@@ -1,0 +1,71 @@
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { NgDocThemeService } from '@ng-doc/app/services/theme';
+import { CATALOG, SECTIONS, type CatalogEntry } from '../catalog/catalog';
+import { Gallery, matchesFilter } from './gallery';
+
+const button = CATALOG.find((entry) => entry.id === 'button') as CatalogEntry;
+
+describe('matchesFilter', () => {
+  it('matches the title, the page id and the exports, ignoring case', () => {
+    expect(matchesFilter(button, '')).toBe(true);
+    expect(matchesFilter(button, 'BUTT')).toBe(true);
+    expect(matchesFilter(button, 'iconbutton')).toBe(true);
+    expect(matchesFilter(button, 'slider')).toBe(false);
+  });
+});
+
+describe('Gallery', () => {
+  const theme = signal<string | null>(null);
+
+  async function render() {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: NgDocThemeService, useValue: { theme: theme.asReadonly() } },
+      ],
+    });
+    const fixture = TestBed.createComponent(Gallery);
+    await fixture.whenStable();
+    return { fixture, element: fixture.nativeElement as HTMLElement };
+  }
+
+  it('shows every catalog entry, grouped by section', async () => {
+    const { element } = await render();
+    expect(element.querySelectorAll('.docs-gallery__section')).toHaveLength(SECTIONS.length);
+    expect(element.querySelectorAll('.docs-gallery__card')).toHaveLength(CATALOG.length);
+  });
+
+  it('links planned entries to the MUI documentation and shows the placeholder image', async () => {
+    const { element } = await render();
+    const card = element.querySelector('[data-entry="button"]') as HTMLElement;
+    const link = card.querySelector('a') as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toBe(button.mui);
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(card.querySelector('img')?.getAttribute('src')).toBe('previews/planned-light.png');
+    expect(card.textContent).toContain('Planned');
+  });
+
+  it('uses the dark previews in the dark theme', async () => {
+    theme.set('dark');
+    const { element } = await render();
+    expect(element.querySelector('img')?.getAttribute('src')).toMatch(/-dark\.png$/);
+    theme.set(null);
+  });
+
+  it('filters the cards', async () => {
+    const { fixture, element } = await render();
+    const input = element.querySelector('input') as HTMLInputElement;
+    input.value = 'slider';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(
+      [...element.querySelectorAll('.docs-gallery__card')].map((c) => c.getAttribute('data-entry')),
+    ).toEqual(['slider']);
+    input.value = 'no such component';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    expect(element.textContent).toContain('No components match the filter.');
+  });
+});

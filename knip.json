@@ -5,7 +5,10 @@
     "projects/ngx-mui-material/*/src/public-api.ts",
     "projects/ngx-mui-material/test/setup.ts",
     "tools/**/*.{mjs,cjs}",
-    "projects/**/*.spec.{ts,tsx}"
+    "projects/**/*.spec.{ts,tsx}",
+    "projects/docs/src/app/pages/**/ng-doc.{page,api,category}.ts",
+    "projects/docs/vite.config.mjs",
+    "projects/docs/e2e/*.ts"
   ],
   "project": ["projects/**/*.{ts,tsx}", "tools/**/*.{mjs,cjs}"]
 }

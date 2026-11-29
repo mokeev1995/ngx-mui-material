@@ -1,0 +1,55 @@
+import { globSync } from 'node:fs';
+import { CATALOG, routeOf } from '../src/app/catalog/catalog';
+import { expect, open, test } from './fixtures';
+
+/** Routes of the docs pages, from their folders (`pages/<route>/ng-doc.page.ts`). */
+const guides = globSync('projects/docs/src/app/pages/**/ng-doc.page.ts', {
+  cwd: new URL('../../../', import.meta.url).pathname,
+}).map((file) =>
+  file.replace(/^projects\/docs\/src\/app\/pages\//, '').replace(/\/ng-doc\.page\.ts$/, ''),
+);
+
+test('the landing page leads to the guides and the gallery', async ({ page }) => {
+  await open(page, './');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Material UI and MUI X for Angular',
+  );
+  await page.getByRole('link', { name: 'Get started' }).click();
+  await expect(page).toHaveURL(/getting-started\/installation$/);
+});
+
+test('the gallery shows every catalog entry with its preview', async ({ page }) => {
+  await open(page, 'components');
+  await expect(page.locator('.docs-gallery__card')).toHaveCount(CATALOG.length);
+  for (const image of await page.locator('.docs-gallery__image').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
+
+for (const route of guides) {
+  test(`page ${route} renders`, async ({ page }) => {
+    await open(page, route);
+    await expect(page.locator('ng-doc-page, ng-doc-api-list').first()).toBeVisible();
+  });
+}
+
+for (const entry of CATALOG.filter((e) => e.status !== 'planned')) {
+  test(`component page ${entry.id} has a demo and server-rendered MUI markup`, async ({
+    page,
+    request,
+  }) => {
+    const html = await (await request.get(routeOf(entry))).text();
+    expect(html).toMatch(/class="[^"]*Mui[A-Z]\w+-root/);
+    await open(page, routeOf(entry));
+    await expect(page.locator('ng-doc-demo').first()).toBeVisible();
+  });
+}
+
+test('previews render alone, without the site chrome', async ({ page }) => {
+  await open(page, 'preview/planned');
+  await expect(page.locator('[data-preview="planned"]')).toBeVisible();
+  await expect(page.locator('ng-doc-navbar')).toHaveCount(0);
+});

@@ -14,3 +14,8 @@
 - One set of page files: `index.md` + `index.ru.md`; `title` and `mdFile` from `process.env.DOCS_LOCALE` (typed by a `.d.ts`); demos are shared and use `t()` with `messages.en.ts` / `messages.ru.ts`.
 - NG-DOC UI texts: `provideNgDocTexts(NG_DOC_TEXTS_RU)` in the RU build.
 - A language switch links to the same path in the other build.
+
+## Addendum (stage 4)
+
+- Implemented by `tools/build-docs.mjs`: `ng build docs --output-path=dist/docs/<locale>` with `DOCS_LOCALE`, then `dist/docs/site` (English at the root, Russian in `ru/`, `404.html`, `.nojekyll`). The Vite `base` is `/ngx-mui-material/` or `/ngx-mui-material/ru/` (`DOCS_BASE` overrides the site base).
+- Search: `NgDocDefaultSearchEngine` builds the Orama index in the browser with the default (English) tokenizer, which drops Cyrillic words; a Russian `stemmer` alone does not help. Russian full-text search needs a `language` option upstream or our own search engine (ROADMAP 4.14).

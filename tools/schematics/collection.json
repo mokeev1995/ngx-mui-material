@@ -1,6 +1,11 @@
 {
   "$schema": "../../node_modules/@angular-devkit/schematics/collection-schema.json",
   "schematics": {
+    "docs-page": {
+      "description": "Creates a docs page (EN + RU Markdown, ng-doc.page.ts, categories) and, for component pages, the first demo.",
+      "factory": "./docs-page/index.cjs#docsPage",
+      "schema": "./docs-page/schema.json"
+    },
     "entry-point": {
       "description": "Adds a secondary entry point to ngx-mui-material (public API, package exports, peer dependency, entry point test).",
       "factory": "./entry-point/index.cjs#entryPoint",

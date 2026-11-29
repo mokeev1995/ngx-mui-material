@@ -23,6 +23,10 @@ function workspace() {
     `${LIBRARY}/test/entry-points.spec.ts`,
     "const loaders = {\n  '.': () => import('ngx-mui-material'),\n  // <entry-point-loaders>\n};\n",
   );
+  tree.create(
+    'projects/docs/src/app/pages/api/ng-doc.api.ts',
+    'const api = {\n  scopes: [\n    // <api-scopes>\n  ],\n};\n',
+  );
   return tree;
 }
 
@@ -54,6 +58,12 @@ describe('entry-point schematic', () => {
     const spec = tree.readText(`${LIBRARY}/test/entry-points.spec.ts`);
     expect(spec).toContain(
       "  './x-charts': () => import('ngx-mui-material/x-charts'),\n  // <entry-point-loaders>",
+    );
+  });
+
+  it('adds an API reference scope to the docs, keeping the marker for the next one', () => {
+    expect(tree.readText('projects/docs/src/app/pages/api/ng-doc.api.ts')).toContain(
+      "    {\n      name: 'ngx-mui-material/x-charts',\n      route: 'x-charts',\n      include: 'projects/ngx-mui-material/x-charts/src/public-api.ts',\n    },\n    // <api-scopes>",
     );
   });
 

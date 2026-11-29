@@ -1,0 +1,22 @@
+import type { NgDocApi } from '@ng-doc/core';
+
+/** API reference: one scope per entry point (the entry-point schematic adds new ones). */
+const api: NgDocApi = {
+  title: 'API',
+  order: 7,
+  scopes: [
+    {
+      name: 'ngx-mui-material',
+      route: 'core',
+      include: 'projects/ngx-mui-material/src/public-api.ts',
+    },
+    {
+      name: 'ngx-mui-material/testing',
+      route: 'testing',
+      include: 'projects/ngx-mui-material/testing/src/public-api.ts',
+    },
+    // <api-scopes>
+  ],
+};
+
+export default api;

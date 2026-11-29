@@ -1,0 +1,54 @@
+<div class="docs-gallery">
+  <h1>{{ texts.title }}</h1>
+  <p class="docs-gallery__lead">{{ texts.lead }}</p>
+  <input
+    class="docs-gallery__filter"
+    type="search"
+    [attr.aria-label]="texts.filter"
+    [placeholder]="texts.filter"
+    [value]="filter()"
+    (input)="onFilter($event)"
+  />
+
+  @for (group of groups(); track group.id) {
+    <section class="docs-gallery__section" [attr.aria-labelledby]="'gallery-' + group.id">
+      <h2 [id]="'gallery-' + group.id">
+        <span [id]="group.id">{{ group.title }}</span>
+      </h2>
+      <ul class="docs-gallery__grid">
+        @for (card of group.cards; track card.entry.id) {
+          <li class="docs-gallery__card" [attr.data-entry]="card.entry.id">
+            @if (card.entry.status === 'planned') {
+              <a class="docs-gallery__link" [href]="card.entry.mui" target="_blank" rel="noopener">
+                <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
+              </a>
+            } @else {
+              <a class="docs-gallery__link" [routerLink]="card.route">
+                <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <p>{{ texts.empty }}</p>
+  }
+</div>
+
+<ng-template #body let-card>
+  <img
+    class="docs-gallery__image"
+    [src]="'previews/' + card.preview + '-' + mode() + '.png'"
+    alt=""
+    width="480"
+    height="300"
+    loading="lazy"
+  />
+  <span class="docs-gallery__name">{{ card.entry.title }}</span>
+  @if (card.entry.status === 'planned') {
+    <span class="docs-gallery__badge">{{ texts.planned }}</span>
+  } @else if (card.experimental) {
+    <span class="docs-gallery__badge">{{ texts.experimental }}</span>
+  }
+</ng-template>

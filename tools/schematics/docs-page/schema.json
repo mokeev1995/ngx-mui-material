@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "NgxMuiMaterialDocsPage",
+  "title": "Docs page",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Page id: a catalog id (button) or a guide name (installation).",
+      "$default": { "$source": "argv", "index": 0 }
+    },
+    "category": {
+      "type": "string",
+      "description": "Category path of a guide (getting-started, customization, integration). Component pages take it from the catalog."
+    },
+    "title": {
+      "type": "string",
+      "description": "English title (component pages: the catalog title)."
+    },
+    "titleRu": { "type": "string", "description": "Russian title (default: the English one)." },
+    "order": { "type": "number", "description": "Position in its category." },
+    "demo": {
+      "type": "boolean",
+      "description": "Also create the first demo component with the Angular CLI (component pages: on by default)."
+    }
+  },
+  "required": ["name"]
+}

@@ -1,0 +1,47 @@
+<div class="docs-home">
+  <section class="docs-home__hero">
+    <h1>{{ texts.title }}</h1>
+    <p class="docs-home__lead">{{ texts.lead }}</p>
+    <div class="docs-home__actions">
+      <a
+        class="docs-home__action docs-home__action--primary"
+        routerLink="/getting-started/installation"
+        >{{ texts.start }}</a
+      >
+      <a class="docs-home__action" routerLink="/components">{{ texts.browse }}</a>
+    </div>
+    <pre class="docs-home__install"><code>ng add ngx-mui-material</code></pre>
+    <p class="docs-home__status">{{ texts.status }}</p>
+  </section>
+
+  <section aria-labelledby="docs-home-features">
+    <h2 id="docs-home-features">{{ texts.features }}</h2>
+    <ul class="docs-home__features">
+      @for (feature of features; track feature.title) {
+        <li>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="docs-home-products">
+    <h2 id="docs-home-products">{{ texts.products }}</h2>
+    <div class="docs-home__products">
+      @for (product of products; track product.id) {
+        <div class="docs-home__product">
+          <h3>{{ product.title }}</h3>
+          <ul>
+            @for (section of product.sections; track section.id) {
+              <li>
+                <a routerLink="/components" [fragment]="section.id">{{ section.title }}</a>
+                <span class="docs-home__count">{{ section.count }} {{ texts.components }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+</div>

@@ -41,12 +41,17 @@ Imports between entry points and from docs use the package name (`ngx-mui-materi
 | Tools tests (schematics, checks)    | `npm run test:tools`                                                                                                            |
 | MUI prop coverage of wrappers       | `npm run check:props` (report: `dist/reports/api-coverage.md`)                                                                  |
 | Generate a wrapper (spec first)     | `npx ng g ./tools/schematics:wrapper <name> --entry=material --react=<Export> --spec-only`, then the same without `--spec-only` |
+| Docs: dev server / unit tests       | `npm start` (http://localhost:4200/ngx-mui-material/) · `npx ng test docs --watch=false`                                        |
+| Docs: build EN + RU site            | `npm run build:docs` (→ `dist/docs/site`; one language: `node tools/build-docs.mjs --locale=ru`)                                |
+| Docs: e2e / gallery previews        | `npm run test:e2e` · `npm run docs:previews [-- --id=button]` (both need `build:docs` first)                                    |
+| Docs catalog DoD                    | `npm run check:catalog`                                                                                                         |
+| Generate a docs page                | `npx ng g ./tools/schematics:docs-page <catalog-id>` · guide: `… <name> --category=integration --title=… --title-ru=…`          |
 | Add an entry point                  | `npx ng g ./tools/schematics:entry-point <name> --peer=@mui/<package>` (red until its first wrapper)                            |
 | **All gates**                       | `npm run verify`                                                                                                                |
 
 Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill). **The first version must be published by the user by hand: remind them at the end of every stage until ROADMAP task NPM1 is done.**
 
-Scripts added by later stages (see PLAN §3.4): `check:catalog`, `build:docs`, `test:e2e`, `docs:previews`, `test:ng-add`, `start` (docs dev server).
+Scripts added by later stages (see PLAN §3.4): `test:ng-add`, `build:schematics` (stage 6).
 
 ## Non-negotiable rules
 
@@ -114,6 +119,11 @@ Found by the stage 1 spikes (details in the ADRs):
 - MUI TextField-like components put `aria-*` on their root `div`: such controls provide `MUI_MANUAL_DOM_ATTRIBUTES` and place `MuiDomAttributes.attributes()` on the inner element (D9).
 - Contract helpers create wrappers with `createComponent` (`test/render.ts`), because AOT test templates cannot be generated; form hosts are declared per spec (`test/forms-contract.ts`).
 - A fixture whose first render threw cannot be torn down: such a test sets `teardown: { rethrowErrors: false }`.
+- Docs: `provideNgDocTexts()` with no arguments throws NG0201 (it injects its overrides with `self`); call it only with texts.
+- Docs: NG-DOC prints the page title itself; Markdown pages start with text, not `# {{ NgDocPage.title }}`.
+- Docs: `npm run typecheck` does not cover `projects/docs/src` (it imports `@ng-doc/generated`, created by the docs build); the docs build and `ng test docs` type-check it.
+- Docs: `catalog.ts` is imported by Node tools with type stripping: plain data, erasable TypeScript only, no imports. The root `package.json` is `"type": "module"` for that.
+- Docs: NG-DOC's search tokenizer is English and drops Cyrillic words (ROADMAP 4.14).
 - Vitest in the Angular builder hides `console.log` of passing tests; print diagnostics through a failing `expect` while exploring, never commit it.
 
 ## Docs

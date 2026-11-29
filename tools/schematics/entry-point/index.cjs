@@ -4,6 +4,7 @@ const { SchematicsException } = require('@angular-devkit/schematics');
 
 const LIBRARY = 'projects/ngx-mui-material';
 const LOADERS_MARKER = '  // <entry-point-loaders>';
+const API_MARKER = '    // <api-scopes>';
 
 /**
  * @typedef {{ name: string, peer?: string, peerRange?: string }} EntryPointOptions
@@ -53,6 +54,20 @@ function entryPoint(options) {
         `  './${name}': () => import('ngx-mui-material/${name}'),\n${LOADERS_MARKER}`,
       ),
     );
+    const apiPath = 'projects/docs/src/app/pages/api/ng-doc.api.ts';
+    if (tree.exists(apiPath)) {
+      const api = tree.readText(apiPath);
+      if (!api.includes(API_MARKER)) {
+        throw new SchematicsException(`${apiPath} has no "${API_MARKER.trim()}" marker.`);
+      }
+      tree.overwrite(
+        apiPath,
+        api.replace(
+          API_MARKER,
+          `    {\n      name: 'ngx-mui-material/${name}',\n      route: '${name}',\n      include: '${publicApi}',\n    },\n${API_MARKER}`,
+        ),
+      );
+    }
     return tree;
   };
 }

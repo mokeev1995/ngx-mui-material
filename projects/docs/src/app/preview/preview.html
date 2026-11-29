@@ -1,0 +1,13 @@
+<div class="docs-preview" [attr.data-preview]="id()">
+  @if (demo.value(); as component) {
+    <ng-container *ngComponentOutlet="component" />
+  } @else if (!demo.isLoading()) {
+    <div class="docs-preview__planned">
+      <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+        <rect x="4" y="4" width="18" height="18" rx="4" fill="currentColor" opacity="0.85" />
+        <rect x="26" y="4" width="18" height="18" rx="9" fill="currentColor" opacity="0.5" />
+        <rect x="4" y="26" width="40" height="18" rx="4" fill="currentColor" opacity="0.3" />
+      </svg>
+    </div>
+  }
+</div>

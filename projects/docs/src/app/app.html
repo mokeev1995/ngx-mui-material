@@ -1,0 +1,23 @@
+@if (bare()) {
+  <router-outlet />
+} @else {
+  <ng-doc-root [sidebar]="sidebar()" [noWidthLimit]="!sidebar()" [footerContent]="footer">
+    <ng-doc-navbar [hamburger]="sidebar()">
+      <a ngDocNavbarLeft class="docs-logo" routerLink="/">ngx-mui-material</a>
+      <nav ngDocNavbarRight class="docs-navbar-actions">
+        <a class="docs-navbar-link" routerLink="/components">{{ texts.components }}</a>
+        <docs-language-switch />
+        <ng-doc-theme-toggle />
+        <a
+          class="docs-navbar-link"
+          href="https://github.com/mokeev1995/ngx-mui-material"
+          [attr.aria-label]="texts.github"
+          >GitHub</a
+        >
+      </nav>
+    </ng-doc-navbar>
+    <ng-doc-sidebar />
+    <router-outlet />
+  </ng-doc-root>
+  <ng-template #footer><docs-footer /></ng-template>
+}

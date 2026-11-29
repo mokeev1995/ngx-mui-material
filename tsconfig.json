@@ -11,6 +11,8 @@
     "noUncheckedIndexedAccess": true,
     "jsx": "react-jsx",
     "paths": {
+      "@ng-doc/generated": ["./ng-doc/docs/index.ts"],
+      "@ng-doc/generated/*": ["./ng-doc/docs/*"],
       "ngx-mui-material": ["./projects/ngx-mui-material/src/public-api.ts"],
       "ngx-mui-material/*": ["./projects/ngx-mui-material/*/src/public-api.ts"]
     },
@@ -35,6 +37,9 @@
     },
     {
       "path": "./projects/ngx-mui-material/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/docs/e2e/tsconfig.json"
     }
   ]
 }
