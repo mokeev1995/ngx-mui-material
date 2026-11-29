@@ -118,7 +118,7 @@ export function checkCatalog({ catalog, roadmap, exists, publicApi, previewRegis
       if (!exists(preview))
         problems.push(`${entry.id}: missing ${preview} (npm run docs:previews)`);
     }
-    if (!new RegExp(`['"]?${entry.id}['"]?\\s*:`).test(previewRegistry)) {
+    if (!new RegExp(`(?:^|[\\s{,])['"]?${entry.id}['"]?\\s*:`).test(previewRegistry)) {
       problems.push(`${entry.id}: no hero demo in preview-registry.ts`);
     }
     for (const name of entry.exports) {

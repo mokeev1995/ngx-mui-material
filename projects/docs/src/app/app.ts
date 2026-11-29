@@ -1,11 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { NgDocNavbarComponent, NgDocRootComponent, NgDocSidebarComponent } from '@ng-doc/app';
 import { NgDocThemeToggleComponent } from '@ng-doc/app/components/theme-toggle';
-import { filter, map } from 'rxjs';
 import { DOCS_LOCALE, t } from './i18n/i18n';
+import { injectCurrentUrl } from './shell/current-url';
 import { Footer } from './shell/footer/footer';
 import { LanguageSwitch } from './shell/language-switch/language-switch';
 
@@ -30,14 +29,8 @@ const BARE = /^\/preview\//;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  private readonly router = inject(Router);
-  private readonly path = toSignal(
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      map((event) => event.urlAfterRedirects.split(/[?#]/)[0] ?? '/'),
-    ),
-    { initialValue: '/' },
-  );
+  private readonly url = injectCurrentUrl();
+  private readonly path = computed(() => this.url().split(/[?#]/)[0] ?? '/');
 
   protected readonly bare = computed(() => BARE.test(this.path()));
   protected readonly sidebar = computed(() => !FULL_WIDTH.has(this.path()));

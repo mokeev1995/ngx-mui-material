@@ -113,6 +113,12 @@ describe('checkCatalog', () => {
     ]);
   });
 
+  it('does not take the hero demo of another page for this one', () => {
+    expect(check({ previewRegistry: "{ 'toggle-button': () => import('x') }" })).toEqual([
+      'button: no hero demo in preview-registry.ts',
+    ]);
+  });
+
   it('requires both languages of every docs page', () => {
     expect(check({ pageDirs: [DIR, 'pages/guide'] })).toEqual([
       'pages/guide: missing index.md',

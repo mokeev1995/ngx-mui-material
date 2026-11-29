@@ -16,7 +16,7 @@
 | 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`        | [stage-01](reviews/stage-01.md) |
 | 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`    | `fix(core): address stage 2 review`       | [stage-02](reviews/stage-02.md) |
 | 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ✅     | `7d8589d`    | `fix(schematics): address stage 3 review` | [stage-03](reviews/stage-03.md) |
-| 4    | Фундамент документации (NG-DOC)                        | 🔄     |              |                                           |                                 |
+| 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`    | `fix(docs): address stage 4 review`       | [stage-04](reviews/stage-04.md) |
 | 5    | Material — кнопки                                      | ⬜     |              |                                           |                                 |
 | 6    | `ng add`                                               | ⬜     |              |                                           |                                 |
 | 7    | Material — текстовые поля и обвязка форм               | ⬜     |              |                                           |                                 |
