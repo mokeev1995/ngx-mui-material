@@ -196,7 +196,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     'checkbox',
     'Checkbox',
     ['MuiCheckbox', 'MuiFormControlLabel', 'MuiFormGroup'],
-    control,
+    { ...control, status: 'stable' },
   ),
   material('inputs', 5, 'floating-action-button', 'Floating Action Button', ['MuiFab'], {
     status: 'stable',
@@ -209,10 +209,11 @@ export const CATALOG: readonly CatalogEntry[] = [
     ['MuiRadio', 'MuiRadioGroup', 'MuiFormLabel'],
     {
       ...control,
+      status: 'stable',
       mui: `${MATERIAL}react-radio-button/`,
     },
   ),
-  material('inputs', 8, 'rating', 'Rating', ['MuiRating'], control),
+  material('inputs', 8, 'rating', 'Rating', ['MuiRating'], { ...control, status: 'stable' }),
   material(
     'inputs',
     9,
@@ -221,8 +222,8 @@ export const CATALOG: readonly CatalogEntry[] = [
     ['MuiSelect', 'MuiNativeSelect', 'MuiMenuItem'],
     control,
   ),
-  material('inputs', 8, 'slider', 'Slider', ['MuiSlider'], control),
-  material('inputs', 8, 'switch', 'Switch', ['MuiSwitch'], control),
+  material('inputs', 8, 'slider', 'Slider', ['MuiSlider'], { ...control, status: 'stable' }),
+  material('inputs', 8, 'switch', 'Switch', ['MuiSwitch'], { ...control, status: 'stable' }),
   material(
     'inputs',
     7,

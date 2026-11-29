@@ -1,0 +1,31 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { MuiFormControlLabel, MuiSwitch } from 'ngx-mui-material/material';
+import { t } from '../../../../../i18n/i18n';
+
+@Component({
+  selector: 'docs-switch-label-demo',
+  imports: [MuiSwitch, MuiFormControlLabel],
+  template: `
+    <mui-form-control-label [label]="t({ en: 'Label', ru: 'Метка' })"
+      ><mui-switch [checked]="true"
+    /></mui-form-control-label>
+    <mui-form-control-label [label]="t({ en: 'Required', ru: 'Обязательное' })" [required]="true"
+      ><mui-switch
+    /></mui-form-control-label>
+    <mui-form-control-label [label]="t({ en: 'Disabled', ru: 'Недоступно' })" [disabled]="true"
+      ><mui-switch
+    /></mui-form-control-label>
+  `,
+  styles: `
+    :host {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SwitchLabelDemo {
+  protected readonly t = t;
+}

@@ -17,6 +17,26 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/inputs/floating-action-button/demos/floating-action-button-basic-demo').then(
       (m) => m.FloatingActionButtonBasicDemo,
     ),
+  checkbox: () =>
+    import('../pages/material/inputs/checkbox/demos/checkbox-basic-demo').then(
+      (m) => m.CheckboxBasicDemo,
+    ),
+  'radio-group': () =>
+    import('../pages/material/inputs/radio-group/demos/radio-group-basic-demo').then(
+      (m) => m.RadioGroupBasicDemo,
+    ),
+  rating: () =>
+    import('../pages/material/inputs/rating/demos/rating-basic-demo').then(
+      (m) => m.RatingBasicDemo,
+    ),
+  slider: () =>
+    import('../pages/material/inputs/slider/demos/slider-continuous-demo').then(
+      (m) => m.SliderContinuousDemo,
+    ),
+  switch: () =>
+    import('../pages/material/inputs/switch/demos/switch-basic-demo').then(
+      (m) => m.SwitchBasicDemo,
+    ),
   'text-field': () =>
     import('../pages/material/inputs/text-field/demos/text-field-basic-demo').then(
       (m) => m.TextFieldBasicDemo,
