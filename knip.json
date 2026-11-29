@@ -4,6 +4,7 @@
     "projects/ngx-mui-material/src/public-api.ts",
     "projects/ngx-mui-material/*/src/public-api.ts",
     "projects/ngx-mui-material/test/setup.ts",
+    "projects/ngx-mui-material/schematics/ng-add/index.ts",
     "tools/**/*.{mjs,cjs}",
     "projects/**/*.spec.{ts,tsx}",
     "projects/docs/src/app/pages/**/ng-doc.{page,api,category}.ts",

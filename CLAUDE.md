@@ -51,7 +51,7 @@ Imports between entry points and from docs use the package name (`ngx-mui-materi
 
 Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill). **The first version must be published by the user by hand: remind them at the end of every stage until ROADMAP task NPM1 is done.**
 
-Scripts added by later stages (see PLAN §3.4): `test:ng-add`, `build:schematics` (stage 6).
+`npm run build` also compiles the shipped schematics (`build:schematics`); `npm run test:ng-add` packs the build, runs `ng add` in a fresh `ng new` app, builds it and checks a button in Chromium (needs network; run `npm run build` first). Schematic specs run with `npm run test:tools`.
 
 ## Non-negotiable rules
 

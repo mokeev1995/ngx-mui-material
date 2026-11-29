@@ -6,10 +6,16 @@
 
 ## Quick start
 
-`ng add ngx-mui-material` will set everything up (stage 6). Until then, install by hand:
+```bash
+ng add ngx-mui-material
+```
+
+It installs React, Material UI and the other peer packages, generates `mui-theme.ts`, loads the Roboto font and adds `provideMui(...)` to `app.config.ts`. Options: `--theme=light|dark|system`, `--cssBaseline`, `--font=fontsource|google-fonts|none`, `--icons`, `--formErrors`, `--strictMode`, `--project`.
+
+Prefer to do it by hand? Install the packages:
 
 ```bash
-npm install ngx-mui-material ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled
+npm install ngx-mui-material ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled @emotion/cache
 npm install --save-dev @types/react @types/react-dom
 ```
 

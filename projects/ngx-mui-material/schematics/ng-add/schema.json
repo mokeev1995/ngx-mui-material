@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "NgxMuiMaterialNgAdd",
+  "title": "ngx-mui-material ng add",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "The application to configure.",
+      "$default": { "$source": "projectName" }
+    },
+    "packages": {
+      "type": "array",
+      "description": "MUI X packages to install (none are available yet).",
+      "items": { "type": "string" },
+      "maxItems": 0,
+      "default": []
+    },
+    "theme": {
+      "type": "string",
+      "description": "Color scheme of the generated theme.",
+      "enum": ["light", "dark", "system"],
+      "default": "light",
+      "x-prompt": {
+        "message": "Which color scheme should the MUI theme use?",
+        "type": "list",
+        "items": [
+          { "value": "light", "label": "Light" },
+          { "value": "dark", "label": "Dark" },
+          { "value": "system", "label": "Light and dark (follows the system)" }
+        ]
+      }
+    },
+    "cssBaseline": {
+      "type": "boolean",
+      "description": "Add MUI's CssBaseline (normalized global styles).",
+      "default": true,
+      "x-prompt": "Add CssBaseline (normalized global styles)?"
+    },
+    "font": {
+      "type": "string",
+      "description": "How to load the Roboto font.",
+      "enum": ["fontsource", "google-fonts", "none"],
+      "default": "fontsource",
+      "x-prompt": {
+        "message": "How should the Roboto font be loaded?",
+        "type": "list",
+        "items": [
+          { "value": "fontsource", "label": "Fontsource (npm package, self-hosted)" },
+          { "value": "google-fonts", "label": "Google Fonts (link in index.html)" },
+          { "value": "none", "label": "Do not load a font" }
+        ]
+      }
+    },
+    "icons": {
+      "type": "boolean",
+      "description": "Install @mui/icons-material.",
+      "default": false,
+      "x-prompt": "Install @mui/icons-material?"
+    },
+    "formErrors": {
+      "type": "boolean",
+      "description": "Add withMuiFormErrors() with the default English messages.",
+      "default": true,
+      "x-prompt": "Add default form error messages (withMuiFormErrors)?"
+    },
+    "strictMode": {
+      "type": "boolean",
+      "description": "Render the React tree in StrictMode (recommended in development).",
+      "default": false
+    }
+  }
+}

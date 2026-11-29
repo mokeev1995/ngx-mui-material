@@ -2,14 +2,35 @@
 
 ## With ng add
 
-`ng add ngx-mui-material` will install the packages and configure the application in one step (stage 6 of the roadmap).
+Run it in a standalone Angular application:
+
+```bash
+ng add ngx-mui-material
+```
+
+The schematic checks that the project is a standalone application on Angular 22 or newer, then:
+
+- adds React, Material UI, Emotion and `ngx-react-interop` to `dependencies` and the React type packages to `devDependencies`, and starts the install;
+- generates `src/app/mui-theme.ts` with your theme and adds `provideMui(withMuiTheme(muiTheme), …)` to `app.config.ts`;
+- loads the Roboto font;
+- running it again changes nothing.
+
+| Option          | Values                               | Default      | Effect                                                |
+| --------------- | ------------------------------------ | ------------ | ----------------------------------------------------- |
+| `--project`     | application name                     | the only one | the application to configure                          |
+| `--theme`       | `light`, `dark`, `system`            | `light`      | color scheme of the generated theme                   |
+| `--cssBaseline` | `true`, `false`                      | `true`       | adds `withCssBaseline()`                              |
+| `--font`        | `fontsource`, `google-fonts`, `none` | `fontsource` | `@fontsource/roboto` styles, or links in `index.html` |
+| `--icons`       | `true`, `false`                      | `false`      | installs `@mui/icons-material`                        |
+| `--formErrors`  | `true`, `false`                      | `true`       | adds `withMuiFormErrors()` with the default messages  |
+| `--strictMode`  | `true`, `false`                      | `false`      | renders the React tree in StrictMode                  |
 
 ## By hand
 
 Install the library, React and Material UI:
 
 ```bash
-npm install ngx-mui-material ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled
+npm install ngx-mui-material ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled @emotion/cache
 npm install --save-dev @types/react @types/react-dom
 ```
 

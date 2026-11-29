@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "build": "ng build ngx-mui-material",
+    "build": "ng build ngx-mui-material && npm run build:schematics",
     "watch": "ng build ngx-mui-material --watch --configuration development",
     "test": "ng test ngx-mui-material --watch=false && ng test docs --watch=false",
     "test:watch": "ng test ngx-mui-material",
@@ -17,7 +17,7 @@
     "spell": "cspell --no-progress --dot \"**/*.{ts,tsx,md,html}\"",
     "knip": "knip",
     "check:package": "publint dist/ngx-mui-material && attw --pack dist/ngx-mui-material --profile esm-only",
-    "verify": "npm run format:check && npm run lint && npm run spell && npm run typecheck && npm run knip && npm run test:tools && npm run test:coverage && npm test && npm run test:browser && npm run build && npm run check:package && npm run check:props && npm run check:catalog && npm run build:docs && npm run test:e2e",
+    "verify": "npm run format:check && npm run lint && npm run spell && npm run typecheck && npm run knip && npm run test:tools && npm run test:coverage && npm test && npm run test:browser && npm run build && npm run check:package && npm run check:props && npm run check:catalog && npm run test:ng-add && npm run build:docs && npm run test:e2e",
     "prepare": "lefthook install",
     "test:tools": "vitest run --config vitest.tools.config.mjs",
     "check:props": "node tools/check-props.mjs",
@@ -25,7 +25,9 @@
     "build:docs": "node tools/build-docs.mjs",
     "test:e2e": "playwright test -c projects/docs/e2e/playwright.config.ts",
     "docs:previews": "node tools/docs-previews.mjs",
-    "check:catalog": "node tools/check-catalog.mjs"
+    "check:catalog": "node tools/check-catalog.mjs",
+    "build:schematics": "node tools/build-schematics.mjs",
+    "test:ng-add": "node tools/ng-add-smoke.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -67,6 +69,7 @@
     "@mui/icons-material": "^9.6.0",
     "@orama/stemmers": "^2.1.1",
     "@playwright/test": "^1.65.1",
+    "@schematics/angular": "^22.3.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

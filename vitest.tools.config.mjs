@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     name: 'tools',
     environment: 'node',
-    include: ['tools/**/*.spec.{mjs,cjs,ts}'],
+    include: ['tools/**/*.spec.{mjs,cjs,ts}', 'projects/ngx-mui-material/schematics/**/*.spec.ts'],
     testTimeout: 60_000,
   },
 });
