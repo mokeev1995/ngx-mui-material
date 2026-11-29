@@ -252,14 +252,18 @@ export const CATALOG: readonly CatalogEntry[] = [
   ),
   material('inputs', 9, 'transfer-list', 'Transfer List', []),
   // Data display
-  material('data-display', 10, 'avatar', 'Avatar', ['MuiAvatar', 'MuiAvatarGroup']),
-  material('data-display', 10, 'badge', 'Badge', ['MuiBadge']),
-  material('data-display', 10, 'chip', 'Chip', ['MuiChip']),
-  material('data-display', 10, 'divider', 'Divider', ['MuiDivider']),
+  material('data-display', 10, 'avatar', 'Avatar', ['MuiAvatar', 'MuiAvatarGroup'], {
+    status: 'stable',
+  }),
+  material('data-display', 10, 'badge', 'Badge', ['MuiBadge'], { status: 'stable' }),
+  material('data-display', 10, 'chip', 'Chip', ['MuiChip'], { status: 'stable' }),
+  material('data-display', 10, 'divider', 'Divider', ['MuiDivider'], { status: 'stable' }),
   material('data-display', 10, 'icons', 'Icons', ['MuiIcon', 'MuiSvgIcon'], {
+    status: 'stable',
     mui: `${MATERIAL}icons/`,
   }),
   material('data-display', 10, 'material-icons', 'Material Icons', ['MuiIcon'], {
+    status: 'stable',
     mui: `${MATERIAL}material-icons/`,
   }),
   material('data-display', 11, 'list', 'List', [
@@ -282,8 +286,10 @@ export const CATALOG: readonly CatalogEntry[] = [
     'MuiTablePagination',
     'MuiTableSortLabel',
   ]),
-  material('data-display', 10, 'tooltip', 'Tooltip', ['MuiTooltip']),
-  material('data-display', 10, 'typography', 'Typography', ['MuiTypography']),
+  material('data-display', 10, 'tooltip', 'Tooltip', ['MuiTooltip'], { status: 'stable' }),
+  material('data-display', 10, 'typography', 'Typography', ['MuiTypography'], {
+    status: 'stable',
+  }),
   // Feedback
   material('feedback', 12, 'alert', 'Alert', ['MuiAlert', 'MuiAlertTitle']),
   material('feedback', 12, 'backdrop', 'Backdrop', ['MuiBackdrop']),

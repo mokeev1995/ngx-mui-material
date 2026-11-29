@@ -128,6 +128,7 @@
             "styles": [
               "node_modules/@ng-doc/app/styles/global.css",
               "node_modules/@ng-doc/app/styles/themes/dark.css",
+              "node_modules/@fontsource/material-icons/index.css",
               "projects/docs/src/styles.scss"
             ],
             "server": "projects/docs/src/main.server.ts",

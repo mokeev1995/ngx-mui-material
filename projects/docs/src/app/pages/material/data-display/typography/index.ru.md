@@ -1,0 +1,37 @@
+Typography выводит текст одним из стилей темы с подходящим семантическим элементом.
+
+Документация MUI: <https://mui.com/material-ui/typography/>.
+
+## Типы
+
+`variant` выбирает один из стилей типографики темы; каждый соответствует семантическому элементу (`h1`–`h6`, `p` …).
+
+{{ NgDocActions.demo('TypographyTypesDemo') }}
+
+## Свойство component
+
+`component` меняет элемент, не меняя внешний вид.
+
+{{ NgDocActions.demo('TypographyComponentDemo') }}
+
+## Выравнивание и перенос
+
+`align`, `gutterBottom`, `noWrap`, `color` и `sx` для обычных настроек.
+
+{{ NgDocActions.demo('TypographyLayoutDemo') }}
+
+## Песочница
+
+{{ NgDocActions.playground('TypographyPlayground') }}
+
+## Особенности Angular
+
+Заголовки на странице документа — это `mui-typography` с `component`, который соответствует структуре документа. Сами стили меняются темой (гайд Theming).
+
+## Доступность
+
+Элемент выбирайте по структуре, а `variant` — по виду: `component="h2"` с `variant="h5"` сохраняет правильную структуру.
+
+## API
+
+`MuiTypography`. React API: <https://mui.com/material-ui/api/typography/>.

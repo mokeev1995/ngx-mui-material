@@ -22,7 +22,7 @@
 | 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`           | [stage-07](reviews/stage-07.md) |
 | 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`           | [stage-08](reviews/stage-08.md) |
 | 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review` | [stage-09](reviews/stage-09.md) |
-| 10   | Material — Data display I                              | ⬜     |              |                                                   |                                 |
+| 10   | Material — Data display I                              | 🔄     |              |                                                   |                                 |
 | 11   | Material — Data display II                             | ⬜     |              |                                                   |                                 |
 | 12   | Material — Feedback                                    | ⬜     |              |                                                   |                                 |
 | 13   | Material — Surfaces                                    | ⬜     |              |                                                   |                                 |
@@ -286,18 +286,30 @@
 
 ### Этап 10 — Material — Data display I (`ngx-mui-material/material`)
 
-| Экспорт                  | Страница         | Селектор           | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| ------------------------ | ---------------- | ------------------ | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiAvatar                | `avatar`         | `mui-avatar`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiAvatarGroup           | `avatar`         | `mui-avatar-group` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiBadge                 | `badge`          | `mui-badge`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiChip                  | `chip`           | `mui-chip`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDivider               | `divider`        | `mui-divider`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiIcon                  | `icons`          | `mui-icon`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiSvgIcon               | `icons`          | `mui-svg-icon`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiIcon (Material Icons) | `material-icons` | ➖                 | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTooltip               | `tooltip`        | `mui-tooltip`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTypography            | `typography`     | `mui-typography`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт                  | Страница         | Селектор           | Children                               | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos    | Preview | Статус  |
+| ------------------------ | ---------------- | ------------------ | -------------------------------------- | ---- | ------- | ----- | ------- | ------- | --- | --- | -------- | ------- | ------- |
+| MuiAvatar                | `avatar`         | `mui-avatar`       | collect (в `avatar-group`)             | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 8/8      | ✅      | ✅ done |
+| MuiAvatarGroup           | `avatar`         | `mui-avatar-group` | collect (`mui-avatar`)                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (avatar) | ✅      | ✅ done |
+| MuiBadge                 | `badge`          | `mui-badge`        | context (один элемент)                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7      | ✅      | ✅ done |
+| MuiChip                  | `chip`           | `mui-chip`         | slots (`avatar`, `icon`, `deleteIcon`) | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/8      | ✅      | ✅ done |
+| MuiDivider               | `divider`        | `mui-divider`      | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4      | ✅      | ✅ done |
+| MuiIcon                  | `icons`          | `mui-icon`         | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5      | ✅      | ✅ done |
+| MuiSvgIcon               | `icons`          | `mui-svg-icon`     | data (`path`)                          | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (icons)  | ✅      | ✅ done |
+| MuiIcon (Material Icons) | `material-icons` | ➖                 | ➖                                     | ➖   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | 1/1      | ✅      | ✅ done |
+| MuiTooltip               | `tooltip`        | `mui-tooltip`      | свой якорь `<span>`                    | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 8/12     | ✅      | ✅ done |
+| MuiTypography            | `typography`     | `mui-typography`   | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4      | ✅      | ✅ done |
+
+Задачи этапа 10:
+
+- [x] Аудит детей: `AvatarGroup` клонирует детей (`className`, `variant`) — `mui-avatar-group` собирает `mui-avatar` (ADR 0004); `Chip` клонирует `avatar`/`icon`/`deleteIcon` — шаблоны `reactSlot`; `Tooltip` клонирует единственного ребёнка — свой якорь `<span>` (`internal/tooltip-anchor.ts`)
+- [x] `Chip`: вход `deletable` — MUI показывает иконку удаления при любом `onDelete`, а выход обёртки подключён всегда
+- [x] `SvgIcon`: форма задаётся входом `path` — содержимое, проецируемое в `<svg>`, превращается в HTML-узлы и не рисуется
+- [x] `Tooltip`: атрибуты `id`/`aria-*` идут на якорь (`MUI_MANUAL_DOM_ATTRIBUTES`), `title` — текст подсказки (строка или `reactSlot="title"`)
+- [x] Шрифт Material Icons для документации — `@fontsource/material-icons` (devDependency) и класс `.material-icons` в `styles.scss`
+- [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь), раздел Customization; Chip — «Multiline chip»
+- [ ] Отложено: Divider — «List dividers» и «Subheader dividers» (нужен `List`, этап 11); Typography — «Theme» и «Variant mapping» (в гайде Theming)
+- [ ] Отложено: Tooltip — Transitions, Triggers, Distance/Offset, Customization (нужны `Fade`/`Zoom` этапа 17 и `slotProps`-демо)
+- [ ] Отложено: Material Icons — полный поиск по каталогу (в демо подборка из 40 иконок), Icons — Font Awesome, Create SvgIcon
 
 ### Этап 11 — Material — Data display II (`ngx-mui-material/material`)
 

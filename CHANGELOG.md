@@ -20,6 +20,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 - Forms guide (sections 1-7), Text Field and Textarea Autosize pages in English and Russian.
 - Release workflow with npm Trusted Publishing (OIDC).
 - Selects and autocomplete in `ngx-mui-material/material`: `MuiSelect` (with `multiple`), `MuiNativeSelect` (options as data) and `MuiAutocomplete` (value, array with `multiple`, string with `freeSolo`; `(inputChange)`; `<ng-template #option>`) are form controls (`[(value)]`, `formControlName`, `ngModel`, `[formField]`). `mui-menu-item` is collected by `mui-select` and by `mui-text-field` with `select`. `createFilterOptions` is re-exported. Pages Select and Autocomplete (EN/RU).
+- Data display in `ngx-mui-material/material`: `MuiAvatar` and `MuiAvatarGroup` (the group renders its avatars: `max`, `total`, `spacing`), `MuiBadge`, `MuiChip` (`[deletable]` shows the delete icon and `(delete)` reports it; `avatar`, `icon`, `deleteIcon` and `label` take `<ng-template reactSlot>`), `MuiDivider`, `MuiIcon`, `MuiSvgIcon` (the shape comes from `path`), `MuiTooltip` (content in an anchor `<span>`; `title` is a string or a template) and `MuiTypography`. Docs pages Avatar, Badge, Chip, Divider, Icons, Material Icons, Tooltip and Typography in English and Russian.
 
 ### Fixed
 

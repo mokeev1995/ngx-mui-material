@@ -5,6 +5,38 @@ import type { Type } from '@angular/core';
  * gallery image by `npm run docs:previews`. A page gets an entry when its first demo is written.
  */
 export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = {
+  avatar: () =>
+    import('../pages/material/data-display/avatar/demos/avatar-basic-demo').then(
+      (m) => m.AvatarBasicDemo,
+    ),
+  badge: () =>
+    import('../pages/material/data-display/badge/demos/badge-color-demo').then(
+      (m) => m.BadgeColorDemo,
+    ),
+  chip: () =>
+    import('../pages/material/data-display/chip/demos/chip-actions-demo').then(
+      (m) => m.ChipActionsDemo,
+    ),
+  divider: () =>
+    import('../pages/material/data-display/divider/demos/divider-text-demo').then(
+      (m) => m.DividerTextDemo,
+    ),
+  icons: () =>
+    import('../pages/material/data-display/icons/demos/icons-svg-icon-demo').then(
+      (m) => m.IconsSvgIconDemo,
+    ),
+  'material-icons': () =>
+    import('../pages/material/data-display/material-icons/demos/material-icons-search-demo').then(
+      (m) => m.MaterialIconsSearchDemo,
+    ),
+  tooltip: () =>
+    import('../pages/material/data-display/tooltip/demos/tooltip-positioned-demo').then(
+      (m) => m.TooltipPositionedDemo,
+    ),
+  typography: () =>
+    import('../pages/material/data-display/typography/demos/typography-types-demo').then(
+      (m) => m.TypographyTypesDemo,
+    ),
   button: () =>
     import('../pages/material/inputs/button/demos/button-basic-demo').then(
       (m) => m.ButtonBasicDemo,

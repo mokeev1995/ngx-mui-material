@@ -1,0 +1,67 @@
+Подсказка — короткий текст, который появляется при наведении на элемент или фокусе.
+
+Документация MUI: <https://mui.com/material-ui/react-tooltip/>.
+
+## Простая подсказка
+
+`title` — текст; проецируемое содержимое показывает его при наведении и фокусе.
+
+{{ NgDocActions.demo('TooltipBasicDemo') }}
+
+## Расположение
+
+`placement` принимает двенадцать положений.
+
+{{ NgDocActions.demo('TooltipPositionedDemo') }}
+
+## Стрелка
+
+`arrow` добавляет указатель на элемент.
+
+{{ NgDocActions.demo('TooltipArrowDemo') }}
+
+## Управляемая подсказка
+
+`open` с `(opened)` и `(closed)` позволяет решать, когда её показывать.
+
+{{ NgDocActions.demo('TooltipControlledDemo') }}
+
+## Переменная ширина
+
+Заголовок — строка или шаблон для разметки. Длинный текст переносится сам.
+
+{{ NgDocActions.demo('TooltipVariableWidthDemo') }}
+
+## Следование за курсором
+
+`followCursor` привязывает подсказку к указателю.
+
+{{ NgDocActions.demo('TooltipFollowCursorDemo') }}
+
+## Задержка
+
+`enterDelay`, `leaveDelay` и `enterNextDelay` в миллисекундах.
+
+{{ NgDocActions.demo('TooltipDelayDemo') }}
+
+## Выключенные элементы
+
+Выключенный контрол не выдаёт событий, поэтому подсказка не открылась бы. События получает якорь вокруг содержимого.
+
+{{ NgDocActions.demo('TooltipDisabledDemo') }}
+
+## Песочница
+
+{{ NgDocActions.playground('TooltipPlayground') }}
+
+## Особенности Angular
+
+MUI нужен один измеримый дочерний элемент, к которому можно привязаться, поэтому `mui-tooltip` оборачивает содержимое в строчно-блочный `<span>` (якорь). `id`, `aria-label` и другие DOM-атрибуты `mui-tooltip` попадают на этот span; `title` — текст подсказки. Заголовок — строка или `<ng-template reactSlot="title">`.
+
+## Доступность
+
+Подсказка показывается и при фокусе, и при наведении, скрывается по Escape. Она называет якорь (`aria-label`), если `describeChild` не делает её описанием. Не кладите в неё то, что требует клика.
+
+## API
+
+`MuiTooltip`. React API: <https://mui.com/material-ui/api/tooltip/>.

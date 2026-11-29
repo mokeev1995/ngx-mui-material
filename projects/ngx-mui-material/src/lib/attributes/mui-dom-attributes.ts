@@ -80,7 +80,8 @@ export class MuiDomAttributes {
   }));
 
   constructor() {
-    if (!inject(MUI_MANUAL_DOM_ATTRIBUTES, { optional: true })) {
+    // `self`: a wrapper nested in one that places the attributes itself still contributes its own.
+    if (!inject(MUI_MANUAL_DOM_ATTRIBUTES, { optional: true, self: true })) {
       contributeReactProps(() => this.attributes());
     }
   }
