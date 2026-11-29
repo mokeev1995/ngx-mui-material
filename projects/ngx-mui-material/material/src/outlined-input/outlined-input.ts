@@ -40,7 +40,7 @@ type Slots = {
  */
 @Component({
   selector: 'mui-outlined-input',
-  template: '',
+  template: '<ng-content />',
   host: { style: 'display: contents' },
   hostDirectives: [MUI_DOM_ATTRIBUTES, MuiFormControlBinding],
   providers: [

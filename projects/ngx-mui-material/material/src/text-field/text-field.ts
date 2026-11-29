@@ -131,6 +131,7 @@ export class MuiTextField implements FormValueControl<string> {
     props: () => {
       const { id, native } = splitInputAttributes(this.attributes.attributes());
       const slotProps = this.slotProps();
+      const slotInput = slotProps?.input;
       return {
         id,
         name: this.name() || undefined,
@@ -142,8 +143,9 @@ export class MuiTextField implements FormValueControl<string> {
         slotProps: {
           ...slotProps,
           input: {
-            ...(slotProps?.input as object | undefined),
-            readOnly: this.field.readonly() || undefined,
+            ...(slotInput as object | undefined),
+            readOnly:
+              this.field.readonly() || (slotInput as { readOnly?: boolean } | undefined)?.readOnly,
           },
           htmlInput: { ...(slotProps?.htmlInput as object | undefined), ...native },
         },

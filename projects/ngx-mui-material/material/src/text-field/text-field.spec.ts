@@ -255,3 +255,17 @@ describe('MuiTextField name', () => {
     expect(input(el).hasAttribute('name')).toBe(false);
   });
 });
+
+@Component({
+  imports: [MuiTextField],
+  template: `<mui-text-field [slotProps]="{ input: { readOnly: true } }" value="fixed" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SlotReadOnly {}
+
+describe('MuiTextField slotProps', () => {
+  it('keeps a readOnly set through slotProps.input', async () => {
+    const { el } = await renderHost(SlotReadOnly);
+    expect(input(el).readOnly).toBe(true);
+  });
+});

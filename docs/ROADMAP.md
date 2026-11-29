@@ -19,7 +19,7 @@
 | 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`    | `fix(docs): address stage 4 review`       | [stage-04](reviews/stage-04.md) |
 | 5    | Material — кнопки                                      | ✅     | `d4ad408`    | `fix(material): address stage 5 review`   | [stage-05](reviews/stage-05.md) |
 | 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`     | [stage-06](reviews/stage-06.md) |
-| 7    | Material — текстовые поля и обвязка форм               | 🔄     |              |                                           |                                 |
+| 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`   | [stage-07](reviews/stage-07.md) |
 | 8    | Material — выбор                                       | ⬜     |              |                                           |                                 |
 | 9    | Material — Select и Autocomplete                       | ⬜     |              |                                           |                                 |
 | 10   | Material — Data display I                              | ⬜     |              |                                           |                                 |
@@ -230,6 +230,7 @@
 - [x] `MuiFormLabel` сделан здесь (этап 8: страница `radio-group`)
 - [x] Тест «быстрый ввод 20 символов не теряется»; контекст `FormControl`
 - [x] Гайд Forms v1: разделы 1–7 (`[(value)]`, Signal Forms, Reactive, template-driven, сообщения, `showWhen`, disabled/readonly) с живыми демо, EN/RU; docs-приложение подключает `withMuiFormErrors`
+- [ ] Отложено: тексты библиотеки (`aria-label` индикатора `pending`) — локализация, этап 28
 - [ ] Отложено: `select`-режим TextField (демо «Select») — этап 9 (`mui-menu-item`)
 - [ ] Отложено: добавить TextField/Input* в главное демо Forms (этап 24)
 

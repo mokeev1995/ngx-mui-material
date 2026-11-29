@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormField, form, required } from '@angular/forms/signals';
+import { ReactSlot } from 'ngx-react-interop';
 import { flush } from '../../../test/act';
 import { describeWrapperContract } from '../../../test/contract';
 import { describeFormControlContract } from '../../../test/forms-contract';
 import { renderHost } from '../../../test/render';
+import { MuiInputAdornment } from '../input-adornment/input-adornment';
 import { MuiInputBase } from './input-base';
 
 describeWrapperContract({
@@ -130,3 +132,23 @@ describe('MuiInputBase', () => {
 class Labelled {
   readonly value = signal('');
 }
+
+@Component({
+  imports: [MuiInputBase, MuiInputAdornment, ReactSlot],
+  template: `<mui-input-base [pending]="true">
+    <ng-template reactSlot="endAdornment"
+      ><mui-input-adornment position="end">kg</mui-input-adornment></ng-template
+    >
+  </mui-input-base>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Adorned {}
+
+describe('MuiInputBase adornments', () => {
+  it('takes an adornment from a template and puts the pending indicator after it', async () => {
+    const { el } = await renderHost(Adorned);
+    const ends = [...el.querySelectorAll('.MuiInputAdornment-positionEnd')];
+    expect(ends[0]?.textContent).toContain('kg');
+    expect(ends[1]?.querySelector('.MuiCircularProgress-root')).not.toBeNull();
+  });
+});

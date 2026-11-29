@@ -33,7 +33,7 @@ import { inputFieldProps, InputBaseWithPending } from '../internal/text-input';
  */
 @Component({
   selector: 'mui-input-base',
-  template: '',
+  template: '<ng-content />',
   host: { style: 'display: contents' },
   hostDirectives: [MUI_DOM_ATTRIBUTES, MuiFormControlBinding],
   providers: [

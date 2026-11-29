@@ -6,6 +6,8 @@ import { t } from './i18n/i18n';
  * When the demos show validation errors. The Forms guide has a switch for it; the documentation
  * app reads it through `withMuiFormErrors({ showWhen })`, a function that reads a signal.
  */
+// Written only in the browser (the Forms guide switch): never set it during server rendering,
+// the module state is shared by all requests.
 export const demoShowErrorsWhen = signal<'touched' | 'dirty' | 'submitted'>('touched');
 
 /** Messages of the demos: Russian in the Russian build, the library's English defaults otherwise. */
