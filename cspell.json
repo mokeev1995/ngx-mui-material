@@ -24,5 +24,5 @@
     "project-words.txt",
     "projects/docs/public/previews"
   ],
-  "ignoreRegExpList": ["/ɵ\\w+/g"]
+  "ignoreRegExpList": ["/ɵ\\w+/g", "/\\b[0-9a-f]{7}\\b/g"]
 }

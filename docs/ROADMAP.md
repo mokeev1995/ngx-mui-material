@@ -20,7 +20,7 @@
 | 5    | Material — кнопки                                      | ✅     | `d4ad408`    | `fix(material): address stage 5 review`   | [stage-05](reviews/stage-05.md) |
 | 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`     | [stage-06](reviews/stage-06.md) |
 | 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`   | [stage-07](reviews/stage-07.md) |
-| 8    | Material — выбор                                       | 🔄     |              |                                           |                                 |
+| 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`   | [stage-08](reviews/stage-08.md) |
 | 9    | Material — Select и Autocomplete                       | ⬜     |              |                                           |                                 |
 | 10   | Material — Data display I                              | ⬜     |              |                                           |                                 |
 | 11   | Material — Data display II                             | ⬜     |              |                                           |                                 |
