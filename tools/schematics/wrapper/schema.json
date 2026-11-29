@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "NgxMuiMaterialWrapper",
+  "title": "Wrapper of a MUI component",
+  "type": "object",
+  "properties": {
+    "entry": { "type": "string", "description": "Entry point, e.g. material or x-data-grid." },
+    "name": {
+      "type": "string",
+      "description": "File and selector name in kebab case, e.g. toggle-button-group.",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "$default": { "$source": "argv", "index": 0 }
+    },
+    "react": {
+      "type": "string",
+      "description": "The MUI component's export name, e.g. ToggleButtonGroup."
+    },
+    "from": {
+      "type": "string",
+      "description": "Module to import from. Default @mui/material/<react>."
+    },
+    "named": {
+      "type": "boolean",
+      "default": false,
+      "description": "Named export instead of the default export (MUI X)."
+    },
+    "props": {
+      "type": "string",
+      "description": "Props type, with type arguments for generic ones. Default <react>Props."
+    },
+    "root": {
+      "type": "string",
+      "description": "CSS selector of the MUI root element. Default .Mui<react>-root."
+    },
+    "docs": {
+      "type": "string",
+      "description": "MUI documentation URL. Default for material: https://mui.com/material-ui/react-<name>/."
+    },
+    "formControl": {
+      "type": "string",
+      "enum": ["value", "checked"],
+      "description": "Make it a form control."
+    },
+    "collector": {
+      "type": "boolean",
+      "default": false,
+      "description": "The component renders the children that register with it (ADR 0004)."
+    },
+    "collectedBy": {
+      "type": "string",
+      "description": "Name of the collecting parent wrapper, e.g. tabs."
+    },
+    "specOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Create only the spec (red), not the wrapper."
+    }
+  },
+  "required": ["entry", "name", "react"]
+}

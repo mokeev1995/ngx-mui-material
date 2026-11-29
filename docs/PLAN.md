@@ -587,30 +587,30 @@ Scopes коммитов (`scope-enum`): `repo, core, forms, material, lab, route
 
 ### 3.4 `package.json` (корень) — скрипты
 
-| Скрипт                    | Команда                                                                                                                                                                                                                            |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `start`                   | `ng serve docs`                                                                                                                                                                                                                    |
-| `build`                   | `ng build ngx-mui-material && npm run build:schematics`                                                                                                                                                                            |
-| `build:schematics`        | `tsc -p projects/ngx-mui-material/schematics/tsconfig.json && node tools/copy-schematic-assets.mjs`                                                                                                                                |
-| `build:docs`              | `ng build docs` (EN + RU, см. спайк S6)                                                                                                                                                                                            |
-| `test`                    | `ng test ngx-mui-material --watch=false && ng test docs --watch=false`                                                                                                                                                             |
-| `test:watch`              | `ng test ngx-mui-material`                                                                                                                                                                                                         |
-| `test:browser`            | `ng test ngx-mui-material --configuration=browser --watch=false`                                                                                                                                                                   |
-| `test:coverage`           | `ng test ngx-mui-material --watch=false --coverage`                                                                                                                                                                                |
-| `test:schematics`         | `vitest run --config vitest.schematics.config.mjs` (`tools/schematics` и `projects/ngx-mui-material/schematics`)                                                                                                                   |
-| `test:ng-add`             | `node tools/ng-add-smoke.mjs` (pack → `ng new` во временной папке → `ng add <tgz> --defaults` → `ng build` → Playwright-проверка)                                                                                                  |
-| `test:e2e`                | `playwright test -c projects/docs/e2e/playwright.config.ts`                                                                                                                                                                        |
-| `lint` / `lint:fix`       | `eslint .` / `eslint . --fix`                                                                                                                                                                                                      |
-| `format` / `format:check` | `prettier --write .` / `prettier --check .`                                                                                                                                                                                        |
-| `typecheck`               | `tsc -b --noEmit`                                                                                                                                                                                                                  |
-| `spell`                   | `cspell --no-progress "**/*.{ts,md,html,json}"`                                                                                                                                                                                    |
-| `knip`                    | `knip`                                                                                                                                                                                                                             |
-| `check:package`           | `publint dist/ngx-mui-material && attw --pack dist/ngx-mui-material --profile esm-only`                                                                                                                                            |
-| `check:props`             | `node tools/check-props.mjs`                                                                                                                                                                                                       |
-| `check:catalog`           | `node tools/check-catalog.mjs`                                                                                                                                                                                                     |
-| `docs:previews`           | `node tools/docs-previews.mjs`                                                                                                                                                                                                     |
-| `verify`                  | `format:check` → `lint` → `spell` → `typecheck` → `knip` → `test:schematics` → `test:coverage` → `test` → `test:browser` → `build` → `check:package` → `check:props` → `check:catalog` → `test:ng-add` → `build:docs` → `test:e2e` |
-| `prepare`                 | `lefthook install`                                                                                                                                                                                                                 |
+| Скрипт                    | Команда                                                                                                                                                                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`                   | `ng serve docs`                                                                                                                                                                                                               |
+| `build`                   | `ng build ngx-mui-material && npm run build:schematics`                                                                                                                                                                       |
+| `build:schematics`        | `tsc -p projects/ngx-mui-material/schematics/tsconfig.json && node tools/copy-schematic-assets.mjs`                                                                                                                           |
+| `build:docs`              | `ng build docs` (EN + RU, см. спайк S6)                                                                                                                                                                                       |
+| `test`                    | `ng test ngx-mui-material --watch=false && ng test docs --watch=false`                                                                                                                                                        |
+| `test:watch`              | `ng test ngx-mui-material`                                                                                                                                                                                                    |
+| `test:browser`            | `ng test ngx-mui-material --configuration=browser --watch=false`                                                                                                                                                              |
+| `test:coverage`           | `ng test ngx-mui-material --watch=false --coverage`                                                                                                                                                                           |
+| `test:tools`              | `vitest run --config vitest.tools.config.mjs` (`tools/`: dev-схематики и проверки; ROADMAP D14)                                                                                                                               |
+| `test:ng-add`             | `node tools/ng-add-smoke.mjs` (pack → `ng new` во временной папке → `ng add <tgz> --defaults` → `ng build` → Playwright-проверка)                                                                                             |
+| `test:e2e`                | `playwright test -c projects/docs/e2e/playwright.config.ts`                                                                                                                                                                   |
+| `lint` / `lint:fix`       | `eslint .` / `eslint . --fix`                                                                                                                                                                                                 |
+| `format` / `format:check` | `prettier --write .` / `prettier --check .`                                                                                                                                                                                   |
+| `typecheck`               | `tsc -b --noEmit`                                                                                                                                                                                                             |
+| `spell`                   | `cspell --no-progress "**/*.{ts,md,html,json}"`                                                                                                                                                                               |
+| `knip`                    | `knip`                                                                                                                                                                                                                        |
+| `check:package`           | `publint dist/ngx-mui-material && attw --pack dist/ngx-mui-material --profile esm-only`                                                                                                                                       |
+| `check:props`             | `node tools/check-props.mjs`                                                                                                                                                                                                  |
+| `check:catalog`           | `node tools/check-catalog.mjs`                                                                                                                                                                                                |
+| `docs:previews`           | `node tools/docs-previews.mjs`                                                                                                                                                                                                |
+| `verify`                  | `format:check` → `lint` → `spell` → `typecheck` → `knip` → `test:tools` → `test:coverage` → `test` → `test:browser` → `build` → `check:package` → `check:props` → `check:catalog` → `test:ng-add` → `build:docs` → `test:e2e` |
+| `prepare`                 | `lefthook install`                                                                                                                                                                                                            |
 
 Прочие поля: `"engines": { "node": ">=24.15.0" }` (требование NG-DOC), `"packageManager": "npm@10.9.8"`; `.nvmrc` = `24`.
 
@@ -621,7 +621,7 @@ Scopes коммитов (`scope-enum`): `repo, core, forms, material, lab, route
 | Job       | Шаги                                                                                                                                                                         |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `quality` | format:check, lint, spell, typecheck, knip, commitlint по диапазону коммитов PR                                                                                              |
-| `unit`    | test:schematics, test:coverage (артефакт `coverage/lcov.info`), test                                                                                                         |
+| `unit`    | test:tools, test:coverage (артефакт `coverage/lcov.info`), test                                                                                                              |
 | `browser` | `npx playwright install --with-deps chromium`, test:browser                                                                                                                  |
 | `build`   | build, check:package, check:props, check:catalog; артефакт `dist/ngx-mui-material`                                                                                           |
 | `ng-add`  | после `build`: test:ng-add на артефакте                                                                                                                                      |
@@ -904,7 +904,7 @@ devDependency в корне схематик не ставит: команду `
 - каждая запись каталога есть в `docs/ROADMAP.md` (по `id`), статусы согласованы (`stable` ⇔ строка ROADMAP отмечена);
 - каждая запись с `formControl: true` используется в главном демо Forms — начиная с этапа 24, до этого проверка выключена флагом с записью в ROADMAP.
 
-**3.9. CI:** в job `unit` добавить `test:schematics`, в job `build` — `check:props` и `check:catalog`.
+**3.9. CI:** в job `unit` добавить `test:tools`, в job `build` — `check:props` и `check:catalog`.
 
 Коммит: `feat(schematics): wrapper, entry-point and docs-page generators with API coverage checks`.
 
@@ -1671,7 +1671,7 @@ Angular-специфика: `chatAdapter(...)` — адаптер бэкенда
 1. `npm run verify` — все гейты зелёные. Набор гейтов растёт по этапам; какие гейты активны, указано в ROADMAP.
 2. `npx ng test ngx-mui-material --watch=false --coverage` — покрытие ≥ 90 %.
 3. `npm run test:browser` — layout-тесты в Chromium.
-4. `npm run test:schematics` и (с этапа 6) `npm run test:ng-add` — `ng add` работает в чистом приложении.
+4. `npm run test:tools` и (с этапа 6) `npm run test:ng-add` — `ng add` работает в чистом приложении.
 5. `npm run check:props && npm run check:catalog` — нет пропусков props и DoD (с этапа 24 — и полноты демо Forms).
 6. `npm run build && npm run check:package` — пакет корректен (publint, attw): каждый entry point есть в `exports` в `dist/ngx-mui-material/package.json`, `schematics/collection.json` на месте.
 7. `npm run build:docs && npm run test:e2e` — все страницы каталога открываются в EN и RU, нет ошибок консоли, axe чист; с этапа 24 проходят сценарии формы.

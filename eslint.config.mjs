@@ -25,6 +25,43 @@ const decoratorApis = {
     'Use signal APIs (input(), output(), model(), viewChild(), contentChildren(), host: {}): the library is zoneless and signal-only.',
 };
 
+/** Imports that cross entry point boundaries (PLAN §1.2). */
+const boundaries = {
+  testing: {
+    group: ['ngx-mui-material/testing'],
+    message: 'ngx-mui-material/testing is for specs only.',
+  },
+  relative: {
+    regex: '^(\\.\\./)+([a-z0-9-]+/)?src/',
+    message: 'Import other entry points by package name (ngx-mui-material, ngx-mui-material/…).',
+  },
+  secondary: {
+    group: ['ngx-mui-material/*'],
+    message: 'The core entry point must not import secondary entry points.',
+  },
+  mui: {
+    group: ['ngx-mui-material/x-*', 'ngx-mui-material/lab'],
+    message: 'ngx-mui-material/material must not import MUI X or Lab entry points.',
+  },
+};
+
+/**
+ * `no-restricted-imports` with the decorator ban and the given boundaries. Flat config replaces the
+ * rule as a whole for a file, so every block repeats the full list.
+ */
+const restrictImports = (...patterns) => [
+  'error',
+  { paths: [decoratorApis], patterns: patterns.map((pattern) => boundaries[pattern]) },
+];
+
+const librarySources = ['projects/ngx-mui-material/**/*.ts', 'projects/ngx-mui-material/**/*.tsx'];
+const libraryTests = [
+  '**/*.spec.ts',
+  '**/*.spec.tsx',
+  'projects/ngx-mui-material/test/**',
+  'projects/ngx-mui-material/testing/**',
+];
+
 export default defineConfig([
   {
     ignores: [
@@ -76,6 +113,24 @@ export default defineConfig([
         { type: 'element', prefix: 'mui', style: 'kebab-case' },
       ],
     },
+  },
+  {
+    files: librarySources,
+    ignores: libraryTests,
+    rules: { 'no-restricted-imports': restrictImports('testing', 'relative') },
+  },
+  {
+    files: ['projects/ngx-mui-material/src/**/*.ts', 'projects/ngx-mui-material/src/**/*.tsx'],
+    ignores: libraryTests,
+    rules: { 'no-restricted-imports': restrictImports('testing', 'relative', 'secondary') },
+  },
+  {
+    files: [
+      'projects/ngx-mui-material/material/**/*.ts',
+      'projects/ngx-mui-material/material/**/*.tsx',
+    ],
+    ignores: libraryTests,
+    rules: { 'no-restricted-imports': restrictImports('testing', 'relative', 'mui') },
   },
   {
     // Every public symbol of the library has TSDoc.

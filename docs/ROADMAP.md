@@ -15,7 +15,7 @@
 | 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`    | `fix(repo): address stage 0 review` | [stage-00](reviews/stage-00.md) |
 | 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`  | [stage-01](reviews/stage-01.md) |
 | 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`    | `fix(core): address stage 2 review` | [stage-02](reviews/stage-02.md) |
-| 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ⬜     |              |                                     |                                 |
+| 3    | Dev-схематики и проверки `check:props`/`check:catalog` | 🔄     |              |                                     |                                 |
 | 4    | Фундамент документации (NG-DOC)                        | ⬜     |              |                                     |                                 |
 | 5    | Material — кнопки                                      | ⬜     |              |                                     |                                 |
 | 6    | `ng add`                                               | ⬜     |              |                                     |                                 |
@@ -49,7 +49,8 @@
 
 - [x] format:check · lint · spell · typecheck · knip · test:coverage · test · build · check:package (этап 0)
 - [x] test:browser (этап 2)
-- [ ] test:schematics · check:props · check:catalog (этап 3)
+- [x] test:tools · check:props (этап 3)
+- [ ] check:catalog (этап 4)
 - [ ] build:docs · test:e2e (этап 4)
 - [ ] test:ng-add (этап 6)
 
@@ -58,7 +59,7 @@
 ### Публикация в npm (напоминание пользователю обязательно)
 
 - [ ] NPM1 **Напомнить пользователю о первой публикации** сразу после первого этапа, после которого библиотеку полезно ставить (план — этап 5 или 6), и повторять в конце каждого следующего этапа до подтверждения. Шаги: `npm install -g npm@latest` → `npm run build` → `npm login` → `cd dist/ngx-mui-material && npm publish --access public` (или `npm stage publish` + 2FA) → trusted publisher на npmjs.com (GitHub Actions: `mokeev1995` / `ngx-mui-material` / `release.yml`) или `npm trust github ngx-mui-material --file release.yml --repo mokeev1995/ngx-mui-material --allow-publish` → первый релиз через workflow в течение 2 дней → «Require two-factor authentication and disallow tokens». Причина: npm привязывает Trusted Publishing только к существующему пакету (D10).
-- [ ] NPM2 Тесты для `tools/semver-at-least.mjs` (проверка версии npm в `release.yml`) — вместе с инфраструктурой тестов `tools/` на этапе 3.
+- [x] NPM2 Тесты для `tools/semver-at-least.mjs` (`npm run test:tools`)
 
 ### Этап 0 — Bootstrap
 
@@ -112,15 +113,16 @@
 
 ### Этап 3 — Dev-схематики и проверки
 
-- [ ] 3.1 Коллекция `tools/schematics`, регистрация в `angular.json`
-- [ ] 3.2 `naming.cjs` + тесты таблицы R1–R5
-- [ ] 3.3 `props.cjs` + тесты
-- [ ] 3.4 Схематик `entry-point`
-- [ ] 3.5 Схематик `wrapper` (`--spec-only`, `--form-control`, `--collector`, `--collected-by`)
-- [ ] 3.6 Схематик `docs-page`
-- [ ] 3.7 `check-props.mjs`
-- [ ] 3.8 `check-catalog.mjs`
-- [ ] 3.9 CI: `test:schematics`, `check:props`, `check:catalog`
+- [x] 3.1 Коллекция `tools/schematics` (`ng g ./tools/schematics:…`, без регистрации в `angular.json`, D12)
+- [x] 3.2 `naming.cjs` + тесты таблицы R1–R5
+- [x] 3.3 `props.cjs` + тесты
+- [x] 3.4 Схематик `entry-point`
+- [x] 3.5 Схематик `wrapper` (`--spec-only`, `--form-control`, `--collector`, `--collected-by`), проверка `tsc` сгенерированного кода
+- [-] 3.6 Схематик `docs-page` — перенесён на этап 4 (нужно приложение docs, D13)
+- [x] 3.7 `check-props.mjs`
+- [-] 3.8 `check-catalog.mjs` — перенесён на этап 4 (нужен каталог docs, D13)
+- [x] 3.9 CI: `test:tools`, `check:props` (`check:catalog` — этап 4)
+- [x] 3.10 Границы entry points в ESLint (`no-restricted-imports`, накопительный список)
 
 ### Этап 4 — Документация
 
@@ -136,6 +138,8 @@
 - [ ] 4.8 Категории навигации
 - [ ] 4.9 E2E: pages, a11y, i18n, search
 - [ ] 4.10 `.claude/launch.json`, CI job `docs`, `docs.yml`
+- [ ] 4.12 Схематик `docs-page` (перенесён с 3.6)
+- [ ] 4.13 `check-catalog.mjs` + CI (перенесён с 3.8)
 - [ ] 4.11 Проверить стили Emotion в SSR/prerender (Node): ключ кэша и `nonce` (D8)
 
 ### Этап 6 — `ng add`
@@ -606,6 +610,10 @@
 | D9  | 2026-11-29 | Куда идут `aria-*` у составных контролов                                                                                                                 | MUI TextField ставит `aria-label` на корневой `div`. `MUI_MANUAL_DOM_ATTRIBUTES`: контрол сам кладёт атрибуты (например, в `slotProps.htmlInput`)                                                              |
 | D10 | 2026-11-29 | Публикация в npm                                                                                                                                         | Trusted Publishing (OIDC) в `release.yml`, без `NPM_TOKEN`. Первую версию пользователь публикует вручную (npm требует существующий пакет)                                                                      |
 | D11 | 2026-11-29 | `injectFirst` и глобальные стили                                                                                                                         | Emotion `prepend` не действует на `Global`: используем `insertionPoint` (`<meta name="mui-insertion-point">` в начале `<head>`) и первый тег кэша                                                              |
+| D12 | 2026-11-29 | Как вызывать dev-схематики                                                                                                                               | `npx ng g ./tools/schematics:<name>`: в `tools/schematics` лежит `package.json` с полем `schematics`; регистрация в `angular.json` не нужна                                                                    |
+| D13 | 2026-11-29 | Схематик `docs-page` и `check:catalog` на этапе 3                                                                                                        | Перенесены на этап 4: им нужны приложение docs и каталог                                                                                                                                                       |
+| D14 | 2026-11-29 | Скрипт тестов инструментов                                                                                                                               | `test:tools` (схематики и проверки в `tools/`) вместо `test:schematics`; тесты `ng add` (этап 6) — отдельно                                                                                                    |
+| D15 | 2026-11-29 | Типы outputs                                                                                                                                             | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                    |
 
 ## После 1.0 — Pro/Premium
 

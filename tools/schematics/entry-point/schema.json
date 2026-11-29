@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "NgxMuiMaterialEntryPoint",
+  "title": "Secondary entry point of ngx-mui-material",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Entry point name, e.g. material or x-data-grid.",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "$default": { "$source": "argv", "index": 0 }
+    },
+    "peer": {
+      "type": "string",
+      "description": "The npm package the entry point wraps, added as an optional peer dependency, e.g. @mui/x-data-grid."
+    },
+    "peerRange": {
+      "type": "string",
+      "description": "Version range of the peer dependency.",
+      "default": "^9.0.0"
+    }
+  },
+  "required": ["name"]
+}

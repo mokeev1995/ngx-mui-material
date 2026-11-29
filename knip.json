@@ -3,7 +3,9 @@
   "entry": [
     "projects/ngx-mui-material/src/public-api.ts",
     "projects/ngx-mui-material/*/src/public-api.ts",
-    "projects/ngx-mui-material/test/setup.ts"
+    "projects/ngx-mui-material/test/setup.ts",
+    "tools/**/*.{mjs,cjs}",
+    "projects/**/*.spec.{ts,tsx}"
   ],
-  "project": ["projects/**/*.{ts,tsx}"]
+  "project": ["projects/**/*.{ts,tsx}", "tools/**/*.{mjs,cjs}"]
 }

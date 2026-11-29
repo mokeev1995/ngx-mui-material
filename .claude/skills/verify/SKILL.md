@@ -11,22 +11,22 @@ npm run verify
 
 It stops at the first failure. Gates (the set grows by stage; ROADMAP lists the active ones):
 
-| Gate                       | Script                             | Fix                                |
-| -------------------------- | ---------------------------------- | ---------------------------------- |
-| Formatting                 | `format:check`                     | `npm run format`                   |
-| Lint                       | `lint`                             | `npm run lint:fix`                 |
-| Spelling (EN + RU)         | `spell`                            | fix, or add to `project-words.txt` |
-| Types                      | `typecheck`                        |                                    |
-| Unused files/exports/deps  | `knip`                             |                                    |
-| Schematics tests           | `test:schematics` (stage 3)        |                                    |
-| Unit tests + 90 % coverage | `test:coverage`, `test`            |                                    |
-| Browser tests              | `test:browser`                     |                                    |
-| Library build (APF)        | `build`                            |                                    |
-| Package correctness        | `check:package` (publint + attw)   |                                    |
-| MUI prop coverage          | `check:props` (stage 3)            |                                    |
-| Definition of done         | `check:catalog` (stage 3)          |                                    |
-| `ng add` in a fresh app    | `test:ng-add` (stage 6)            |                                    |
-| Docs build + e2e           | `build:docs`, `test:e2e` (stage 4) |                                    |
+| Gate                             | Script                             | Fix                                |
+| -------------------------------- | ---------------------------------- | ---------------------------------- |
+| Formatting                       | `format:check`                     | `npm run format`                   |
+| Lint                             | `lint`                             | `npm run lint:fix`                 |
+| Spelling (EN + RU)               | `spell`                            | fix, or add to `project-words.txt` |
+| Types                            | `typecheck`                        |                                    |
+| Unused files/exports/deps        | `knip`                             |                                    |
+| Tools tests (schematics, checks) | `test:tools` (stage 3)             |                                    |
+| Unit tests + 90 % coverage       | `test:coverage`, `test`            |                                    |
+| Browser tests                    | `test:browser`                     |                                    |
+| Library build (APF)              | `build`                            |                                    |
+| Package correctness              | `check:package` (publint + attw)   |                                    |
+| MUI prop coverage                | `check:props` (stage 3)            |                                    |
+| Definition of done               | `check:catalog` (stage 3)          |                                    |
+| `ng add` in a fresh app          | `test:ng-add` (stage 6)            |                                    |
+| Docs build + e2e                 | `build:docs`, `test:e2e` (stage 4) |                                    |
 
 First run on a machine: `npx playwright install chromium`.
 

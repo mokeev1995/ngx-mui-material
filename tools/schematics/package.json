@@ -1,0 +1,5 @@
+{
+  "name": "ngx-mui-material-tools",
+  "private": true,
+  "schematics": "./collection.json"
+}

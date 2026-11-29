@@ -42,7 +42,7 @@ Imports between entry points and from docs use the package name (`ngx-mui-materi
 
 Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill). **The first version must be published by the user by hand: remind them at the end of every stage until ROADMAP task NPM1 is done.**
 
-Scripts added by later stages (see PLAN §3.4): `test:schematics`, `check:props`, `check:catalog`, `build:docs`, `test:e2e`, `docs:previews`, `test:ng-add`, `start` (docs dev server).
+Scripts added by later stages (see PLAN §3.4): `check:catalog`, `build:docs`, `test:e2e`, `docs:previews`, `test:ng-add`, `start` (docs dev server).
 
 ## Non-negotiable rules
 

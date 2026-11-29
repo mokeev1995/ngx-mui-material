@@ -17,8 +17,10 @@
     "spell": "cspell --no-progress --dot \"**/*.{ts,tsx,md,html}\"",
     "knip": "knip",
     "check:package": "publint dist/ngx-mui-material && attw --pack dist/ngx-mui-material --profile esm-only",
-    "verify": "npm run format:check && npm run lint && npm run spell && npm run typecheck && npm run knip && npm run test:coverage && npm test && npm run test:browser && npm run build && npm run check:package",
-    "prepare": "lefthook install"
+    "verify": "npm run format:check && npm run lint && npm run spell && npm run typecheck && npm run knip && npm run test:tools && npm run test:coverage && npm test && npm run test:browser && npm run build && npm run check:package && npm run check:props",
+    "prepare": "lefthook install",
+    "test:tools": "vitest run --config vitest.tools.config.mjs",
+    "check:props": "node tools/check-props.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -39,6 +41,8 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-devkit/schematics": "^22.3.0",
+    "@angular-eslint/utils": "^22.8.0",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",

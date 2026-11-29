@@ -11,11 +11,10 @@ Read PLAN §1.3 (anatomy), §1.4 (output names), §1.5 (children) first. Control
 2. **Children audit.** `grep -n "Children\|cloneElement" node_modules/@mui/<pkg>/<Comp>/<Comp>.js`. Result in the _Children_ column: `context` (nested wrappers work), `collect` (parent renders children, PLAN §1.5), `data` (items as data) or `—`.
 3. **Spec first.**
    ```bash
-   npx ng g ./tools/schematics:wrapper --entry=material --name=chip --react=Chip \
-     --from=@mui/material/Chip --props=ChipProps --content --spec-only
+   npx ng g ./tools/schematics:wrapper chip --entry=material --react=Chip --spec-only
    ```
    Add the specific behaviors (stage notes in PLAN §5) as `it`s. Run the file → **red**.
-4. **Wrapper.** Same command without `--spec-only` (the spec is kept). Contract → green. Implement each specific behavior red → green → refactor. Flags: `--content` (children/slots), `--form-control=value|checked`, `--collector`, `--collected-by=<parent>`.
+4. **Wrapper.** Same command without `--spec-only` (the spec is kept). Contract → green. Implement each specific behavior red → green → refactor. Options: `--from` (module, default `@mui/material/<React>`), `--named` (named export, MUI X), `--props` (props type, with type arguments for generic ones: `"AutocompleteProps<unknown, boolean, boolean, boolean>"`), `--root`, `--docs`, `--form-control=value|checked`, `--collector` (renders the children that register with it), `--collected-by=<parent>`. Content (`<ng-content />`) is detected from the MUI `children` prop. Review the generated `outputs` mapping comments: the emitted argument is guessed from parameter names (R5).
 5. `npm run check:props` — no missing props. Exclusions need `@muiExclude name — reason` on the class.
 6. **Docs.** `npx ng g ./tools/schematics:docs-page …` (see `write-docs`): one demo per MUI section, EN + RU, playground, `npm run docs:previews -- --id=<page>`.
 7. **Bookkeeping.** Catalog `status: 'stable'` (or `experimental`), ROADMAP row ✅, CHANGELOG _Unreleased → Added_.

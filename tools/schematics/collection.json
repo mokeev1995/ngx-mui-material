@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "entry-point": {
+      "description": "Adds a secondary entry point to ngx-mui-material (public API, package exports, peer dependency, entry point test).",
+      "factory": "./entry-point/index.cjs#entryPoint",
+      "schema": "./entry-point/schema.json"
+    },
+    "wrapper": {
+      "description": "Generates a wrapper for a MUI component: spec first (--spec-only), then the wrapper with every own MUI prop.",
+      "factory": "./wrapper/index.cjs#wrapper",
+      "schema": "./wrapper/schema.json"
+    }
+  }
+}
