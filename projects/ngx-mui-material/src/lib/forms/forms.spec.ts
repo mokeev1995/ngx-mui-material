@@ -352,3 +352,45 @@ describe('a control without a value model', () => {
     expect(() => fixture.detectChanges()).toThrow(/neither a `value` nor a `checked` model/);
   });
 });
+
+describe('review fixes: forms', () => {
+  @Component({
+    imports: [TestTextField, ReactiveFormsModule],
+    template: `<test-text-field [formControl]="current()" />`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+  })
+  class Swapping {
+    readonly first = new FormControl('a', Validators.required);
+    readonly second = new FormControl('b', Validators.required);
+    readonly current = signal(this.first);
+  }
+
+  it('follows the status of a new control after [formControl] is swapped', async () => {
+    const { host, el } = await render(Swapping);
+    host.current.set(host.second);
+    await settle();
+    expect(input(el).value).toBe('b');
+
+    host.second.setValue('');
+    host.second.markAsTouched();
+    await settle();
+
+    expect(hasError(el)).toBe(true);
+  });
+
+  @Component({
+    imports: [TestTextField, ReactiveFormsModule],
+    template: `<test-text-field [formControl]="control" [error]="false" />`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+  })
+  class ErrorOff {
+    readonly control = new FormControl('', Validators.required);
+  }
+
+  it('[error]="false" also hides the error message', async () => {
+    const { el } = await render(ErrorOff);
+    await blur(el);
+    expect(hasError(el)).toBe(false);
+    expect(helperText(el)).toBeUndefined();
+  });
+});

@@ -14,7 +14,7 @@
 | ---- | ------------------------------------------------------ | ------ | ------------ | ----------------------------------- | ------------------------------- |
 | 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`    | `fix(repo): address stage 0 review` | [stage-00](reviews/stage-00.md) |
 | 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`  | [stage-01](reviews/stage-01.md) |
-| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | 🔄     |              |                                     |                                 |
+| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`    | `fix(core): address stage 2 review` | [stage-02](reviews/stage-02.md) |
 | 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ⬜     |              |                                     |                                 |
 | 4    | Фундамент документации (NG-DOC)                        | ⬜     |              |                                     |                                 |
 | 5    | Material — кнопки                                      | ⬜     |              |                                     |                                 |
@@ -96,7 +96,7 @@
 - [x] `injectMuiTheme`, `muiMediaQuery`
 - [-] `injectColorScheme` — перенесено на этап 17 (D7)
 - [x] `MuiProps`, `MuiDomAttributes` (`MUI_DOM_ATTRIBUTES`)
-- [x] `ɵcreateCollector` / `ɵprovideCollector` / `ɵcollectableChild` / `ɵrenderCollected` (на `injectReactProps`)
+- [x] `ɵcreateCollector` / `ɵprovideCollector` / `ɵinjectCollector` / `ɵcollectableChild` / `ɵrenderCollected` (на `injectReactProps`, регистрация детей, стабильные ключи)
 - [x] `ɵsecondArgument`, `ɵtargetValue`, `ɵtargetChecked`
 - [x] `MuiFormControlBinding`, `provideMuiValueHost`, `injectMuiFieldState`, `withMuiFormErrors`
 - [x] Entry point `ngx-mui-material/testing`: `provideMuiTesting()`

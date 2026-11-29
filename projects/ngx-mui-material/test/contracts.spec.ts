@@ -137,3 +137,14 @@ describeFormControlContract({
   },
   isDisabled: (el) => checkbox(el).disabled,
 });
+
+describe('renderWrapper', () => {
+  it('removes the wrapper from the document when the testing module is reset', async () => {
+    const { renderWrapper } = await import('./render');
+    const { TestBed } = await import('@angular/core/testing');
+    const { host } = await renderWrapper(TestTextField);
+    expect(document.body.contains(host)).toBe(true);
+    TestBed.resetTestingModule();
+    expect(document.body.contains(host)).toBe(false);
+  });
+});

@@ -44,11 +44,14 @@ export {
 // Internal: shared by the entry points of this package. Not part of the supported API.
 export { MUI_FEATURE_ORDER as ɵMUI_FEATURE_ORDER, ɵmuiFeature } from './lib/providers/mui-feature';
 export {
+  ɵCollector,
   ɵcollectableChild,
   ɵcreateCollector,
+  ɵinjectCollector,
   ɵprovideCollector,
   ɵrenderCollected,
   type ɵCollectableChild,
+  type ɵCollectableChildOptions,
   type ɵCollectedChild,
 } from './lib/children/collector';
 export { ɵsecondArgument, ɵtargetChecked, ɵtargetValue } from './lib/internal/output-values';

@@ -25,7 +25,9 @@ export const MUI_MANUAL_DOM_ATTRIBUTES = new InjectionToken<boolean>('MUI_MANUAL
  * Moves common DOM attributes from a wrapper's host element to the MUI element it renders:
  * `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `title`, `tabindex`, `role` and
  * `data-testid`. The host (which has `display: contents`) loses them, so ids are not duplicated and
- * assistive technology reads the real control. Static attributes and bindings both work.
+ * assistive technology reads the real control. Static attributes and input bindings work
+ * (`aria-label="Save"`, `[aria-label]="label"`); an attribute binding (`[attr.aria-label]`) sets the
+ * host attribute only and does not reach the MUI element.
  *
  * Wrappers apply it with `hostDirectives: [MUI_DOM_ATTRIBUTES]`.
  */
@@ -55,7 +57,10 @@ export class MuiDomAttributes {
   /** Tab order. */
   readonly tabIndex = input<number | undefined, unknown>(undefined, {
     alias: 'tabindex',
-    transform: (value: unknown) => (value == null ? undefined : numberAttribute(value)),
+    transform: (value: unknown) => {
+      const number = value === '' || value == null ? NaN : numberAttribute(value);
+      return Number.isNaN(number) ? undefined : number;
+    },
   });
   /** ARIA role. */
   readonly role = input<string>();

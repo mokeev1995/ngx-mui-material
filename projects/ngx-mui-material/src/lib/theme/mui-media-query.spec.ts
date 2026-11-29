@@ -1,5 +1,6 @@
 import {
   EnvironmentInjector,
+  signal,
   PLATFORM_ID,
   createEnvironmentInjector,
   runInInjectionContext,
@@ -58,6 +59,7 @@ describe('muiMediaQuery', () => {
     media.set('(min-width:600px)', true);
     const matches = TestBed.runInInjectionContext(() => muiMediaQuery('(min-width:600px)'));
     expect(matches()).toBe(true);
+    TestBed.tick(); // the listener is attached when the effect first runs
 
     media.set('(min-width:600px)', false);
     expect(matches()).toBe(false);
@@ -75,6 +77,7 @@ describe('muiMediaQuery', () => {
   it('stops listening when the injection context is destroyed', () => {
     const child = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
     runInInjectionContext(child, () => muiMediaQuery('(orientation: portrait)'));
+    TestBed.tick();
     expect(media.listenerCount('(orientation: portrait)')).toBe(1);
 
     child.destroy();
@@ -101,5 +104,32 @@ describe('muiMediaQuery without matchMedia', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+});
+
+describe('muiMediaQuery with a changing theme', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    TestBed.resetTestingModule();
+  });
+
+  it('follows the query when the theme changes', () => {
+    const media = fakeMatchMedia();
+    vi.stubGlobal('matchMedia', media.matchMedia);
+    const theme = signal(createTheme());
+    TestBed.configureTestingModule({ providers: [provideMui(withMuiTheme(() => theme()))] });
+    const matches = TestBed.runInInjectionContext(() =>
+      muiMediaQuery((t) => t.breakpoints.up('md')),
+    );
+    media.set('(min-width:1000px)', true);
+
+    theme.set(
+      createTheme({ breakpoints: { values: { xs: 0, sm: 600, md: 1000, lg: 1200, xl: 1536 } } }),
+    );
+    TestBed.tick();
+
+    expect(matches()).toBe(true);
+    expect(media.listenerCount('(min-width:900px)')).toBe(0);
+    expect(media.listenerCount('(min-width:1000px)')).toBe(1);
   });
 });

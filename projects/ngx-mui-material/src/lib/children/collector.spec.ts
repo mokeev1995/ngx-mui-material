@@ -15,6 +15,7 @@ import { flush, settle } from '../../../test/act';
 import {
   ɵcollectableChild,
   ɵcreateCollector,
+  ɵinjectCollector,
   ɵprovideCollector,
   ɵrenderCollected,
 } from './collector';
@@ -35,6 +36,7 @@ class Step {
   readonly child = ɵcollectableChild(STEPS, StepView, {
     outputs: { picked: { prop: 'onPick', map: (index: number) => index } },
     exclude: ['content'],
+    content: () => this.content(),
   });
 }
 
@@ -48,24 +50,37 @@ class Step {
 class Steps {
   readonly active = model(0);
   readonly steps = contentChildren(Step);
+  private readonly collector = ɵinjectCollector(STEPS);
   readonly react = injectReactComponent(StepsView, {
     exclude: ['steps'],
     props: () => ({
       children: ɵrenderCollected(
-        this.steps().map((step) => ({ ...step.child, content: step.content })),
+        this.collector,
+        this.steps().map((step) => step.child),
       ),
     }),
   });
 }
 
 @Component({
-  imports: [Steps, Step],
+  selector: 'test-wrapped-step',
+  imports: [Step],
+  template: '<test-step label="wrapped" />',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class WrappedStep {}
+
+@Component({
+  imports: [Steps, Step, WrappedStep],
   template: `
     <test-steps [active]="active()">
       @for (label of labels(); track label) {
         <test-step [label]="label" (picked)="active.set($event)"
           ><em>{{ label }} body</em></test-step
         >
+      }
+      @if (wrapped()) {
+        <test-wrapped-step />
       }
     </test-steps>
     <section id="alone"><test-step label="alone" /></section>
@@ -75,6 +90,7 @@ class Steps {
 class Host {
   readonly labels = signal(['a', 'b', 'c']);
   readonly active = signal(0);
+  readonly wrapped = signal(false);
 }
 
 async function render() {
@@ -121,9 +137,24 @@ describe('collected children', () => {
   });
 });
 
-describe('ɵrenderCollected', () => {
-  it('renders children without a content template with no children', () => {
-    const [element] = ɵrenderCollected([{ component: StepView, props: signal({ label: 'x' }) }]);
-    expect(element?.props).toEqual({ label: 'x', children: undefined });
+describe('collected children: identity and nesting', () => {
+  it('keep their React element (and its state) when an earlier child is removed', async () => {
+    const { host, items } = await render();
+    const second = items()[1];
+    host.labels.set(['b', 'c']);
+    await settle(4);
+    expect(items()[0]).toBe(second);
+  });
+
+  it('inside another component are rendered after the direct children', async () => {
+    const { host, items } = await render();
+    host.wrapped.set(true);
+    await settle(4);
+    expect(items().map((li) => li.querySelector('button')?.textContent)).toEqual([
+      '0:a',
+      '1:b',
+      '2:c',
+      '3:wrapped',
+    ]);
   });
 });

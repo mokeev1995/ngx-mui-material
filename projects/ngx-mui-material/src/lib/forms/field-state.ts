@@ -31,7 +31,7 @@ export interface MuiFieldState {
   readonly pending: Signal<boolean>;
   /** Whether to show the control as invalid now (per `withMuiFormErrors({ showWhen })`). */
   readonly error: Signal<boolean>;
-  /** The first error message, when the error is shown. */
+  /** The first error message, while the control shows an error. */
   readonly message: Signal<string | undefined>;
   /** What to pass as MUI `helperText`: the explicit one, else the shown error message. */
   readonly helperText: Signal<ReactNode>;
@@ -73,8 +73,9 @@ export function injectMuiFieldState(host: MuiFieldHost): MuiFieldState {
     return invalid() && showsMuiError(config.showWhen, state);
   });
 
+  const error = computed(() => host.error?.() ?? shown());
   const message = computed(() => {
-    if (!shown()) return undefined;
+    if (!error()) return undefined;
     const reactiveErrors = status()?.errors;
     if (reactiveErrors) {
       const [key, error] = Object.entries(reactiveErrors)[0] ?? [];
@@ -86,7 +87,6 @@ export function injectMuiFieldState(host: MuiFieldHost): MuiFieldState {
       : undefined;
   });
 
-  const error = computed(() => host.error?.() ?? shown());
   return {
     disabled: computed(() => !!host.disabled?.() || !!binding?.formDisabled()),
     readonly: computed(() => !!host.readonly?.()),

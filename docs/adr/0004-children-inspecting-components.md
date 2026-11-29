@@ -26,6 +26,8 @@
 
 A collected child must compute its props (inputs → props, outputs → callbacks, `contributeReactProps` contributions such as `MuiDomAttributes`, the `props` option) **without mounting**. `ngx-react-interop@1.0.0` had no public API for that, so it was added upstream: `injectReactProps(Component, options)` (mokeev1995/ngx-react-interop#1, released in 1.1.0; we require `^1.1.1`). `ɵcollectableChild()` in our core uses it: the child always computes its props with `injectReactProps`; when it is not collected it also mounts with `injectReactComponent`.
 
+Children register themselves with the parent's `ɵCollector` (a child nested in another component's template inside the parent is found too, which `contentChildren()` cannot see). `ɵrenderCollected(collector, ordered)` renders the parent's `contentChildren()` in template order, then the other registered children; every child has a stable React key, so React keeps each child's element and state when others are added or removed.
+
 ## Consequences
 
 - Natural Angular syntax (`<mui-tabs><mui-tab label="A" /></mui-tabs>`) for every MUI composition.

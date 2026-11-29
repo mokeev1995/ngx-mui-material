@@ -144,3 +144,19 @@ describe('MUI_MANUAL_DOM_ATTRIBUTES', () => {
     ).toBe(false);
   });
 });
+
+describe('MuiDomAttributes tabindex', () => {
+  @Component({
+    imports: [TestButton],
+    template: '<test-button tabindex>Go</test-button>',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+  })
+  class EmptyTabIndex {}
+
+  it('ignores an empty tabindex attribute', async () => {
+    const fixture = TestBed.createComponent(EmptyTabIndex);
+    await settle();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    expect(button.getAttribute('tabindex')).toBe('0');
+  });
+});

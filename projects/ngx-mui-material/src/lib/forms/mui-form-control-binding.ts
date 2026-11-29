@@ -9,8 +9,10 @@ import {
   type ModelSignal,
   type Signal,
 } from '@angular/core';
+import type { Subscription } from 'rxjs';
 import {
   FormGroupDirective,
+  type AbstractControl,
   NgControl,
   NgForm,
   Validators,
@@ -65,6 +67,8 @@ export class MuiFormControlBinding implements ControlValueAccessor {
   private readonly version = signal(0);
   private writing = false;
   private destroyed = false;
+  private connected: AbstractControl | null = null;
+  private connection: Subscription | undefined;
   private valueSubscribed = false;
   private touchSubscribed = false;
   private onChange: (value: unknown) => void = () => undefined;
@@ -99,6 +103,7 @@ export class MuiFormControlBinding implements ControlValueAccessor {
     this.destroyRef.onDestroy(() => {
       this.destroyed = true;
       submit?.unsubscribe();
+      this.connection?.unsubscribe();
     });
   }
 
@@ -115,6 +120,8 @@ export class MuiFormControlBinding implements ControlValueAccessor {
   /** @internal ControlValueAccessor */
   registerOnChange(fn: (value: unknown) => void): void {
     this.onChange = fn;
+    // Also after `[formControl]` switches to another control: follow the new one's events.
+    queueMicrotask(() => this.connect());
     // Angular registers a no-op again while destroying the control: subscribe only once.
     if (this.valueSubscribed) return;
     const model = this.findModel();
@@ -125,8 +132,6 @@ export class MuiFormControlBinding implements ControlValueAccessor {
       if (!this.writing) this.onChange(value);
     });
     this.destroyRef.onDestroy(() => subscription.unsubscribe());
-    // `formControlName` assigns its control only after registration.
-    queueMicrotask(() => this.connect());
   }
 
   /** @internal ControlValueAccessor */
@@ -167,12 +172,18 @@ export class MuiFormControlBinding implements ControlValueAccessor {
     return model;
   }
 
+  /**
+   * Subscribes to the events of the current form control, replacing the previous subscription.
+   * Runs in a microtask: `formControlName` assigns its control only after registration.
+   */
   private connect(): void {
     if (this.destroyed) return;
-    const control = this.ownControl()?.control;
-    if (!control) return;
-    const subscription = control.events.subscribe(() => this.refresh());
-    this.destroyRef.onDestroy(() => subscription.unsubscribe());
+    const control = this.ownControl()?.control ?? null;
+    if (control !== this.connected) {
+      this.connection?.unsubscribe();
+      this.connected = control;
+      this.connection = control?.events.subscribe(() => this.refresh());
+    }
     this.refresh();
   }
 

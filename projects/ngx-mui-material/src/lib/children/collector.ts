@@ -1,6 +1,9 @@
 import {
+  DestroyRef,
   InjectionToken,
+  computed,
   inject,
+  signal,
   type Provider,
   type Signal,
   type TemplateRef,
@@ -16,27 +19,10 @@ import { createElement, type ComponentProps, type ComponentType, type ReactEleme
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyComponent = ComponentType<any>;
 
-/**
- * A token that marks "my children of a given kind are rendered by me" (ADR 0004). One per kind of
- * parent, so a child only obeys the parent it belongs to.
- *
- * @internal used by wrappers of MUI components that clone or structure their children.
- */
-export function ɵcreateCollector(kind: string): InjectionToken<true> {
-  return new InjectionToken<true>(`MUI collector: ${kind}`);
-}
-
-/**
- * Provider for the collecting parent's `providers`.
- *
- * @internal
- */
-export function ɵprovideCollector(token: InjectionToken<true>): Provider {
-  return { provide: token, useValue: true };
-}
-
 /** A child as its collecting parent renders it. @internal */
 export interface ɵCollectedChild<C extends AnyComponent = AnyComponent> {
+  /** Stable React key: React keeps the child's element (and state) when others come and go. */
+  readonly key: string;
   /** The React component to render. */
   readonly component: C;
   /** Its props (inputs, outputs, contributed props). */
@@ -45,41 +31,111 @@ export interface ɵCollectedChild<C extends AnyComponent = AnyComponent> {
   readonly content?: Signal<TemplateRef<unknown> | undefined>;
 }
 
+/**
+ * The children registered with a collecting parent (ADR 0004). Children register themselves, so a
+ * child nested in another component's template inside the parent is rendered too.
+ *
+ * @internal
+ */
+export class ɵCollector {
+  private readonly registered = signal<readonly ɵCollectedChild[]>([]);
+
+  /** Registered children, in registration order. */
+  readonly children = this.registered.asReadonly();
+
+  /** Registers a child; returns the function that unregisters it. */
+  add(child: ɵCollectedChild): () => void {
+    this.registered.update((children) => [...children, child]);
+    return () => this.registered.update((children) => children.filter((c) => c !== child));
+  }
+}
+
+/**
+ * A token that marks "my children of a given kind are rendered by me". One per kind of parent, so a
+ * child only obeys the parent it belongs to.
+ *
+ * @internal used by wrappers of MUI components that clone or structure their children.
+ */
+export function ɵcreateCollector(kind: string): InjectionToken<ɵCollector> {
+  return new InjectionToken<ɵCollector>(`MUI collector: ${kind}`);
+}
+
+/** Provider for the collecting parent's `providers`. @internal */
+export function ɵprovideCollector(token: InjectionToken<ɵCollector>): Provider {
+  return { provide: token, useFactory: () => new ɵCollector() };
+}
+
+/** The collector the current (parent) component provides. @internal */
+export function ɵinjectCollector(token: InjectionToken<ɵCollector>): ɵCollector {
+  return inject(token, { self: true });
+}
+
+/** Options of {@link ɵcollectableChild}. @internal */
+export interface ɵCollectableChildOptions<
+  C extends AnyComponent,
+> extends InjectReactComponentOptions<C> {
+  /** The template with the child's projected content (`<ng-template #content><ng-content /></ng-template>`). */
+  readonly content?: () => TemplateRef<unknown> | undefined;
+}
+
 /** What {@link ɵcollectableChild} returns. @internal */
 export interface ɵCollectableChild<C extends AnyComponent> extends ɵCollectedChild<C> {
   /** Whether a collecting parent renders this child (otherwise it mounted itself). */
   readonly collected: boolean;
 }
 
+let nextKey = 0;
+
 /**
  * Makes the current component a child that a collecting parent can render: its props are always
- * computed with `injectReactProps`; without a parent providing `token` it also mounts itself with
- * `injectReactComponent`, like any wrapper. Call it in a field initializer.
+ * computed with `injectReactProps`; inside a parent providing `token` it registers with the parent
+ * and does not mount, otherwise it mounts itself with `injectReactComponent`, like any wrapper.
+ * Call it in a field initializer.
  *
  * @internal
  */
 export function ɵcollectableChild<C extends AnyComponent>(
-  token: InjectionToken<true>,
+  token: InjectionToken<ɵCollector>,
   component: C,
-  options: InjectReactComponentOptions<C> = {},
+  { content, ...options }: ɵCollectableChildOptions<C> = {},
 ): ɵCollectableChild<C> {
-  const collected = inject(token, { optional: true }) === true;
-  const props = injectReactProps(component, options);
-  if (!collected) injectReactComponent(component, options);
-  return { component, props, collected };
+  const collector = inject(token, { optional: true });
+  const child: ɵCollectableChild<C> = {
+    key: `mui-child-${nextKey++}`,
+    component,
+    props: injectReactProps(component, options),
+    content: content ? computed(content) : undefined,
+    collected: collector !== null,
+  };
+  if (collector) {
+    inject(DestroyRef).onDestroy(collector.add(child));
+  } else {
+    injectReactComponent(component, options);
+  }
+  return child;
 }
 
 /**
- * React elements for collected children, keyed by position: pass them as the parent's `children`.
+ * React elements for the children of a collecting parent, to pass as its `children`. Children in
+ * `ordered` (usually the parent's `contentChildren()`, in template order) come first; registered
+ * children it does not contain (nested in other components) follow in registration order.
  *
  * @internal
  */
-export function ɵrenderCollected(children: readonly ɵCollectedChild[]): ReactElement[] {
-  return children.map((child, key) => {
+export function ɵrenderCollected(
+  collector: ɵCollector,
+  ordered: readonly ɵCollectedChild[] = [],
+): ReactElement[] {
+  const registered = collector.children();
+  const children = [
+    ...ordered.filter((child) => registered.includes(child)),
+    ...registered.filter((child) => !ordered.includes(child)),
+  ];
+  return children.map((child) => {
     const template = child.content?.();
     return createElement(
       child.component,
-      { key, ...child.props() },
+      { key: child.key, ...child.props() },
       template ? createElement(AngularTemplate, { template }) : undefined,
     );
   });
