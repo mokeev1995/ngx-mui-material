@@ -50,7 +50,8 @@ export class MuiSvgIcon {
     exclude: ['path'],
     props: () => {
       const path = this.path();
-      const paths = path === undefined ? [] : typeof path === 'string' ? [path] : path;
+      if (path === undefined) return {};
+      const paths = typeof path === 'string' ? [path] : path;
       return { children: paths.map((d, index) => createElement('path', { key: index, d })) };
     },
   });

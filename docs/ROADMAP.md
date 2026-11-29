@@ -22,7 +22,7 @@
 | 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`           | [stage-07](reviews/stage-07.md) |
 | 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`           | [stage-08](reviews/stage-08.md) |
 | 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review` | [stage-09](reviews/stage-09.md) |
-| 10   | Material — Data display I                              | 🔄     |              |                                                   |                                 |
+| 10   | Material — Data display I                              | ✅     | `c811271`    | `fix(material): address stage 10 review`          | [stage-10](reviews/stage-10.md) |
 | 11   | Material — Data display II                             | ⬜     |              |                                                   |                                 |
 | 12   | Material — Feedback                                    | ⬜     |              |                                                   |                                 |
 | 13   | Material — Surfaces                                    | ⬜     |              |                                                   |                                 |
@@ -306,6 +306,7 @@
 - [x] `SvgIcon`: форма задаётся входом `path` — содержимое, проецируемое в `<svg>`, превращается в HTML-узлы и не рисуется
 - [x] `Tooltip`: атрибуты `id`/`aria-*` идут на якорь (`MUI_MANUAL_DOM_ATTRIBUTES`), `title` — текст подсказки (строка или `reactSlot="title"`)
 - [x] Шрифт Material Icons для документации — `@fontsource/material-icons` (devDependency) и класс `.material-icons` в `styles.scss`
+- [ ] Отложено: Avatar — запасные варианты MUI (первая буква `alt`, иконка человека) не работают: обёртка всегда передаёт слот содержимого, а пустое содержимое в шаблоне не определить (ревью этапа 10, №1)
 - [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь), раздел Customization; Chip — «Multiline chip»
 - [ ] Отложено: Divider — «List dividers» и «Subheader dividers» (нужен `List`, этап 11); Typography — «Theme» и «Variant mapping» (в гайде Theming)
 - [ ] Отложено: Tooltip — Transitions, Triggers, Distance/Offset, Customization (нужны `Fade`/`Zoom` этапа 17 и `slotProps`-демо)

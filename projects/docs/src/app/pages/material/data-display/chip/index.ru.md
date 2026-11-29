@@ -10,7 +10,7 @@
 
 ## Действия чипа
 
-Чип нажимается (`clickable` или есть `(click)`) и удаляется (`[deletable]="true"`, выдаёт `(delete)`).
+Чип нажимается (`[clickable]="true"`, обработчик — `(click)`) и удаляется (`[deletable]="true"`, выдаёт `(delete)`).
 
 {{ NgDocActions.demo('ChipActionsDemo') }}
 

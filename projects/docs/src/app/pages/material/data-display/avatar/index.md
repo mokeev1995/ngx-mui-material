@@ -34,7 +34,7 @@ An icon is content like any other.
 
 ## Fallbacks
 
-If the image fails to load, MUI shows the content, then the first letter of `alt`, then a person icon.
+If the image fails to load, MUI shows the content of the avatar. Give it the letters or an icon yourself: the wrapper always hands MUI a content slot, so MUI's own fallbacks (the first letter of `alt`, the person icon) do not apply.
 
 {{ NgDocActions.demo('AvatarFallbacksDemo') }}
 

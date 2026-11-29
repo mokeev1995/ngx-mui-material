@@ -130,7 +130,23 @@ class ManualButton {
 })
 class ManualHost {}
 
+@Component({
+  imports: [ManualButton, TestButton],
+  template: `<test-manual-button
+    ><test-button aria-label="Nested">Inner</test-button></test-manual-button
+  >`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class NestedInManualHost {}
+
 describe('MUI_MANUAL_DOM_ATTRIBUTES', () => {
+  it('does not stop a wrapper nested in the manual one from contributing its own attributes', async () => {
+    const fixture = TestBed.createComponent(NestedInManualHost);
+    await settle();
+    const inner = (fixture.nativeElement as HTMLElement).querySelector('test-button button')!;
+    expect(inner.getAttribute('aria-label')).toBe('Nested');
+  });
+
   it('lets the wrapper place the attributes itself', async () => {
     const fixture = TestBed.createComponent(ManualHost);
     await settle();

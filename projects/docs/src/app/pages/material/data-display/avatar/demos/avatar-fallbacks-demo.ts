@@ -9,7 +9,6 @@ import { t } from '../../../../../i18n/i18n';
   imports: [MuiAvatar, ReactComponentHost],
   template: `
     <mui-avatar [src]="broken" alt="Anna Sharp">R</mui-avatar>
-    <mui-avatar [src]="broken" alt="Anna Sharp" />
     <mui-avatar [src]="broken">
       <react-component [component]="PersonIcon" />
     </mui-avatar>

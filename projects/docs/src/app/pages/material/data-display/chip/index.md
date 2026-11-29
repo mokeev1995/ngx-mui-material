@@ -10,7 +10,7 @@ MUI documentation: <https://mui.com/material-ui/react-chip/>.
 
 ## Chip actions
 
-A chip is clickable (`clickable`, or it gets a `(click)` listener) and deletable (`[deletable]="true"`, emits `(delete)`).
+A chip is clickable (`[clickable]="true"`, with `(click)` for the handler) and deletable (`[deletable]="true"`, emits `(delete)`).
 
 {{ NgDocActions.demo('ChipActionsDemo') }}
 

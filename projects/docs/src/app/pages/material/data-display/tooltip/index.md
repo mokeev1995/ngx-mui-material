@@ -56,11 +56,11 @@ A disabled control emits no events, so the tooltip would never open. The anchor 
 
 ## Angular specifics
 
-MUI needs one measurable child it can attach to, so `mui-tooltip` wraps its content in an inline-block `<span>` (the anchor). `id`, `aria-label` and the other DOM attributes of `mui-tooltip` go on that span; `title` is the tooltip text. The title is a string or `<ng-template reactSlot="title">`.
+MUI needs one measurable child it can attach to, so `mui-tooltip` wraps its content in an inline-block `<span>` (the anchor); it is always `display: inline-block`, so a full-width child shrinks to its content. `id`, `aria-label` and the other DOM attributes of `mui-tooltip` go on that span; `title` is the tooltip text. The title is a string or `<ng-template reactSlot="title">`.
 
 ## Accessibility
 
-The tooltip is shown on focus as well as on hover, and it is hidden with Escape. It labels the anchor (the `aria-label`), unless `describeChild` makes it a description. Do not put anything that needs a click inside.
+The tooltip is shown on focus as well as on hover, and it is hidden with Escape. A string title labels the anchor (`aria-label`), unless `describeChild` makes it a description; a template title does not, so an icon-only control needs its own `aria-label`. Do not put anything that needs a click inside.
 
 ## API
 
