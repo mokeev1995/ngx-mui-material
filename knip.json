@@ -2,6 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
     "projects/ngx-mui-material/src/public-api.ts",
+    "projects/ngx-mui-material/*/src/public-api.ts",
     "projects/ngx-mui-material/test/setup.ts"
   ],
   "project": ["projects/**/*.{ts,tsx}"]

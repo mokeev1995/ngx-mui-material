@@ -1,6 +1,6 @@
 # 0004 — Components that inspect or structure their children: collected children
 
-**Status:** Accepted · 2026-11-28 · Spikes S3, S7, S9 · **open question Q10**
+**Status:** Accepted · 2026-11-28, updated 2026-11-29 · Spikes S3, S7, S9 · Q10 resolved
 
 ## Context
 
@@ -22,14 +22,9 @@
 - Shared primitives in core: `ɵinjectChildCollector()` / `ɵcollectableChild()`, tested once.
 - Per-component audit (`grep "Children|cloneElement"`) + a structural check; result in ROADMAP (_Children_: `context` / `collect` / `data`).
 
-## Open question Q10
+## Props of collected children (Q10, resolved)
 
-A collected child must compute its props (inputs → props, outputs → callbacks, `contributeReactProps` contributions such as `MuiDomAttributes`) **without mounting**. `ngx-react-interop@1.0.0` has no public API for that (`mapComponent` and `injectContributedProps` are internal). Options:
-
-1. **Preferred:** add `injectReactProps(Component, options)` (the bridge mapping without `renderReactBridge`) to `ngx-react-interop` 1.1 — a change in the sibling repository, **only with the user's agreement**.
-2. Fallback: reimplement the mapping in our core (`reflectComponentType` + signals); contributions from directives would not reach collected children.
-
-Until decided, stage 2 implements the collector with option 2 behind `ɵcollectableChild()` so switching later is local.
+A collected child must compute its props (inputs → props, outputs → callbacks, `contributeReactProps` contributions such as `MuiDomAttributes`, the `props` option) **without mounting**. `ngx-react-interop@1.0.0` had no public API for that, so it was added upstream: `injectReactProps(Component, options)` (mokeev1995/ngx-react-interop#1, released in 1.1.0; we require `^1.1.1`). `ɵcollectableChild()` in our core uses it: the child always computes its props with `injectReactProps`; when it is not collected it also mounts with `injectReactComponent`.
 
 ## Consequences
 

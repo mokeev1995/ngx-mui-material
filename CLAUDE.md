@@ -40,6 +40,8 @@ Imports between entry points and from docs use the package name (`ngx-mui-materi
 | Build library + package checks      | `npm run build && npm run check:package`                                   |
 | **All gates**                       | `npm run verify`                                                           |
 
+Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill).
+
 Scripts added by later stages (see PLAN §3.4): `test:schematics`, `check:props`, `check:catalog`, `build:docs`, `test:e2e`, `docs:previews`, `test:ng-add`, `start` (docs dev server).
 
 ## Non-negotiable rules
@@ -103,6 +105,11 @@ Found by the stage 1 spikes (details in the ADRs):
 - `ng-doc.page.ts` runs in Node **and** in the browser bundle; read the docs locale only as `process.env.DOCS_LOCALE` (Vite `define`) (ADR 0008).
 - Schematics: `addDependency(…, { type: DependencyType.Dev })` (not `'dev'`); `addRootProvider` is not idempotent (ADR 0011).
 - AOT: component `selector`/`template` must be static strings; tests cannot build components in a loop or from a factory.
+- In jsdom (Node) MUI's global styles load a second, CommonJS instance of `@emotion/react` that ignores the cache from context: test anything about Emotion styles (keys, nonce, order) in `*.browser.spec.ts` (D8).
+- Emotion's `prepend` does not move global styles; `withStyledEngine({ injectFirst })` uses an insertion point (D11).
+- MUI TextField-like components put `aria-*` on their root `div`: such controls provide `MUI_MANUAL_DOM_ATTRIBUTES` and place `MuiDomAttributes.attributes()` on the inner element (D9).
+- Contract helpers create wrappers with `createComponent` (`test/render.ts`), because AOT test templates cannot be generated; form hosts are declared per spec (`test/forms-contract.ts`).
+- A fixture whose first render threw cannot be torn down: such a test sets `teardown: { rethrowErrors: false }`.
 - Vitest in the Angular builder hides `console.log` of passing tests; print diagnostics through a failing `expect` while exploring, never commit it.
 
 ## Docs

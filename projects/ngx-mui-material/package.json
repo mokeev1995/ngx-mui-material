@@ -32,15 +32,19 @@
     "@angular/common": ">=22.0.0",
     "@angular/core": ">=22.0.0",
     "@angular/forms": ">=22.0.0",
+    "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@mui/material": "^9.0.0",
-    "ngx-react-interop": "^1.0.0",
+    "ngx-react-interop": "^1.1.1",
     "react": ">=19.0.0",
     "react-dom": ">=19.0.0"
   },
   "peerDependenciesMeta": {
     "@angular/forms": {
+      "optional": true
+    },
+    "@emotion/cache": {
       "optional": true
     },
     "@emotion/react": {
@@ -55,6 +59,7 @@
   },
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts"
+    ".": "./src/public-api.ts",
+    "./testing": "./testing/src/public-api.ts"
   }
 }

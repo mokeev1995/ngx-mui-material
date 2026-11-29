@@ -1,0 +1,61 @@
+name: Release
+
+# Publishes to npm with Trusted Publishing (OIDC): no npm token is stored in the repository.
+# The package's npm settings must name this repository and this workflow file (`release.yml`).
+# https://docs.npmjs.com/trusted-publishers
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Verify and publish to npm
+    runs-on: ubuntu-latest # Trusted Publishing works only on GitHub-hosted runners
+    permissions:
+      contents: read
+      id-token: write # OIDC token for npm Trusted Publishing; provenance is generated automatically
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: npm CLI with Trusted Publishing (>= 11.5.1)
+        run: npm install --global npm@^11.15.0 && npm --version
+      - run: npm ci
+      - name: Tag matches the package version
+        run: test "v$(node -p "require('./projects/ngx-mui-material/package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: CHANGELOG.md has notes for this version
+        run: node tools/release-notes.mjs "${GITHUB_REF_NAME#v}" > /dev/null
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+      - name: Publish
+        run: npm publish --access public
+        working-directory: dist/ngx-mui-material
+
+  github-release:
+    name: GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Release notes from CHANGELOG.md
+        run: node tools/release-notes.mjs "${GITHUB_REF_NAME#v}" > release-notes.md
+      - name: Create the release
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

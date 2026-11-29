@@ -154,6 +154,7 @@ export class MuiButton {
 6. **Стилизация.** `sx`, `className`, `slots`, `slotProps`, `classes` — обычные inputs. Атрибут `class` на хосте не стилизует MUI-элемент: у хоста `display: contents`. Это документируется; для стилей используются `className` и `sx`.
 7. **DOM-атрибуты.**
    - `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `title`, `tabindex`, `role`, `data-testid` передаются в React через общую host-директиву `MUI_DOM_ATTRIBUTES` (`MuiDomAttributes`). Она снимает эти атрибуты с хоста host-биндингом `[attr.x]: 'null'`, поэтому `id` не дублируется.
+   - Контролы, у которых MUI ставит `aria-*` не туда (TextField кладёт их на корневой `div`), объявляют `MUI_MANUAL_DOM_ATTRIBUTES` в `providers` и сами кладут `MuiDomAttributes.attributes()` на внутренний элемент (ROADMAP D9).
    - Любые другие props передаются через `[muiProps]="{ ... }"` (директива `MuiProps`, построена на `contributeReactProps`).
 8. **Нативные DOM-события.** `onClick`, `onKeyDown`, `onMouseEnter`, `onFocus`, `onBlur` и т. п. **не** оборачиваются в outputs. React рендерит в портал внутри хоста, события всплывают по DOM, поэтому в шаблоне пишут `(click)`, `(keydown)`, `(focusin)`/`(focusout)`. Каждый спек это проверяет.
 9. **Колбэки.**
@@ -397,6 +398,7 @@ provideMui(
 ```
 
 - `provideMui(...features)` раскрывается в `provideReactInterop(withReactProviders(...))` из interop. Порядок провайдеров фиксирован: StyledEngine/Emotion cache → ThemeProvider → CssBaseline → LocalizationProvider → прочие. Фичи сортируются по `kind`, а не по порядку аргументов; это покрыто тестом. `withMuiFormErrors` — только Angular-провайдер (токен `MUI_FORM_ERRORS`), React-провайдеров не добавляет.
+- `injectColorScheme()` перенесён на этап 17 (ROADMAP D7).
 - `injectMuiTheme(): Signal<Theme>` — та же тема, что у React-провайдера, для Angular-кода.
 - `muiMediaQuery(q | (theme) => q): Signal<boolean>` — аналог `useMediaQuery`: `matchMedia`, на сервере `false`, слушатель снимается через `DestroyRef`.
 - `injectColorScheme()` — `{ mode: Signal, setMode }` поверх `useColorScheme` (для тем на CSS-переменных).

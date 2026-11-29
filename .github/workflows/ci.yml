@@ -52,6 +52,19 @@ jobs:
           path: coverage/
           if-no-files-found: ignore
 
+  browser:
+    name: Browser tests (Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+
   build:
     name: Build and package checks
     runs-on: ubuntu-latest

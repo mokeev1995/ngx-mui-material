@@ -14,7 +14,7 @@
 | ---- | ------------------------------------------------------ | ------ | ------------ | ----------------------------------- | ------------------------------- |
 | 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`    | `fix(repo): address stage 0 review` | [stage-00](reviews/stage-00.md) |
 | 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`  | [stage-01](reviews/stage-01.md) |
-| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ⬜     |              |                                     |                                 |
+| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | 🔄     |              |                                     |                                 |
 | 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ⬜     |              |                                     |                                 |
 | 4    | Фундамент документации (NG-DOC)                        | ⬜     |              |                                     |                                 |
 | 5    | Material — кнопки                                      | ⬜     |              |                                     |                                 |
@@ -48,7 +48,7 @@
 ## Активные гейты `npm run verify`
 
 - [x] format:check · lint · spell · typecheck · knip · test:coverage · test · build · check:package (этап 0)
-- [ ] test:browser (появится с первым `*.browser.spec.ts`, этап 1–2)
+- [x] test:browser (этап 2)
 - [ ] test:schematics · check:props · check:catalog (этап 3)
 - [ ] build:docs · test:e2e (этап 4)
 - [ ] test:ng-add (этап 6)
@@ -91,16 +91,19 @@
 
 ### Этап 2 — Core
 
-- [ ] `provideMui`, `withMuiTheme`, `withCssBaseline`, `withStyledEngine`, порядок провайдеров
-- [ ] `provideMuiScope`
-- [ ] `injectMuiTheme`, `muiMediaQuery`, `injectColorScheme`
-- [ ] `MuiProps`, `MuiDomAttributes` (`MUI_DOM_ATTRIBUTES`)
-- [ ] `ɵinjectChildCollector` / `ɵcollectableChild`
-- [ ] `ɵoutputValue`
-- [ ] `MuiFormControlBinding`, `provideMuiValueHost`, `injectMuiFieldState`, `withMuiFormErrors`
-- [ ] Entry point `ngx-mui-material/testing`: `provideMuiTesting()`
-- [ ] `test/contract.ts`, `test/forms-contract.ts`, `test/render.ts`
-- [ ] TSDoc, CHANGELOG
+- [x] `provideMui`, `withMuiTheme`, `withCssBaseline`, `withStyledEngine`, порядок провайдеров
+- [x] `provideMuiScope`
+- [x] `injectMuiTheme`, `muiMediaQuery`
+- [-] `injectColorScheme` — перенесено на этап 17 (D7)
+- [x] `MuiProps`, `MuiDomAttributes` (`MUI_DOM_ATTRIBUTES`)
+- [x] `ɵcreateCollector` / `ɵprovideCollector` / `ɵcollectableChild` / `ɵrenderCollected` (на `injectReactProps`)
+- [x] `ɵsecondArgument`, `ɵtargetValue`, `ɵtargetChecked`
+- [x] `MuiFormControlBinding`, `provideMuiValueHost`, `injectMuiFieldState`, `withMuiFormErrors`
+- [x] Entry point `ngx-mui-material/testing`: `provideMuiTesting()`
+- [x] `test/contract.ts`, `test/forms-contract.ts`, `test/render.ts`
+- [x] TSDoc, CHANGELOG
+- [x] `MUI_MANUAL_DOM_ATTRIBUTES` (D9)
+- [x] `release.yml` с npm Trusted Publishing (OIDC), CI job `browser` (D10)
 
 ### Этап 3 — Dev-схематики и проверки
 
@@ -128,6 +131,7 @@
 - [ ] 4.8 Категории навигации
 - [ ] 4.9 E2E: pages, a11y, i18n, search
 - [ ] 4.10 `.claude/launch.json`, CI job `docs`, `docs.yml`
+- [ ] 4.11 Проверить стили Emotion в SSR/prerender (Node): ключ кэша и `nonce` (D8)
 
 ### Этап 6 — `ng add`
 
@@ -574,24 +578,29 @@
 
 ## Открытые вопросы и решения
 
-| #   | Дата       | Вопрос                                                                                                                                                   | Решение                                                                                                                                                                    |
-| --- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1  | 2026-11-28 | Платформа документации                                                                                                                                   | NG-DOC (ответ пользователя)                                                                                                                                                |
-| Q2  | 2026-11-28 | Структура пакетов                                                                                                                                        | Один пакет + entry points (ответ пользователя)                                                                                                                             |
-| Q3  | 2026-11-28 | MUI X Pro/Premium                                                                                                                                        | Сначала Community, Pro/Premium после 1.0 (ответ пользователя)                                                                                                              |
-| Q4  | 2026-11-28 | Языки docs                                                                                                                                               | EN + RU (ответ пользователя)                                                                                                                                               |
-| Q5  | 2026-11-28 | Установка                                                                                                                                                | `ng add` + ручная (запрос пользователя)                                                                                                                                    |
-| Q6  | 2026-11-28 | Формы                                                                                                                                                    | Host-директивы в самих контролах, страница Forms с полной формой (запрос пользователя); ADR 0005                                                                           |
-| Q7  | открыт     | Нужен ли entry point `lab` (`@mui/lab`, prerelease)                                                                                                      | спросить до этапа 19                                                                                                                                                       |
-| Q8  | 2026-11-28 | Создать GitHub-репозиторий `mokeev1995/ngx-mui-material`                                                                                                 | Создан публичным, `main` запушен (ответ пользователя)                                                                                                                      |
-| Q10 | открыт     | Собранным детям (ADR 0004) нужен маппинг props без монтирования: добавить `injectReactProps()` в `ngx-react-interop` 1.1 или держать свой маппинг в core | спросить пользователя (изменение соседнего репозитория); до решения — свой маппинг за `ɵcollectableChild()`                                                                |
-| Q9  | открыт     | Бэклог: CDK harnesses, сервисы Dialog/Snackbar, `ng update`, visual regression, release-please, size-limit                                               | решает пользователь                                                                                                                                                        |
-| D1  | 2026-11-28 | Шаг 0.5: ставить runtime-зависимости сразу?                                                                                                              | Нет (YAGNI, knip): `react`, `@mui/material`, `ngx-react-interop` и т. д. ставятся в корень при первом использовании (этап 1–2). Peers библиотеки объявлены сразу           |
-| D2  | 2026-11-28 | Один ESLint-конфиг или по проектам                                                                                                                       | Один корневой `eslint.config.mjs` (как в interop); per-project конфиг и lint-таргет от `ng add angular-eslint` удалены, `cli.schematicCollections` = `@schematics/angular` |
-| D3  | 2026-11-28 | Сбор детей (ADR 0004)                                                                                                                                    | Применяется и к структурным родителям: List, Table, Menu, ImageList, композиция Charts (S7, S9). Содержимое ребёнка — `<ng-template #content><ng-content /></ng-template>` |
-| D4  | 2026-11-28 | Контракт Signal Forms в Angular 22                                                                                                                       | `touched` — input, касание — output `touch` (не `model`); accessor ставится только при `instanceof NgControl` (ADR 0005)                                                   |
-| D5  | 2026-11-28 | Языки docs                                                                                                                                               | Две сборки через `DOCS_LOCALE` + Vite `define`; `index.md`/`index.ru.md` (ADR 0008)                                                                                        |
-| D6  | 2026-11-28 | CI и dependabot                                                                                                                                          | commitlint пропускает сообщения dependabot «Bump …»; мажорные версии TypeScript игнорируются (их диктует Angular)                                                          |
+| #   | Дата       | Вопрос                                                                                                                                                   | Решение                                                                                                                                                                                                        |
+| --- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | 2026-11-28 | Платформа документации                                                                                                                                   | NG-DOC (ответ пользователя)                                                                                                                                                                                    |
+| Q2  | 2026-11-28 | Структура пакетов                                                                                                                                        | Один пакет + entry points (ответ пользователя)                                                                                                                                                                 |
+| Q3  | 2026-11-28 | MUI X Pro/Premium                                                                                                                                        | Сначала Community, Pro/Premium после 1.0 (ответ пользователя)                                                                                                                                                  |
+| Q4  | 2026-11-28 | Языки docs                                                                                                                                               | EN + RU (ответ пользователя)                                                                                                                                                                                   |
+| Q5  | 2026-11-28 | Установка                                                                                                                                                | `ng add` + ручная (запрос пользователя)                                                                                                                                                                        |
+| Q6  | 2026-11-28 | Формы                                                                                                                                                    | Host-директивы в самих контролах, страница Forms с полной формой (запрос пользователя); ADR 0005                                                                                                               |
+| Q7  | открыт     | Нужен ли entry point `lab` (`@mui/lab`, prerelease)                                                                                                      | спросить до этапа 19                                                                                                                                                                                           |
+| Q8  | 2026-11-28 | Создать GitHub-репозиторий `mokeev1995/ngx-mui-material`                                                                                                 | Создан публичным, `main` запушен (ответ пользователя)                                                                                                                                                          |
+| Q10 | 2026-11-29 | Собранным детям (ADR 0004) нужен маппинг props без монтирования: добавить `injectReactProps()` в `ngx-react-interop` 1.1 или держать свой маппинг в core | Сделано в interop: issue mokeev1995/ngx-react-interop#1, PR #2, релиз 1.1.0 (фикс 1.1.1). Используем `injectReactProps` из `ngx-react-interop@^1.1.1`                                                          |
+| Q9  | открыт     | Бэклог: CDK harnesses, сервисы Dialog/Snackbar, `ng update`, visual regression, release-please, size-limit                                               | решает пользователь                                                                                                                                                                                            |
+| D1  | 2026-11-28 | Шаг 0.5: ставить runtime-зависимости сразу?                                                                                                              | Нет (YAGNI, knip): `react`, `@mui/material`, `ngx-react-interop` и т. д. ставятся в корень при первом использовании (этап 1–2). Peers библиотеки объявлены сразу                                               |
+| D2  | 2026-11-28 | Один ESLint-конфиг или по проектам                                                                                                                       | Один корневой `eslint.config.mjs` (как в interop); per-project конфиг и lint-таргет от `ng add angular-eslint` удалены, `cli.schematicCollections` = `@schematics/angular`                                     |
+| D3  | 2026-11-28 | Сбор детей (ADR 0004)                                                                                                                                    | Применяется и к структурным родителям: List, Table, Menu, ImageList, композиция Charts (S7, S9). Содержимое ребёнка — `<ng-template #content><ng-content /></ng-template>`                                     |
+| D4  | 2026-11-28 | Контракт Signal Forms в Angular 22                                                                                                                       | `touched` — input, касание — output `touch` (не `model`); accessor ставится только при `instanceof NgControl` (ADR 0005)                                                                                       |
+| D5  | 2026-11-28 | Языки docs                                                                                                                                               | Две сборки через `DOCS_LOCALE` + Vite `define`; `index.md`/`index.ru.md` (ADR 0008)                                                                                                                            |
+| D6  | 2026-11-28 | CI и dependabot                                                                                                                                          | commitlint пропускает сообщения dependabot «Bump …»; мажорные версии TypeScript игнорируются (их диктует Angular)                                                                                              |
+| D7  | 2026-11-29 | `injectColorScheme` на этапе 2?                                                                                                                          | Нет (YAGNI): нужен только с темой на CSS-переменных; переносится на этап 17 (Utils, страница Dark mode). Тёмная тема docs делается через `withMuiTheme(() => …)`                                               |
+| D8  | 2026-11-29 | Стили Emotion в jsdom                                                                                                                                    | В jsdom (Node) глобальные стили MUI грузят второй, CommonJS-экземпляр `@emotion/react`, который не видит кэш из контекста. Проверки стилей — только в `*.browser.spec.ts`; для SSR проверить на этапе 4 (4.11) |
+| D9  | 2026-11-29 | Куда идут `aria-*` у составных контролов                                                                                                                 | MUI TextField ставит `aria-label` на корневой `div`. `MUI_MANUAL_DOM_ATTRIBUTES`: контрол сам кладёт атрибуты (например, в `slotProps.htmlInput`)                                                              |
+| D10 | 2026-11-29 | Публикация в npm                                                                                                                                         | Trusted Publishing (OIDC) в `release.yml`, без `NPM_TOKEN`. Первую версию пользователь публикует вручную (npm требует существующий пакет)                                                                      |
+| D11 | 2026-11-29 | `injectFirst` и глобальные стили                                                                                                                         | Emotion `prepend` не действует на `Global`: используем `insertionPoint` (`<meta name="mui-insertion-point">` в начале `<head>`) и первый тег кэша                                                              |
 
 ## После 1.0 — Pro/Premium
 

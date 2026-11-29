@@ -34,3 +34,9 @@ docs(adr): record children collection decision
 ## Repository settings (maintainers)
 
 Protect `main` on GitHub: require pull requests, the `CI` workflow checks (`quality`, `unit`, `build` and later `browser`, `docs`, `ng-add`, `compat`) and linear history.
+
+## Releases
+
+Releases follow the `release` skill: bump the version, move _Unreleased_ in `CHANGELOG.md`, commit `chore(release): x.y.z`, push the tag `vx.y.z`. The `Release` workflow publishes to npm with [Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC, no token in the repository) and creates the GitHub Release.
+
+npm can attach a trusted publisher only to a package that already exists, so the first version is published once by a maintainer by hand; after that only the workflow publishes.

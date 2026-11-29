@@ -7,3 +7,9 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 ### Added
 
 - `VERSION` constant.
+- `provideMui(...features)` and `provideMuiScope(...features)` (route-level overrides) on top of `ngx-react-interop`; features `withMuiTheme(theme | () => theme)` (reactive, no remount), `withCssBaseline()`, `withStyledEngine({ injectFirst, key })` (Emotion cache with Angular's `CSP_NONCE`; `injectFirst` puts all MUI styles, global ones included, before the app's styles). Features apply in a fixed order whatever the argument order.
+- `injectMuiTheme()` and `muiMediaQuery(query | (theme) => query)` (Angular counterpart of `useMediaQuery`, `false` on the server).
+- `MUI_DOM_ATTRIBUTES` / `MuiDomAttributes`: `id`, `aria-*`, `title`, `tabindex`, `role`, `data-testid` move from a wrapper's host to the MUI element; `MUI_MANUAL_DOM_ATTRIBUTES` lets a wrapper place them itself. `[muiProps]` (`MuiProps`) passes any other prop.
+- Form control primitives: `MuiFormControlBinding` host directive + `provideMuiValueHost()` (Reactive and template-driven forms without extra attributes; Signal Forms bind through `FormValueControl` / `FormCheckboxControl`), `injectMuiFieldState()` (disabled, read-only, required, pending, error and message from all form APIs) and `withMuiFormErrors({ messages, showWhen })`.
+- `ngx-mui-material/testing`: `provideMuiTesting(...features)` (no transitions or ripples, `act()` environment, StrictMode) and `muiTestingTheme(theme)`.
+- Release workflow with npm Trusted Publishing (OIDC).
