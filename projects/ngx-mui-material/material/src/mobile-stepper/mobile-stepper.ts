@@ -4,7 +4,8 @@ import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `MobileStepper`.
+ * MUI `MobileStepper`: a compact stepper (dots, text or progress). `nextButton` and `backButton` take a
+ * string or `<ng-template reactSlot="nextButton">`.
  *
  * @see https://mui.com/material-ui/react-mobile-stepper/
  *

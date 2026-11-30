@@ -11,7 +11,8 @@ import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
 import { STEP_CHILD, STEP_COLLECTOR } from '../internal/stepper-collector';
 
 /**
- * MUI `StepButton`.
+ * MUI `StepButton`: a clickable step inside a `mui-step` (ADR 0004). Its text is the projected content;
+ * `icon` and `optional` take a string. A stepper holding one is a tab list.
  *
  * @see https://mui.com/material-ui/react-step-button/
  *

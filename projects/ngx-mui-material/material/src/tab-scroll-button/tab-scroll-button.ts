@@ -4,7 +4,7 @@ import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `TabScrollButton`.
+ * MUI `TabScrollButton`: the arrow button of scrollable tabs, for custom `slots` of `mui-tabs`.
  *
  * @see https://mui.com/material-ui/react-tab-scroll-button/
  *

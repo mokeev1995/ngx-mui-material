@@ -4,7 +4,7 @@ import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `StepIcon`.
+ * MUI `StepIcon`: the numbered or check icon of a step; standalone, for custom step layouts.
  *
  * @see https://mui.com/material-ui/react-step-icon/
  *

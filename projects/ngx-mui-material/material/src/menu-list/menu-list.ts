@@ -11,7 +11,8 @@ import { LIST_CHILD, LIST_COLLECTOR } from '../internal/list-collector';
 import { SELECT_COLLECTOR } from '../internal/select-collector';
 
 /**
- * MUI `MenuList`.
+ * MUI `MenuList`: the bare list of a menu, with arrow-key navigation. It collects its
+ * `mui-menu-item`, `mui-divider` and `mui-list-subheader` (ADR 0004).
  *
  * @see https://mui.com/material-ui/react-menu-list/
  *

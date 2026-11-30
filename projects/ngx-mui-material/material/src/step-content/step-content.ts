@@ -4,7 +4,8 @@ import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
 import { STEP_CHILD, STEP_COLLECTOR } from '../internal/stepper-collector';
 
 /**
- * MUI `StepContent`.
+ * MUI `StepContent`: the content of a step of a vertical `mui-stepper`, unfolded while the step is
+ * active (ADR 0004).
  *
  * @see https://mui.com/material-ui/react-step-content/
  *

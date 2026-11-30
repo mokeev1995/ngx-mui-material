@@ -4,7 +4,8 @@ import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
 import { STEP_CHILD, STEP_COLLECTOR } from '../internal/stepper-collector';
 
 /**
- * MUI `StepLabel`.
+ * MUI `StepLabel`: the label of a `mui-step` (ADR 0004). Its text is the projected content; `optional`
+ * is a string; `error` marks the step.
  *
  * @see https://mui.com/material-ui/react-step-label/
  *

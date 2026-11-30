@@ -27,7 +27,7 @@
 | 12   | Material — Feedback                                    | ✅     | `bcb4df3`    | `9b60dca` `fix(material): address stage 12 review` | [stage-12](reviews/stage-12.md) |
 | 13   | Material — Surfaces                                    | ✅     | `e1ea34c`    | `fix(material): address stage 13 review`           | [stage-13](reviews/stage-13.md) |
 | 14   | Material — Navigation I                                | ✅     | `46a11e9`    | `fix(material): address stage 14 review`           | [stage-14](reviews/stage-14.md) |
-| 15   | Material — Navigation II                               | 🔄     |              |                                                    |                                 |
+| 15   | Material — Navigation II                               | ✅     | `1c1432e`    | `fix(material): address stage 15 review`           | [stage-15](reviews/stage-15.md) |
 | 16   | Material — Layout                                      | ⬜     |              |                                                    |                                 |
 | 17   | Material — Utils                                       | ⬜     |              |                                                    |                                 |
 | 18   | Angular Router (`/router`)                             | ⬜     |              |                                                    |                                 |

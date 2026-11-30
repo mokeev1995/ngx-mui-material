@@ -12,7 +12,8 @@ import { LIST_CHILD, LIST_COLLECTOR } from '../internal/list-collector';
 import { SELECT_COLLECTOR } from '../internal/select-collector';
 
 /**
- * MUI `Menu`.
+ * MUI `Menu`: a popover list. `[open]` and `[anchorEl]` place it; `(closed)` reports the reason. It
+ * collects the `mui-menu-item`, `mui-divider` and `mui-list-subheader` placed in it (ADR 0004).
  *
  * @see https://mui.com/material-ui/react-menu/
  *
