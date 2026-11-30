@@ -20,6 +20,11 @@ const api: NgDocApi = {
       route: 'material',
       include: 'projects/ngx-mui-material/material/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/menubar',
+      route: 'menubar',
+      include: 'projects/ngx-mui-material/menubar/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

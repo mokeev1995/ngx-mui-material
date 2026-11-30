@@ -15,3 +15,4 @@ One file per decision: `NNNN-short-title.md` with **Status**, **Context**, **Dec
 | [0009](0009-charts-composition.md)                | Charts composition                                             | Accepted |
 | [0010](0010-data-grid-integration.md)             | Data Grid integration and testing                              | Accepted |
 | [0011](0011-ng-add.md)                            | ng add ngx-mui-material                                        | Accepted |
+| [0012](0012-menubar-on-base-ui.md)                | Menubar on Base UI                                             | Accepted |

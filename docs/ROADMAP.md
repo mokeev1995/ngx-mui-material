@@ -411,26 +411,35 @@
 
 ### Этап 15 — Material — Navigation II (`ngx-mui-material/material`)
 
-| Экспорт            | Страница     | Селектор                | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos        | Preview | Статус  |
-| ------------------ | ------------ | ----------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------------ | ------- | ------- |
-| MuiMenu            | `menu`       | `mui-menu`              | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4          | ✅      | ✅ done |
-| MuiMenuList        | `menu`       | `mui-menu-list`         | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menu)       | (page)  | ✅ done |
-| MuiTabs            | `tabs`       | `mui-tabs`              | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6          | ✅      | ✅ done |
-| MuiTab             | `tabs`       | `mui-tab`               | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)       | (page)  | ✅ done |
-| MuiTabScrollButton | `tabs`       | `mui-tab-scroll-button` | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)       | (page)  | ✅ done |
-| MuiStepper         | `stepper`    | `mui-stepper`           | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4          | ✅      | ✅ done |
-| MuiStep            | `stepper`    | `mui-step`              | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiStepLabel       | `stepper`    | `mui-step-label`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiStepButton      | `stepper`    | `mui-step-button`       | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiStepContent     | `stepper`    | `mui-step-content`      | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiStepConnector   | `stepper`    | `mui-step-connector`    | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiStepIcon        | `stepper`    | `mui-step-icon`         | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiMobileStepper   | `stepper`    | `mui-mobile-stepper`    | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiSpeedDial       | `speed-dial` | `mui-speed-dial`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2          | ✅      | ✅ done |
-| MuiSpeedDialAction | `speed-dial` | `mui-speed-dial-action` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
-| MuiSpeedDialIcon   | `speed-dial` | `mui-speed-dial-icon`   | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
+| Экспорт                | Страница     | Селектор                    | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos        | Preview | Статус  |
+| ---------------------- | ------------ | --------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------------ | ------- | ------- |
+| MuiMenu                | `menu`       | `mui-menu`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4          | ✅      | ✅ done |
+| MuiMenuList            | `menu`       | `mui-menu-list`             | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menu)       | (page)  | ✅ done |
+| MuiMenubar             | `menubar`    | `mui-menubar`               | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6          | ✅      | ✅ done |
+| MuiMenubarMenu         | `menubar`    | `mui-menubar-menu`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiMenubarItem         | `menubar`    | `mui-menubar-item`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiMenubarCheckboxItem | `menubar`    | `mui-menubar-checkbox-item` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiMenubarRadioGroup   | `menubar`    | `mui-menubar-radio-group`   | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiMenubarRadioItem    | `menubar`    | `mui-menubar-radio-item`    | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiMenubarSeparator    | `menubar`    | `mui-menubar-separator`     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiMenubarGroup        | `menubar`    | `mui-menubar-group`         | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiMenubarSubmenu      | `menubar`    | `mui-menubar-submenu`       | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
+| MuiTabs                | `tabs`       | `mui-tabs`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6          | ✅      | ✅ done |
+| MuiTab                 | `tabs`       | `mui-tab`                   | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)       | (page)  | ✅ done |
+| MuiTabScrollButton     | `tabs`       | `mui-tab-scroll-button`     | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)       | (page)  | ✅ done |
+| MuiStepper             | `stepper`    | `mui-stepper`               | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4          | ✅      | ✅ done |
+| MuiStep                | `stepper`    | `mui-step`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
+| MuiStepLabel           | `stepper`    | `mui-step-label`            | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
+| MuiStepButton          | `stepper`    | `mui-step-button`           | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
+| MuiStepContent         | `stepper`    | `mui-step-content`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
+| MuiStepConnector       | `stepper`    | `mui-step-connector`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
+| MuiStepIcon            | `stepper`    | `mui-step-icon`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
+| MuiMobileStepper       | `stepper`    | `mui-mobile-stepper`        | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
+| MuiSpeedDial           | `speed-dial` | `mui-speed-dial`            | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2          | ✅      | ✅ done |
+| MuiSpeedDialAction     | `speed-dial` | `mui-speed-dial-action`     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
+| MuiSpeedDialIcon       | `speed-dial` | `mui-speed-dial-icon`       | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
 
-- В MUI 9.6 нет компонента Menubar: строка и запись каталога убраны. Пункты `mui-menu-item` собирают `mui-menu` и `mui-menu-list` (общий коллектор со списком: пункты, разделители, подзаголовки) и `mui-select`. Степпер собирает шаги, шаг — свои части (`label`/`button`/`content`), соединитель и значок `speed-dial` — отдельные коллекторы (`mui-step-connector` → `connector`, `mui-speed-dial-icon` → `icon`).
+- Menubar в MUI — не экспорт `@mui/material`, а рецепт на Base UI (`@base-ui/react`): обёртки живут в отдельной точке входа `ngx-mui-material/menubar` с необязательным peer `@base-ui/react` (ADR 0012); React-часть — свои компоненты со стилями темы MUI. Пункты `mui-menu-item` собирают `mui-menu` и `mui-menu-list` (общий коллектор со списком: пункты, разделители, подзаголовки) и `mui-select`. Степпер собирает шаги, шаг — свои части (`label`/`button`/`content`), соединитель и значок `speed-dial` — отдельные коллекторы (`mui-step-connector` → `connector`, `mui-speed-dial-icon` → `icon`).
 - `mui-tab` без `mui-tabs` не рендерится (нужен контекст roving tab index): контракт-тест заменён тестом внутри `mui-tabs`; `ariaLabelTarget` и `skipDomAttributes` в `describeWrapperContract`.
 - [ ] Отложено: Menu — Positioned, Dense, Account, Customization, Change transition, Context menu; Tabs — Wrapped label, Nav tabs (Router), Experimental API, Accessibility-панели; Stepper — Linear с optional, Alternative label, Error, Customized, Progress; Speed Dial — Tooltip always visible, Custom openIcon, Playground с направлением и backdrop.
 

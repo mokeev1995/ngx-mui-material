@@ -79,6 +79,10 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     ),
   menu: () =>
     import('../pages/material/navigation/menu/demos/menu-list-demo').then((m) => m.MenuListDemo),
+  menubar: () =>
+    import('../pages/material/navigation/menubar/demos/menubar-basic-demo').then(
+      (m) => m.MenubarBasicDemo,
+    ),
   tabs: () =>
     import('../pages/material/navigation/tabs/demos/tabs-basic-demo').then((m) => m.TabsBasicDemo),
   stepper: () =>
