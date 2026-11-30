@@ -17,7 +17,7 @@ describeWrapperContract({
 
 @Component({
   imports: [MuiAvatar],
-  template: `<mui-avatar>
+  template: `<mui-avatar [watchContent]="watch()">
     @if (show()) {
       <b>X</b>
     }
@@ -26,11 +26,12 @@ describeWrapperContract({
 })
 class Toggled {
   readonly show = signal(false);
+  readonly watch = signal(true);
 }
 
 @Component({
   imports: [MuiAvatar],
-  template: `<mui-avatar>{{ text() }}</mui-avatar>`,
+  template: `<mui-avatar [watchContent]="true">{{ text() }}</mui-avatar>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class Interpolated {
@@ -54,6 +55,15 @@ describe('MuiAvatar', () => {
     host.show.set(true);
     await flush();
     expect(el.querySelector('.MuiAvatar-root')?.textContent).toBe('X');
+  });
+
+  it('checks the content only once unless watchContent is set', async () => {
+    const { el, host } = await renderHost(Toggled);
+    host.watch.set(false);
+    await flush();
+    host.show.set(true);
+    await flush();
+    expect(person(el)).not.toBeNull();
   });
 
   it('follows a text binding that becomes empty or filled', async () => {

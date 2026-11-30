@@ -79,6 +79,11 @@ export interface ɵCollectableChildOptions<
 > extends InjectReactComponentOptions<C> {
   /** The template with the child's projected content (`<ng-template #content><ng-content /></ng-template>`). */
   readonly content?: () => TemplateRef<unknown> | undefined;
+  /**
+   * Whether to look at the content after every render, not only after the first. Costs a rendered
+   * view per render for a child that has no content, so it is off unless the user asks for it.
+   */
+  readonly watch?: () => boolean;
 }
 
 /** What {@link ɵcollectableChild} returns. @internal */
@@ -107,18 +112,21 @@ const isContent = (node: Node): boolean =>
 export function ɵcollectableChild<C extends AnyComponent>(
   token: InjectionToken<ɵCollector>,
   component: C,
-  { content, ...options }: ɵCollectableChildOptions<C> = {},
+  { content, watch, ...options }: ɵCollectableChildOptions<C> = {},
 ): ɵCollectableChild<C> {
   const collector = inject(token, { optional: true });
   const template = content ? computed(content) : undefined;
-  // Whether the template projects anything. A template is a black box, so after every render:
-  // an empty one is rendered to see what it projects (its nodes are free then); a filled one is
-  // mounted by React, so its nodes are read in place. The server renders no hooks: it assumes content.
+  // Whether the template projects anything. A template is a black box: an empty one is rendered to
+  // see what it projects (its nodes are free then); a filled one is mounted by React, so its nodes
+  // are read in place. Once after the first render, and after every render with `watch`. The server
+  // renders no hooks: it assumes content.
   const hasContent = signal(!isPlatformBrowser(inject(PLATFORM_ID)));
   let nodes: readonly Node[] = [];
+  let checked = false;
   afterEveryRender(() => {
     const current = template?.();
-    if (!current) return;
+    if (!current || (checked && !watch?.())) return;
+    checked = true;
     if (!hasContent()) {
       const view = current.createEmbeddedView({});
       view.detectChanges();

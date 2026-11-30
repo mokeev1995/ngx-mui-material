@@ -40,10 +40,19 @@ export class MuiAvatar {
   readonly sx = input<AvatarProps['sx']>();
   /** MUI `variant` prop. */
   readonly variant = input<AvatarProps['variant']>();
+  /**
+   * Looks at the content after every render, so the avatar switches between MUI's fallback (the
+   * person icon, the first letter of `alt`) and its content when the content comes and goes. Off by
+   * default: the content is checked once, after the first render. Turning it on renders a hidden
+   * view after every render for an avatar without content, which costs performance in long lists.
+   */
+  readonly watchContent = input(false);
 
   private readonly content = viewChild<TemplateRef<unknown>>('content');
 
   readonly child = ɵcollectableChild(AVATAR_GROUP_COLLECTOR, Avatar, {
+    exclude: ['watchContent'],
     content: () => this.content(),
+    watch: () => this.watchContent(),
   });
 }

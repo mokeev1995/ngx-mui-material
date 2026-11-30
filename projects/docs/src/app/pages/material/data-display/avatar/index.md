@@ -34,7 +34,7 @@ An icon is content like any other.
 
 ## Fallbacks
 
-If the image fails to load, MUI shows the content of the avatar. With no content at all, MUI's own fallbacks apply: the first letter of `alt`, or the person icon. The wrapper looks at the content after every render, so an avatar switches between the fallback and its content when you add or remove it (`@if`, a text binding that becomes empty).
+If the image fails to load, MUI shows the content of the avatar. With no content at all, MUI's own fallbacks apply: the first letter of `alt`, or the person icon. By default the wrapper checks the content once, after the first render. If the content of an avatar can come and go while it is on screen (`@if`, a text binding that becomes empty), set `[watchContent]="true"`: the avatar then switches between the fallback and its content. **This can hurt performance:** for an avatar that has no content, the wrapper renders a hidden view after every render of the application, so leave it off in long lists.
 
 {{ NgDocActions.demo('AvatarFallbacksDemo') }}
 

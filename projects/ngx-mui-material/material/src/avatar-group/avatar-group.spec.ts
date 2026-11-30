@@ -36,7 +36,7 @@ class Group {
 @Component({
   imports: [MuiAvatarGroup, MuiAvatar],
   template: `<mui-avatar-group
-    ><mui-avatar>
+    ><mui-avatar [watchContent]="true">
       @if (show()) {
         Z
       }

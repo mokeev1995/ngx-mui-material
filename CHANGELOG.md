@@ -25,4 +25,4 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 ### Fixed
 
 - A collectable child (`ɵcollectableChild`) that mounts itself now renders its projected content.
-- `MuiAvatar` with no content shows MUI's own fallbacks again (the first letter of `alt`, the person icon): a collectable child checks after every render whether its template projects an element or text and passes no `children` when it does not.
+- `MuiAvatar` with no content shows MUI's own fallbacks again (the first letter of `alt`, the person icon): a collectable child checks once after the first render whether its template projects an element or text and passes no `children` when it does not. `[watchContent]="true"` on `mui-avatar` repeats the check after every render (off by default: it costs performance).
