@@ -13,6 +13,10 @@ export interface WrapperContract<T> {
    * the root (e.g. the `<input>` of a text field).
    */
   readonly domTarget?: string;
+  /** CSS selector of the element that receives `aria-label`, when it is not the `domTarget` (the tab list of `Tabs`). */
+  readonly ariaLabelTarget?: string;
+  /** Skip the DOM attribute check: the component hands `id` and `aria-label` to elements of its own (`SpeedDialAction`'s tooltip). */
+  readonly skipDomAttributes?: boolean;
   /** Inputs required for the wrapper to render, set before every test. */
   readonly required?: Readonly<Record<string, unknown>>;
   /** Inputs to check, each with two different values: both must reach React in place. */
@@ -96,14 +100,18 @@ export function describeWrapperContract<T>(contract: WrapperContract<T>): void {
       });
     }
 
-    it('moves DOM attributes to the MUI element', async () => {
+    it.skipIf(contract.skipDomAttributes)('moves DOM attributes to the MUI element', async () => {
       const rendered = await renderWrapper(contract.wrapper, base);
       await rendered.setInput('id', 'contract-id');
       await rendered.setInput('aria-label', 'Contract label');
       const target = rootOf(rendered.host, contract.domTarget ?? contract.root);
+      const labelled = rootOf(
+        rendered.host,
+        contract.ariaLabelTarget ?? contract.domTarget ?? contract.root,
+      );
 
       expect(target.id).toBe('contract-id');
-      expect(target.getAttribute('aria-label')).toBe('Contract label');
+      expect(labelled.getAttribute('aria-label')).toBe('Contract label');
       expect(rendered.host.hasAttribute('id')).toBe(false);
       expect(document.querySelectorAll('#contract-id')).toHaveLength(1);
     });

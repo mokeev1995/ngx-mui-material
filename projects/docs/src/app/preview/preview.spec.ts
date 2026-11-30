@@ -14,8 +14,8 @@ async function render(id: string) {
 
 describe('Preview', () => {
   it('shows the placeholder for a page without a preview demo', async () => {
-    const element = await render('menu');
-    expect(element.querySelector('[data-preview="menu"]')).not.toBeNull();
+    const element = await render('box');
+    expect(element.querySelector('[data-preview="box"]')).not.toBeNull();
     expect(element.querySelector('.docs-preview__planned')).not.toBeNull();
   });
 

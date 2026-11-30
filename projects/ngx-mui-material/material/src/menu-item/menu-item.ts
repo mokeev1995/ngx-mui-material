@@ -14,10 +14,11 @@ import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem';
 import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
 import { createElement } from 'react';
 import { MenuItemContent } from '../internal/select-items';
+import { LIST_CHILD } from '../internal/list-collector';
 import { SELECT_COLLECTOR } from '../internal/select-collector';
 
 /**
- * MUI `MenuItem`: an option of `mui-select`. Its text is the projected content; `value` is what the
+ * MUI `MenuItem`: an option of `mui-select`, an item of `mui-menu` or `mui-menu-list`. Its text is the projected content; `value` is what the
  * select gets when it is chosen.
  *
  * @see https://mui.com/material-ui/react-menu-item/
@@ -32,6 +33,7 @@ import { SELECT_COLLECTOR } from '../internal/select-collector';
   template: '<ng-template #content><ng-content /></ng-template>',
   host: { style: 'display: contents' },
   hostDirectives: [MUI_DOM_ATTRIBUTES],
+  providers: [{ provide: LIST_CHILD, useExisting: MuiMenuItem }],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MuiMenuItem {

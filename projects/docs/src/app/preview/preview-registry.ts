@@ -77,6 +77,18 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/navigation/pagination/demos/pagination-variants-demo').then(
       (m) => m.PaginationVariantsDemo,
     ),
+  menu: () =>
+    import('../pages/material/navigation/menu/demos/menu-list-demo').then((m) => m.MenuListDemo),
+  tabs: () =>
+    import('../pages/material/navigation/tabs/demos/tabs-basic-demo').then((m) => m.TabsBasicDemo),
+  stepper: () =>
+    import('../pages/material/navigation/stepper/demos/stepper-basic-demo').then(
+      (m) => m.StepperBasicDemo,
+    ),
+  'speed-dial': () =>
+    import('../pages/material/navigation/speed-dial/demos/speed-dial-basic-demo').then(
+      (m) => m.SpeedDialBasicDemo,
+    ),
   list: () =>
     import('../pages/material/data-display/list/demos/list-folder-demo').then(
       (m) => m.ListFolderDemo,
