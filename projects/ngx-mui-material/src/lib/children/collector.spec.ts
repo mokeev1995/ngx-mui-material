@@ -228,8 +228,12 @@ describe('collected children: content and boundaries', () => {
     await settle(4);
     const el = fixture.nativeElement as HTMLElement;
     // The boundary step is collected by `test-steps`; the step inside it mounts itself, in its content.
-    const first = el.querySelector('test-steps');
-    expect(first?.parentElement?.querySelectorAll('ol')[0]?.textContent).toContain('inner');
+    // The outer parent renders only the boundary step; the inner step mounts itself inside it.
+    const outer = el.querySelector('test-steps');
+    expect(outer?.querySelectorAll('ol > li').length).toBe(1);
+    expect(outer?.querySelector('ol > li')?.querySelector('test-step')?.textContent).toContain(
+      'inner',
+    );
   });
 });
 

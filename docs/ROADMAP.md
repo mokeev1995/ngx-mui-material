@@ -23,7 +23,7 @@
 | 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`            | [stage-08](reviews/stage-08.md) |
 | 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review`  | [stage-09](reviews/stage-09.md) |
 | 10   | Material — Data display I                              | ✅     | `c811271`    | `56bbe70` `fix(material): address stage 10 review` | [stage-10](reviews/stage-10.md) |
-| 11   | Material — Data display II                             | ⬜     |              |                                                    |                                 |
+| 11   | Material — Data display II                             | ✅     | `fd54794`    | `fix(material): address stage 11 review`           | [stage-11](reviews/stage-11.md) |
 | 12   | Material — Feedback                                    | ⬜     |              |                                                    |                                 |
 | 13   | Material — Surfaces                                    | ⬜     |              |                                                    |                                 |
 | 14   | Material — Navigation I                                | ⬜     |              |                                                    |                                 |
@@ -342,6 +342,7 @@
 - [x] `mui-list-item`: действие в конце — `<ng-template #secondaryAction>` (у собираемого ребёнка нет `reactSlot`)
 - [x] `mui-table-cell`: входы `colSpan` и `rowSpan`
 - [x] Демо List: Basic, Nested, Folder, Selected, Checkbox, Sticky subheader, Dividers; Table: Basic, Dense, Sorting, Pagination, Sticky header, Spanning
+- [ ] Отложено: `mui-divider` проверяет содержимое после первого рендера, поэтому разделитель с текстом сначала рисуется без него, а при SSR расходится с клиентом (ревью этапа 11, №2); нужен синхронный способ узнать, проецирует ли шаблон содержимое
 - [ ] Отложено: List — Switch list, Align items, Gutters, Interactive (Grid), Virtualized (нужен `react-window`), Customization; Table — Collapsible row (нужен `Collapse`, этап 17), Column grouping, Virtualized, Customization, Sorting & selecting (выбор строк флажками), Data table
 - [ ] Отложено: на собираемых детях работает только `click` (остальные нативные события не передаются); в родителе-коллекторе рисуются только собираемые дети (например, `Collapse` между строками списка не будет показан)
 - [ ] Отложено: Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`); Transfer List (этап 9) — теперь можно собрать из `List` и `Checkbox`

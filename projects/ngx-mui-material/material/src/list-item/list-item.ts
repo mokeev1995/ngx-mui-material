@@ -59,7 +59,9 @@ export class MuiListItem {
 
   private readonly content = viewChild<TemplateRef<unknown>>('content');
   /** `<ng-template #secondaryAction>`: the action at the end of the item (a collected child has no `reactSlot`). */
-  private readonly secondaryActionTemplate = contentChild<TemplateRef<unknown>>('secondaryAction');
+  private readonly secondaryActionTemplate = contentChild<TemplateRef<unknown>>('secondaryAction', {
+    descendants: false,
+  });
 
   readonly child = ɵcollectableChild(LIST_COLLECTOR, ListItem, {
     content: () => this.content(),

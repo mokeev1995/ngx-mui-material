@@ -35,7 +35,32 @@ class WithAction {
   readonly actions = signal(0);
 }
 
+@Component({
+  imports: [MuiList, MuiListItem],
+  template: `<mui-list>
+    <mui-list-item>
+      Parent
+      <mui-list>
+        <mui-list-item>
+          <ng-template #secondaryAction><button class="inner-action">Inner</button></ng-template>
+          Child
+        </mui-list-item>
+      </mui-list>
+    </mui-list-item>
+  </mui-list>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class NestedAction {}
+
 describe('MuiListItem', () => {
+  it('keeps the action of a nested item on that item only', async () => {
+    const { el } = await renderHost(NestedAction);
+    await flush();
+    expect(el.querySelectorAll('.inner-action').length).toBe(1);
+    const outer = el.querySelector('ul > li');
+    expect(outer?.querySelector(':scope > .MuiListItemSecondaryAction-root')).toBeNull();
+  });
+
   it('renders <ng-template #secondaryAction> at the end of the item', async () => {
     const { el } = await renderHost(WithAction);
     await flush();
