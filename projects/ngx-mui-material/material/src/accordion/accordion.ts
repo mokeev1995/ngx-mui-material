@@ -15,7 +15,7 @@ import { ACCORDION_CHILD, ACCORDION_COLLECTOR } from '../internal/accordion-coll
  *
  * @see https://mui.com/material-ui/react-accordion/
  *
- * @muiExclude defaultExpanded — uncontrolled default of the "expanded" model
+ * @muiExclude defaultExpanded — uncontrolled default of the "expanded" model (it starts as false)
  * @muiExclude style — inline style: [muiProps]
  */
 @Component({
@@ -50,7 +50,7 @@ export class MuiAccordion {
   /** MUI `variant` prop. */
   readonly variant = input<AccordionProps['variant']>();
   /** MUI `expanded`, two-way: `[(expanded)]`. */
-  readonly expanded = model<AccordionProps['expanded']>();
+  readonly expanded = model<AccordionProps['expanded']>(false);
 
   private readonly collector = ɵinjectCollector(ACCORDION_COLLECTOR);
 

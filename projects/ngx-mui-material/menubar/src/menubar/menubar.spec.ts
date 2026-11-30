@@ -141,3 +141,32 @@ describe('MuiMenubar', () => {
     expect(group?.textContent).toContain('About');
   });
 });
+
+@Component({
+  imports: [MuiMenubar, MuiMenubarMenu, MuiMenubarRadioGroup, MuiMenubarRadioItem],
+  template: `<mui-menubar>
+    <mui-menubar-menu label="View">
+      <mui-menubar-radio-group>
+        <mui-menubar-radio-item value="a" label="A" />
+        <mui-menubar-radio-item value="b" label="B" />
+      </mui-menubar-radio-group>
+    </mui-menubar-menu>
+  </mui-menubar>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class UnboundRadio {}
+
+describe('MuiMenubarRadioGroup without [(value)]', () => {
+  it('picks an item without a controlled/uncontrolled warning', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    await renderHost(UnboundRadio);
+    await open('View');
+    const radios = () => [
+      ...(popup()?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? []),
+    ];
+    radios()[1]?.click();
+    await flush();
+    expect(error.mock.calls.filter(([m]) => /controlled/.test(String(m)))).toEqual([]);
+    error.mockRestore();
+  });
+});

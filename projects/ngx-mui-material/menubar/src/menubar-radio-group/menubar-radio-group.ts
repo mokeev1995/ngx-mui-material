@@ -31,7 +31,7 @@ import { MenubarRadioGroupView, type MenubarRadioGroupViewProps } from '../inter
 })
 export class MuiMenubarRadioGroup {
   /** The chosen value. */
-  readonly value = model<MenubarRadioGroupViewProps['value']>();
+  readonly value = model<MenubarRadioGroupViewProps['value']>('');
   /** Whether the whole group is disabled. */
   readonly disabled = input<MenubarRadioGroupViewProps['disabled']>();
 

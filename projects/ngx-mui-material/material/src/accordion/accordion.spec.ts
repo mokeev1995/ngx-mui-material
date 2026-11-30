@@ -127,3 +127,29 @@ describe('MuiAccordion', () => {
     expect(el.querySelector('.MuiAccordionSummary-expandIconWrapper .icon')?.textContent).toBe('v');
   });
 });
+
+@Component({
+  imports: [MuiAccordion, MuiAccordionSummary, MuiAccordionDetails],
+  template: `<mui-accordion>
+    <mui-accordion-summary>Title</mui-accordion-summary>
+    <mui-accordion-details>Body</mui-accordion-details>
+  </mui-accordion>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Unbound {}
+
+describe('MuiAccordion without [(expanded)]', () => {
+  it('opens and closes by clicks without a controlled/uncontrolled warning', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { el } = await renderHost(Unbound);
+    const summary = el.querySelector<HTMLElement>('.MuiAccordionSummary-root')!;
+    summary.click();
+    await flush();
+    expect(el.querySelector('.MuiAccordion-root.Mui-expanded')).not.toBeNull();
+    summary.click();
+    await flush();
+    expect(el.querySelector('.MuiAccordion-root.Mui-expanded')).toBeNull();
+    expect(error.mock.calls.filter(([m]) => /controlled/.test(String(m)))).toEqual([]);
+    error.mockRestore();
+  });
+});

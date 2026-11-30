@@ -50,3 +50,31 @@ describe('MuiPagination', () => {
     expect(selected(el)).toBe('4');
   });
 });
+
+@Component({
+  imports: [MuiPagination],
+  template: `<mui-pagination [count]="10" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Unbound {}
+
+describe('MuiPagination without [(page)]', () => {
+  it('stays interactive and does not switch from uncontrolled to controlled', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { el } = await renderHost(Unbound);
+    const click = async (text: string) => {
+      [...el.querySelectorAll<HTMLElement>('.MuiPaginationItem-root')]
+        .find((item) => item.textContent === text)!
+        .click();
+      await flush();
+    };
+    expect(selected(el)).toBe('1');
+    await click('1');
+    await click('2');
+    expect(selected(el)).toBe('2');
+    await click('3');
+    expect(selected(el)).toBe('3');
+    expect(error.mock.calls.filter(([m]) => /uncontrolled|controlled/.test(String(m)))).toEqual([]);
+    error.mockRestore();
+  });
+});

@@ -4,8 +4,8 @@ import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `Pagination`. `[(page)]` is the current page (there is no `defaultPage`: start the model with
- * the first page). `renderItem` is a React render prop that receives the item's props.
+ * MUI `Pagination`. `[(page)]` is the current page, always controlled (it starts at 1; there is no
+ * `defaultPage`, because switching from uncontrolled to controlled breaks MUI). `renderItem` is a React render prop that receives the item's props.
  *
  * @see https://mui.com/material-ui/react-pagination/
  *
@@ -58,7 +58,7 @@ export class MuiPagination {
   /** MUI `variant` prop. */
   readonly variant = input<PaginationProps['variant']>();
   /** MUI `page`, two-way: `[(page)]`. */
-  readonly page = model<PaginationProps['page']>();
+  readonly page = model<PaginationProps['page']>(1);
 
   readonly react = injectReactComponent(Pagination, {
     outputs: {
