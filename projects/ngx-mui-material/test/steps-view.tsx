@@ -1,4 +1,10 @@
-import { Children, cloneElement, isValidElement, type ReactNode } from 'react';
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  type MouseEventHandler,
+  type ReactNode,
+} from 'react';
 
 /** Test-only React parent that clones its children, as MUI `Tabs` and `Stepper` do. */
 export interface StepViewProps {
@@ -6,12 +12,13 @@ export interface StepViewProps {
   index?: number;
   active?: boolean;
   onPick?: (index: number) => void;
+  onClick?: MouseEventHandler<HTMLLIElement>;
   children?: ReactNode;
 }
 
-export function StepView({ label, index, active, onPick, children }: StepViewProps) {
+export function StepView({ label, index, active, onPick, onClick, children }: StepViewProps) {
   return (
-    <li data-active={String(!!active)}>
+    <li data-active={String(!!active)} onClick={onClick}>
       <button onClick={() => onPick?.(index ?? -1)}>
         {index}:{label}
       </button>

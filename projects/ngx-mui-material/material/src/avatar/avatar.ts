@@ -53,6 +53,7 @@ export class MuiAvatar {
   readonly child = ɵcollectableChild(AVATAR_GROUP_COLLECTOR, Avatar, {
     exclude: ['watchContent'],
     content: () => this.content(),
+    probe: true,
     watch: () => this.watchContent(),
   });
 }

@@ -308,30 +308,43 @@
 - [x] Шрифт Material Icons для документации — `@fontsource/material-icons` (devDependency) и класс `.material-icons` в `styles.scss`
 - [x] Avatar — запасные варианты MUI (первая буква `alt`, иконка человека) работают: `ɵcollectableChild` один раз после первого рендера (после каждого — с `[watchContent]="true"`, по умолчанию выключено ради производительности) проверяет, даёт ли шаблон содержимое, и без него не передаёт `children` (ревью этапа 10, №1; PR в `ngx-react-interop` не нужен: комментарии-якоря там намеренно считаются содержимым ради позднего `@if`; здесь содержимое — элементы и непустой текст)
 - [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь), раздел Customization; Chip — «Multiline chip»
-- [ ] Отложено: Divider — «List dividers» и «Subheader dividers» (нужен `List`, этап 11); Typography — «Theme» и «Variant mapping» (в гайде Theming)
+- [x] Divider — «List dividers» выполнен на этапе 11 (`mui-divider` внутри `mui-list`)
+- [ ] Отложено: Divider — «Subheader dividers»; Typography — «Theme» и «Variant mapping» (в гайде Theming)
 - [ ] Отложено: Tooltip — Transitions, Triggers, Distance/Offset, Customization (нужны `Fade`/`Zoom` этапа 17 и `slotProps`-демо)
 - [ ] Отложено: Material Icons — полный поиск по каталогу (в демо подборка из 40 иконок), Icons — Font Awesome, Create SvgIcon
 
 ### Этап 11 — Material — Data display II (`ngx-mui-material/material`)
 
-| Экспорт            | Страница | Селектор               | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| ------------------ | -------- | ---------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiList            | `list`   | `mui-list`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiListItem        | `list`   | `mui-list-item`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiListItemButton  | `list`   | `mui-list-item-button` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiListItemIcon    | `list`   | `mui-list-item-icon`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiListItemAvatar  | `list`   | `mui-list-item-avatar` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiListItemText    | `list`   | `mui-list-item-text`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiListSubheader   | `list`   | `mui-list-subheader`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTable           | `table`  | `mui-table`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTableContainer  | `table`  | `mui-table-container`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTableHead       | `table`  | `mui-table-head`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTableBody       | `table`  | `mui-table-body`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTableFooter     | `table`  | `mui-table-footer`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTableRow        | `table`  | `mui-table-row`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTableCell       | `table`  | `mui-table-cell`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTablePagination | `table`  | `mui-table-pagination` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTableSortLabel  | `table`  | `mui-table-sort-label` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт            | Страница | Селектор               | Children                                                               | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos   | Preview | Статус  |
+| ------------------ | -------- | ---------------------- | ---------------------------------------------------------------------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------- | ------- | ------- |
+| MuiList            | `list`   | `mui-list`             | collect (`mui-list-item`, `-item-button`, `-subheader`, `mui-divider`) | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/12    | ✅      | ✅ done |
+| MuiListItem        | `list`   | `mui-list-item`        | collect (в `mui-list`) + граница; `#secondaryAction`                   | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
+| MuiListItemButton  | `list`   | `mui-list-item-button` | collect (в `mui-list`) + граница                                       | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
+| MuiListItemIcon    | `list`   | `mui-list-item-icon`   | context                                                                | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
+| MuiListItemAvatar  | `list`   | `mui-list-item-avatar` | context                                                                | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
+| MuiListItemText    | `list`   | `mui-list-item-text`   | context                                                                | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
+| MuiListSubheader   | `list`   | `mui-list-subheader`   | collect (в `mui-list`)                                                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
+| MuiTable           | `table`  | `mui-table`            | collect (head/body/footer)                                             | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/12    | ✅      | ✅ done |
+| MuiTableContainer  | `table`  | `mui-table-container`  | —                                                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+| MuiTableHead       | `table`  | `mui-table-head`       | collect (в table) + collect (rows)                                     | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+| MuiTableBody       | `table`  | `mui-table-body`       | collect (в table) + collect (rows)                                     | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+| MuiTableFooter     | `table`  | `mui-table-footer`     | collect (в table) + collect (rows)                                     | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+| MuiTableRow        | `table`  | `mui-table-row`        | collect (в секции) + collect (cells)                                   | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+| MuiTableCell       | `table`  | `mui-table-cell`       | collect (в row)                                                        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+| MuiTablePagination | `table`  | `mui-table-pagination` | collect (в row)                                                        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+| MuiTableSortLabel  | `table`  | `mui-table-sort-label` | —                                                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
+
+Задачи этапа 11:
+
+- [x] Аудит детей: у `List`/`Table` MUI не клонирует детей, но DOM-структура важна (`ul > li`, `table > thead > tr > td`, ADR 0004, S9): `mui-list` собирает строки (`mui-list-item`, `-item-button`, `-subheader`, `mui-divider`), таблица — в три уровня (table → head/body/footer → row → cell/pagination); `ListItemIcon`/`Avatar`/`Text`, `TableContainer`, `TableSortLabel` — обычные обёртки
+- [x] `ɵcollectableChild`: граница (`skipSelf` + провайдер токена `null` у элемента) — `mui-list-item-button` внутри `mui-list-item` монтируется сам; `click` собираемого ребёнка передаётся в `(click)` на нём; проверка содержимого — опция `probe` (нужна только Avatar и Divider), иначе шаблон рисуется всегда
+- [x] `mui-divider` внутри `mui-list` — собираемый ребёнок (`component="li"` даёт `ul > li`)
+- [x] `mui-list-item`: действие в конце — `<ng-template #secondaryAction>` (у собираемого ребёнка нет `reactSlot`)
+- [x] `mui-table-cell`: входы `colSpan` и `rowSpan`
+- [x] Демо List: Basic, Nested, Folder, Selected, Checkbox, Sticky subheader, Dividers; Table: Basic, Dense, Sorting, Pagination, Sticky header, Spanning
+- [ ] Отложено: List — Switch list, Align items, Gutters, Interactive (Grid), Virtualized (нужен `react-window`), Customization; Table — Collapsible row (нужен `Collapse`, этап 17), Column grouping, Virtualized, Customization, Sorting & selecting (выбор строк флажками), Data table
+- [ ] Отложено: на собираемых детях работает только `click` (остальные нативные события не передаются); в родителе-коллекторе рисуются только собираемые дети (например, `Collapse` между строками списка не будет показан)
+- [ ] Отложено: Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`); Transfer List (этап 9) — теперь можно собрать из `List` и `Checkbox`
 
 ### Этап 12 — Material — Feedback (`ngx-mui-material/material`)
 

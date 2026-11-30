@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
   DestroyRef,
+  ElementRef,
   PLATFORM_ID,
   afterEveryRender,
   InjectionToken,
@@ -80,6 +81,12 @@ export interface ɵCollectableChildOptions<
   /** The template with the child's projected content (`<ng-template #content><ng-content /></ng-template>`). */
   readonly content?: () => TemplateRef<unknown> | undefined;
   /**
+   * Whether to look at what the content projects and render nothing (not even `children`) when it
+   * is empty, so the component can show its own fallback (an Avatar's icon). Costs one rendered
+   * view for a child that has no content; off, the content is always rendered.
+   */
+  readonly probe?: boolean;
+  /**
    * Whether to look at the content after every render, not only after the first. Costs a rendered
    * view per render for a child that has no content, so it is off unless the user asks for it.
    */
@@ -112,20 +119,21 @@ const isContent = (node: Node): boolean =>
 export function ɵcollectableChild<C extends AnyComponent>(
   token: InjectionToken<ɵCollector>,
   component: C,
-  { content, watch, ...options }: ɵCollectableChildOptions<C> = {},
+  { content, probe, watch, ...options }: ɵCollectableChildOptions<C> = {},
 ): ɵCollectableChild<C> {
-  const collector = inject(token, { optional: true });
+  // `skipSelf`: a child may provide the token for its own content (a boundary), not for itself.
+  const collector = inject(token, { optional: true, skipSelf: true });
   const template = content ? computed(content) : undefined;
   // Whether the template projects anything. A template is a black box: an empty one is rendered to
   // see what it projects (its nodes are free then); a filled one is mounted by React, so its nodes
   // are read in place. Once after the first render, and after every render with `watch`. The server
   // renders no hooks: it assumes content.
-  const hasContent = signal(!isPlatformBrowser(inject(PLATFORM_ID)));
+  const hasContent = signal(!probe || !isPlatformBrowser(inject(PLATFORM_ID)));
   let nodes: readonly Node[] = [];
   let checked = false;
   afterEveryRender(() => {
     const current = template?.();
-    if (!current || (checked && !watch?.())) return;
+    if (!probe || !current || (checked && !watch?.())) return;
     checked = true;
     if (!hasContent()) {
       const view = current.createEmbeddedView({});
@@ -139,10 +147,19 @@ export function ɵcollectableChild<C extends AnyComponent>(
       if (container && !Array.from(container.childNodes).some(isContent)) hasContent.set(false);
     }
   });
+  const own = injectReactProps(component, options);
+  const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  // A collected child's host is not in the DOM, so its `(click)` cannot hear the click: pass it on.
+  const forwardClick = (event: { nativeEvent?: Event }) =>
+    host.dispatchEvent(new MouseEvent('click', (event.nativeEvent ?? event) as MouseEventInit));
   const child: ɵCollectableChild<C> = {
     key: `mui-child-${nextKey++}`,
     component,
-    props: injectReactProps(component, options),
+    props: collector
+      ? computed(
+          () => ({ onClick: forwardClick, ...own() }) as unknown as Partial<ComponentProps<C>>,
+        )
+      : own,
     content: template ? computed(() => (hasContent() ? template() : undefined)) : undefined,
     collected: collector !== null,
   };

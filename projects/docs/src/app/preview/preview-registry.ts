@@ -21,6 +21,14 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/data-display/divider/demos/divider-text-demo').then(
       (m) => m.DividerTextDemo,
     ),
+  list: () =>
+    import('../pages/material/data-display/list/demos/list-folder-demo').then(
+      (m) => m.ListFolderDemo,
+    ),
+  table: () =>
+    import('../pages/material/data-display/table/demos/table-dense-demo').then(
+      (m) => m.TableDenseDemo,
+    ),
   icons: () =>
     import('../pages/material/data-display/icons/demos/icons-svg-icon-demo').then(
       (m) => m.IconsSvgIconDemo,

@@ -56,7 +56,7 @@ A `mui-badge` around an avatar marks its status.
 
 ## Angular specifics
 
-Avatars inside `mui-avatar-group` are rendered by the group (a collected child, ADR 0004): they have no element of their own in the DOM, so `(click)` on them does not fire. Put clickable content inside the avatar instead.
+Avatars inside `mui-avatar-group` are rendered by the group (a collected child, ADR 0004): they have no element of their own in the DOM; a click on the avatar is passed on to `(click)` of `mui-avatar`.
 
 ## Accessibility
 

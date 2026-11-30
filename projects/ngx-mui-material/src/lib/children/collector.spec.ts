@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   TemplateRef,
+  Directive,
   contentChildren,
   input,
   model,
@@ -173,5 +174,93 @@ describe('ɵrenderCollected children prop', () => {
     collector.add({ key: 'k', component: StepView, props: signal({ children: 'own' } as never) });
     const [element] = ɵrenderCollected(collector);
     expect(element?.props).toEqual({ children: 'own' });
+  });
+});
+
+let created = 0;
+
+@Directive({ selector: 'test-counted' })
+class Counted {
+  constructor() {
+    created++;
+  }
+}
+
+@Component({
+  selector: 'test-boundary-step',
+  template: '<ng-template #content><ng-content /></ng-template>',
+  host: { style: 'display: contents' },
+  providers: [{ provide: STEPS, useValue: null }],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class BoundaryStep {
+  readonly content = viewChild.required<TemplateRef<unknown>>('content');
+  readonly child = ɵcollectableChild(STEPS, StepView, { content: () => this.content() });
+}
+
+@Component({
+  imports: [Steps, Step, BoundaryStep, Counted],
+  template: `
+    <test-steps>
+      <test-boundary-step label="outer">
+        <test-step label="inner"><test-counted /></test-step>
+      </test-boundary-step>
+    </test-steps>
+    <test-steps
+      ><test-step label="plain"><test-counted /></test-step
+    ></test-steps>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Boundary {}
+
+describe('collected children: content and boundaries', () => {
+  it('render their content once, without a probe view, unless they ask to look at it', async () => {
+    created = 0;
+    TestBed.createComponent(Boundary);
+    await settle(4);
+    // One per `test-counted` in the template: no extra copies made to look at the content.
+    expect(created).toBe(2);
+  });
+
+  it('can shield what they contain from the collector of their parent (skipSelf)', async () => {
+    const fixture = TestBed.createComponent(Boundary);
+    await settle(4);
+    const el = fixture.nativeElement as HTMLElement;
+    // The boundary step is collected by `test-steps`; the step inside it mounts itself, in its content.
+    const first = el.querySelector('test-steps');
+    expect(first?.parentElement?.querySelectorAll('ol')[0]?.textContent).toContain('inner');
+  });
+});
+
+@Component({
+  imports: [Steps, Step],
+  template: `
+    <test-steps>
+      <test-step label="a" (click)="clicks.set(clicks() + 1)">a</test-step>
+    </test-steps>
+    <test-step id="alone" label="b" (click)="clicks.set(clicks() + 10)">b</test-step>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Clickable {
+  readonly clicks = signal(0);
+}
+
+describe('collected children: native events', () => {
+  it('forward a click on the element the parent renders to (click) on the child, once', async () => {
+    const fixture = TestBed.createComponent(Clickable);
+    await settle(4);
+    const el = fixture.nativeElement as HTMLElement;
+    el.querySelector<HTMLElement>('ol > li')!.click();
+    expect(fixture.componentInstance.clicks()).toBe(1);
+  });
+
+  it('are not forwarded when the child mounts itself: its own host gets the click', async () => {
+    const fixture = TestBed.createComponent(Clickable);
+    await settle(4);
+    const el = fixture.nativeElement as HTMLElement;
+    el.querySelector<HTMLElement>('#alone li')!.click();
+    expect(fixture.componentInstance.clicks()).toBe(10);
   });
 });

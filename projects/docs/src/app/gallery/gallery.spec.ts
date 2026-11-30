@@ -6,7 +6,7 @@ import { CATALOG, SECTIONS, type CatalogEntry } from '../catalog/catalog';
 import { Gallery, matchesFilter } from './gallery';
 
 const button = CATALOG.find((entry) => entry.id === 'button') as CatalogEntry;
-const list = CATALOG.find((entry) => entry.id === 'list') as CatalogEntry;
+const list = CATALOG.find((entry) => entry.id === 'alert') as CatalogEntry;
 
 describe('matchesFilter', () => {
   it('matches the title, the page id and the exports, ignoring case', () => {
@@ -40,7 +40,7 @@ describe('Gallery', () => {
 
   it('links planned entries to the MUI documentation and shows the placeholder image', async () => {
     const { element } = await render();
-    const card = element.querySelector('[data-entry="list"]') as HTMLElement;
+    const card = element.querySelector('[data-entry="alert"]') as HTMLElement;
     const link = card.querySelector('a') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe(list.mui);
     expect(link.getAttribute('target')).toBe('_blank');
