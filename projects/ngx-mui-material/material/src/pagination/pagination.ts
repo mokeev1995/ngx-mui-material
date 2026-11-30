@@ -4,7 +4,8 @@ import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `Pagination`.
+ * MUI `Pagination`. `[(page)]` is the current page (there is no `defaultPage`: start the model with
+ * the first page). `renderItem` is a React render prop that receives the item's props.
  *
  * @see https://mui.com/material-ui/react-pagination/
  *

@@ -26,7 +26,7 @@
 | 11   | Material — Data display II                             | ✅     | `fd54794`    | `a5fc58f` `fix(material): address stage 11 review` | [stage-11](reviews/stage-11.md) |
 | 12   | Material — Feedback                                    | ✅     | `bcb4df3`    | `9b60dca` `fix(material): address stage 12 review` | [stage-12](reviews/stage-12.md) |
 | 13   | Material — Surfaces                                    | ✅     | `e1ea34c`    | `fix(material): address stage 13 review`           | [stage-13](reviews/stage-13.md) |
-| 14   | Material — Navigation I                                | 🔄     |              |                                                    |                                 |
+| 14   | Material — Navigation I                                | ✅     | `46a11e9`    | `fix(material): address stage 14 review`           | [stage-14](reviews/stage-14.md) |
 | 15   | Material — Navigation II                               | ⬜     |              |                                                    |                                 |
 | 16   | Material — Layout                                      | ⬜     |              |                                                    |                                 |
 | 17   | Material — Utils                                       | ⬜     |              |                                                    |                                 |

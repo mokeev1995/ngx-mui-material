@@ -4,7 +4,8 @@ import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `PaginationItem`.
+ * MUI `PaginationItem`, one button of a pagination. `mui-pagination` draws its own items; use this
+ * component for a custom layout of page buttons.
  *
  * @see https://mui.com/material-ui/react-pagination-item/
  *

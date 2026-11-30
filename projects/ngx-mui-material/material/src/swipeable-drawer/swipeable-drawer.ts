@@ -4,7 +4,9 @@ import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `SwipeableDrawer`.
+ * MUI `SwipeableDrawer`, a temporary drawer that opens and closes by swiping. Keep `[open]` in a signal
+ * and set it from `(opened)` and `(closed)`; both are needed, or the swipe is undone. Swiping from
+ * the screen edge uses an area of `swipeAreaWidth` pixels.
  *
  * @see https://mui.com/material-ui/react-swipeable-drawer/
  *

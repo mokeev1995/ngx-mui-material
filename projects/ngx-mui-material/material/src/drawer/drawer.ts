@@ -4,7 +4,9 @@ import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `Drawer`.
+ * MUI `Drawer`. The default `variant` (temporary) is modal and renders in a portal on the body: show it
+ * with `[open]` and hide it on `(closed)`, which carries the reason (`backdropClick` or
+ * `escapeKeyDown`). `variant="permanent"` and `"persistent"` stay in the page layout.
  *
  * @see https://mui.com/material-ui/react-drawer/
  *

@@ -12,7 +12,8 @@ import { MuiBottomNavigationAction } from '../bottom-navigation-action/bottom-na
 import { BOTTOM_NAVIGATION_COLLECTOR } from '../internal/bottom-navigation-collector';
 
 /**
- * MUI `BottomNavigation`.
+ * MUI `BottomNavigation`. `[(value)]` is the `value` of the selected `mui-bottom-navigation-action`. The
+ * actions are rendered by the navigation (ADR 0004), so place them directly in it; `@for` and `@if` work.
  *
  * @see https://mui.com/material-ui/react-bottom-navigation/
  *
