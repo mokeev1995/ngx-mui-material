@@ -1,6 +1,8 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   DestroyRef,
-  afterNextRender,
+  PLATFORM_ID,
+  afterEveryRender,
   InjectionToken,
   computed,
   inject,
@@ -87,9 +89,12 @@ export interface ɵCollectableChild<C extends AnyComponent> extends ɵCollectedC
 
 let nextKey = 0;
 
+const ELEMENT_NODE = 1;
 const TEXT_NODE = 3;
+/** An element or a text that is not blank; Angular's anchor comments (`@if`, `ng-template`) are not. */
 const isContent = (node: Node): boolean =>
-  node.nodeType !== TEXT_NODE || (node.textContent ?? '').trim() !== '';
+  node.nodeType === ELEMENT_NODE ||
+  (node.nodeType === TEXT_NODE && (node.textContent ?? '').trim() !== '');
 
 /**
  * Makes the current component a child that a collecting parent can render: its props are always
@@ -105,23 +110,32 @@ export function ɵcollectableChild<C extends AnyComponent>(
   { content, ...options }: ɵCollectableChildOptions<C> = {},
 ): ɵCollectableChild<C> {
   const collector = inject(token, { optional: true });
-  const filled = content ? computed(content) : undefined;
-  // Whether the template projects anything. Unknown until the first render, then fixed: a template
-  // is a black box, so an empty one is found by rendering it once.
-  const hasContent = signal(false);
-  afterNextRender(() => {
-    const template = filled?.();
-    if (!template) return;
-    const view = template.createEmbeddedView({});
-    view.detectChanges();
-    hasContent.set(view.rootNodes.some(isContent));
-    view.destroy();
+  const template = content ? computed(content) : undefined;
+  // Whether the template projects anything. A template is a black box, so after every render:
+  // an empty one is rendered to see what it projects (its nodes are free then); a filled one is
+  // mounted by React, so its nodes are read in place. The server renders no hooks: it assumes content.
+  const hasContent = signal(!isPlatformBrowser(inject(PLATFORM_ID)));
+  let nodes: readonly Node[] = [];
+  afterEveryRender(() => {
+    const current = template?.();
+    if (!current) return;
+    if (!hasContent()) {
+      const view = current.createEmbeddedView({});
+      view.detectChanges();
+      nodes = view.rootNodes;
+      const found = nodes.some(isContent);
+      view.destroy();
+      if (found) hasContent.set(true);
+    } else {
+      const container = nodes.find((node) => node.parentNode)?.parentNode;
+      if (container && !Array.from(container.childNodes).some(isContent)) hasContent.set(false);
+    }
   });
   const child: ɵCollectableChild<C> = {
     key: `mui-child-${nextKey++}`,
     component,
     props: injectReactProps(component, options),
-    content: filled ? computed(() => (hasContent() ? filled() : undefined)) : undefined,
+    content: template ? computed(() => (hasContent() ? template() : undefined)) : undefined,
     collected: collector !== null,
   };
   if (collector) {

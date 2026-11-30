@@ -35,10 +35,18 @@ class Group {
 
 @Component({
   imports: [MuiAvatarGroup, MuiAvatar],
-  template: `<mui-avatar-group><mui-avatar /></mui-avatar-group>`,
+  template: `<mui-avatar-group
+    ><mui-avatar>
+      @if (show()) {
+        Z
+      }
+    </mui-avatar></mui-avatar-group
+  >`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class Empty {}
+class Empty {
+  readonly show = signal(false);
+}
 
 const letters = (el: HTMLElement) =>
   Array.from(el.querySelectorAll('.MuiAvatar-root')).map((avatar) => avatar.textContent);
@@ -72,7 +80,11 @@ describe('MuiAvatarGroup', () => {
   });
 
   it('shows the default person icon for an avatar without content', async () => {
-    const { el } = await renderHost(Empty);
+    const { el, host } = await renderHost(Empty);
+    await flush();
     expect(el.querySelector('.MuiAvatar-root [data-testid="PersonIcon"]')).not.toBeNull();
+    host.show.set(true);
+    await flush();
+    expect(el.querySelector('.MuiAvatar-root')?.textContent?.trim()).toBe('Z');
   });
 });
