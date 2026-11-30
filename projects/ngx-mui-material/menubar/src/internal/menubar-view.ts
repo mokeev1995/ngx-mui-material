@@ -3,6 +3,9 @@ import { Menubar } from '@base-ui/react/menubar';
 import { styled, type Theme } from '@mui/material/styles';
 import { createElement, type ReactNode } from 'react';
 
+/** `createElement` without the overloads: the styled parts are typed loosely. */
+const h = createElement as (type: unknown, props?: unknown, ...children: ReactNode[]) => ReactNode;
+
 /**
  * The React side of `ngx-mui-material/menubar`. Material UI has no menu bar component: its page
  * shows how to style Base UI's `Menubar` with Material UI's theme. These components do that, each
@@ -167,15 +170,11 @@ export function MenubarMenuView({
   alignOffset = -2,
   children,
 }: MenubarMenuViewProps): ReactNode {
-  return (
-    <Menu.Root disabled={disabled}>
-      <Trigger>{label}</Trigger>
-      <Menu.Portal>
-        <Menu.Positioner sideOffset={sideOffset} alignOffset={alignOffset}>
-          <Popup>{children}</Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+  return h(
+    Menu.Root,
+    { disabled },
+    h(Trigger, null, label),
+    h(Menu.Portal, null, h(Menu.Positioner, { sideOffset, alignOffset }, h(Popup, null, children))),
   );
 }
 
@@ -194,12 +193,12 @@ export function MenubarItemView({
   children,
   ...rest
 }: MenubarItemViewProps): ReactNode {
-  return (
-    <Item {...(rest as object)}>
-      {icon ? <Icon>{icon}</Icon> : null}
-      {children}
-      {hint ? <Hint>{hint}</Hint> : null}
-    </Item>
+  return h(
+    Item,
+    rest,
+    icon ? h(Icon, null, icon) : null,
+    children,
+    hint ? h(Hint, null, hint) : null,
   );
 }
 
@@ -217,14 +216,12 @@ export function MenubarCheckboxItemView({
   children,
   ...rest
 }: MenubarCheckboxItemViewProps): ReactNode {
-  return (
-    <CheckboxItem {...(rest as object)}>
-      <Mark>
-        <Menu.CheckboxItemIndicator>✓</Menu.CheckboxItemIndicator>
-      </Mark>
-      {children}
-      {hint ? <Hint>{hint}</Hint> : null}
-    </CheckboxItem>
+  return h(
+    CheckboxItem,
+    rest,
+    h(Mark, null, h(Menu.CheckboxItemIndicator, null, '✓')),
+    children,
+    hint ? h(Hint, null, hint) : null,
   );
 }
 
@@ -241,7 +238,7 @@ export interface MenubarRadioGroupViewProps {
 
 /** A group of mutually exclusive items. */
 export function MenubarRadioGroupView(props: MenubarRadioGroupViewProps): ReactNode {
-  return <Menu.RadioGroup {...(props as object)} />;
+  return h(Menu.RadioGroup, props);
 }
 
 /** Props of {@link MenubarRadioItemView}. */
@@ -256,20 +253,18 @@ export function MenubarRadioItemView({
   children,
   ...rest
 }: MenubarRadioItemViewProps): ReactNode {
-  return (
-    <RadioItem {...(rest as { value: unknown })}>
-      <Mark>
-        <Menu.RadioItemIndicator>●</Menu.RadioItemIndicator>
-      </Mark>
-      {children}
-      {hint ? <Hint>{hint}</Hint> : null}
-    </RadioItem>
+  return h(
+    RadioItem,
+    rest,
+    h(Mark, null, h(Menu.RadioItemIndicator, null, '●')),
+    children,
+    hint ? h(Hint, null, hint) : null,
   );
 }
 
 /** The line between entries. */
 export function MenubarSeparatorView(): ReactNode {
-  return <Separator />;
+  return h(Separator);
 }
 
 /** Props of {@link MenubarGroupView}. */
@@ -281,12 +276,7 @@ export interface MenubarGroupViewProps {
 
 /** Entries under a heading. */
 export function MenubarGroupView({ label, children }: MenubarGroupViewProps): ReactNode {
-  return (
-    <Menu.Group>
-      {label ? <GroupLabel>{label}</GroupLabel> : null}
-      {children}
-    </Menu.Group>
-  );
+  return h(Menu.Group, null, label ? h(GroupLabel, null, label) : null, children);
 }
 
 /** Props of {@link MenubarSubmenuView}. */
@@ -307,18 +297,20 @@ export function MenubarSubmenuView({
   disabled,
   children,
 }: MenubarSubmenuViewProps): ReactNode {
-  return (
-    <Menu.SubmenuRoot disabled={disabled}>
-      <SubmenuTrigger>
-        {icon ? <Icon>{icon}</Icon> : null}
-        {label}
-        <Arrow aria-hidden>›</Arrow>
-      </SubmenuTrigger>
-      <Menu.Portal>
-        <Menu.Positioner sideOffset={-4} alignOffset={-4}>
-          <Popup>{children}</Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.SubmenuRoot>
+  return h(
+    Menu.SubmenuRoot,
+    { disabled },
+    h(
+      SubmenuTrigger,
+      null,
+      icon ? h(Icon, null, icon) : null,
+      label,
+      h(Arrow, { 'aria-hidden': true }, '›'),
+    ),
+    h(
+      Menu.Portal,
+      null,
+      h(Menu.Positioner, { sideOffset: -4, alignOffset: -4 }, h(Popup, null, children)),
+    ),
   );
 }
