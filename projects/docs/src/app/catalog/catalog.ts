@@ -305,18 +305,23 @@ export const CATALOG: readonly CatalogEntry[] = [
     status: 'stable',
   }),
   // Feedback
-  material('feedback', 12, 'alert', 'Alert', ['MuiAlert', 'MuiAlertTitle']),
-  material('feedback', 12, 'backdrop', 'Backdrop', ['MuiBackdrop']),
-  material('feedback', 12, 'dialog', 'Dialog', [
-    'MuiDialog',
-    'MuiDialogTitle',
-    'MuiDialogContent',
-    'MuiDialogContentText',
-    'MuiDialogActions',
-  ]),
-  material('feedback', 12, 'progress', 'Progress', ['MuiCircularProgress', 'MuiLinearProgress']),
-  material('feedback', 12, 'skeleton', 'Skeleton', ['MuiSkeleton']),
-  material('feedback', 12, 'snackbar', 'Snackbar', ['MuiSnackbar', 'MuiSnackbarContent']),
+  material('feedback', 12, 'alert', 'Alert', ['MuiAlert', 'MuiAlertTitle'], { status: 'stable' }),
+  material('feedback', 12, 'backdrop', 'Backdrop', ['MuiBackdrop'], { status: 'stable' }),
+  material(
+    'feedback',
+    12,
+    'dialog',
+    'Dialog',
+    ['MuiDialog', 'MuiDialogTitle', 'MuiDialogContent', 'MuiDialogContentText', 'MuiDialogActions'],
+    { status: 'stable' },
+  ),
+  material('feedback', 12, 'progress', 'Progress', ['MuiCircularProgress', 'MuiLinearProgress'], {
+    status: 'stable',
+  }),
+  material('feedback', 12, 'skeleton', 'Skeleton', ['MuiSkeleton'], { status: 'stable' }),
+  material('feedback', 12, 'snackbar', 'Snackbar', ['MuiSnackbar', 'MuiSnackbarContent'], {
+    status: 'stable',
+  }),
   // Surfaces
   material('surfaces', 13, 'accordion', 'Accordion', [
     'MuiAccordion',

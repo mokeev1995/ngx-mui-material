@@ -21,6 +21,30 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/data-display/divider/demos/divider-text-demo').then(
       (m) => m.DividerTextDemo,
     ),
+  alert: () =>
+    import('../pages/material/feedback/alert/demos/alert-description-demo').then(
+      (m) => m.AlertDescriptionDemo,
+    ),
+  backdrop: () =>
+    import('../pages/material/feedback/backdrop/demos/backdrop-container-demo').then(
+      (m) => m.BackdropContainerDemo,
+    ),
+  dialog: () =>
+    import('../pages/material/feedback/dialog/demos/dialog-anatomy-demo').then(
+      (m) => m.DialogAnatomyDemo,
+    ),
+  progress: () =>
+    import('../pages/material/feedback/progress/demos/progress-label-demo').then(
+      (m) => m.ProgressLabelDemo,
+    ),
+  skeleton: () =>
+    import('../pages/material/feedback/skeleton/demos/skeleton-basic-demo').then(
+      (m) => m.SkeletonBasicDemo,
+    ),
+  snackbar: () =>
+    import('../pages/material/feedback/snackbar/demos/snackbar-content-demo').then(
+      (m) => m.SnackbarContentDemo,
+    ),
   list: () =>
     import('../pages/material/data-display/list/demos/list-folder-demo').then(
       (m) => m.ListFolderDemo,

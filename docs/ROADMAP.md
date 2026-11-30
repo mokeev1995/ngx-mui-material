@@ -24,7 +24,7 @@
 | 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review`  | [stage-09](reviews/stage-09.md) |
 | 10   | Material — Data display I                              | ✅     | `c811271`    | `56bbe70` `fix(material): address stage 10 review` | [stage-10](reviews/stage-10.md) |
 | 11   | Material — Data display II                             | ✅     | `fd54794`    | `a5fc58f` `fix(material): address stage 11 review` | [stage-11](reviews/stage-11.md) |
-| 12   | Material — Feedback                                    | ⬜     |              |                                                    |                                 |
+| 12   | Material — Feedback                                    | 🔄     |              |                                                    |                                 |
 | 13   | Material — Surfaces                                    | ⬜     |              |                                                    |                                 |
 | 14   | Material — Navigation I                                | ⬜     |              |                                                    |                                 |
 | 15   | Material — Navigation II                               | ⬜     |              |                                                    |                                 |
@@ -349,21 +349,29 @@
 
 ### Этап 12 — Material — Feedback (`ngx-mui-material/material`)
 
-| Экспорт              | Страница   | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| -------------------- | ---------- | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiAlert             | `alert`    | `mui-alert`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiAlertTitle        | `alert`    | `mui-alert-title`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiBackdrop          | `backdrop` | `mui-backdrop`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDialog            | `dialog`   | `mui-dialog`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDialogTitle       | `dialog`   | `mui-dialog-title`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDialogContent     | `dialog`   | `mui-dialog-content`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDialogContentText | `dialog`   | `mui-dialog-content-text` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDialogActions     | `dialog`   | `mui-dialog-actions`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCircularProgress  | `progress` | `mui-circular-progress`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiLinearProgress    | `progress` | `mui-linear-progress`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiSkeleton          | `skeleton` | `mui-skeleton`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiSnackbar          | `snackbar` | `mui-snackbar`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiSnackbarContent   | `snackbar` | `mui-snackbar-content`    | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт              | Страница   | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos      | Preview | Статус  |
+| -------------------- | ---------- | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ---------- | ------- | ------- |
+| MuiAlert             | `alert`    | `mui-alert`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/7        | ✅      | ✅ done |
+| MuiAlertTitle        | `alert`    | `mui-alert-title`         | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (alert)    | (page)  | ✅ done |
+| MuiBackdrop          | `backdrop` | `mui-backdrop`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2        | ✅      | ✅ done |
+| MuiDialog            | `dialog`   | `mui-dialog`              | portal   | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/9        | ✅      | ✅ done |
+| MuiDialogTitle       | `dialog`   | `mui-dialog-title`        | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
+| MuiDialogContent     | `dialog`   | `mui-dialog-content`      | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
+| MuiDialogContentText | `dialog`   | `mui-dialog-content-text` | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
+| MuiDialogActions     | `dialog`   | `mui-dialog-actions`      | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
+| MuiCircularProgress  | `progress` | `mui-circular-progress`   | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/8        | ✅      | ✅ done |
+| MuiLinearProgress    | `progress` | `mui-linear-progress`     | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (progress) | (page)  | ✅ done |
+| MuiSkeleton          | `skeleton` | `mui-skeleton`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/5        | ✅      | ✅ done |
+| MuiSnackbar          | `snackbar` | `mui-snackbar`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/7        | ✅      | ✅ done |
+| MuiSnackbarContent   | `snackbar` | `mui-snackbar-content`    | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (snackbar) | (page)  | ✅ done |
+
+Задачи этапа 12:
+
+- [x] `naming.cjs`: колбэки переходов `onEnter`/`onExit` → выходы `enterStart`/`exitStart` (`enter`/`exit` — входы Transition из react-transition-group)
+- [x] `MuiAlert`: вход `closable` (MUI показывает кнопку закрытия при любом `onClose`, а `(closed)` привязан всегда)
+- [x] `MuiDialog`: портал в `body`, `(closed)` с причиной, вложенные обёртки видят тему (тест), `fullScreen` + `muiMediaQuery`, форма в диалоге (Reactive Forms)
+- [x] `MuiSnackbar`: `(closed)` с причиной (`timeout`), очередь сообщений (демо)
+- [ ] Отложено: переходы (`Slide`, `Grow`, `Collapse`) — Dialog «Transitions», Alert «Transition», Snackbar «Transitions»; draggable-диалог (`react-draggable`); Dialog «Customization» и «Choices»; Progress «Interactive integration» и «Delay»; Skeleton «YouTube/Facebook»; Snackbar «Floating action button»
 
 ### Этап 13 — Material — Surfaces (`ngx-mui-material/material`)
 

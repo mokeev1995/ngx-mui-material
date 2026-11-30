@@ -25,6 +25,9 @@ const RENAMES = Object.freeze({
   error: 'errored',
   reset: 'cleared',
   cancel: 'cancelled',
+  // Transition callbacks: `enter` and `exit` are also transition inputs.
+  enter: 'enterStart',
+  exit: 'exitStart',
 });
 
 const NATIVE_EVENTS = getNativeEventNames();

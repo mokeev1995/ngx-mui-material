@@ -24,6 +24,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 - Lists and tables in `ngx-mui-material/material`: `MuiList` with `MuiListItem`, `MuiListItemButton`, `MuiListSubheader` and `MuiDivider` (the list renders its rows: a plain `ul > li`, also with `@for`/`@if`), `MuiListItemIcon`, `MuiListItemAvatar`, `MuiListItemText`; `MuiTable` with `MuiTableContainer`, `MuiTableHead`, `MuiTableBody`, `MuiTableFooter`, `MuiTableRow`, `MuiTableCell` (`colSpan`, `rowSpan`), `MuiTablePagination` (`[(page)]`, `[(rowsPerPage)]`) and `MuiTableSortLabel` (a real `table > thead > tr > td`). The end action of a list item is `<ng-template #secondaryAction>`. Pages List and Table in English and Russian.
 - A collected child (`ɵcollectableChild`) passes a click on its rendered element on to `(click)` on it, can shield its content from the parent's collector (a boundary) and checks its content only when it asks (`probe`).
+- Feedback in `ngx-mui-material/material`: `MuiAlert` (`[closable]` shows the close button and `(closed)` reports it; `action` and `icon` take `<ng-template reactSlot>`) with `MuiAlertTitle`, `MuiBackdrop`, `MuiDialog` (portal on the body, `(closed)` with the reason) with `MuiDialogTitle`, `MuiDialogContent`, `MuiDialogContentText` and `MuiDialogActions`, `MuiCircularProgress`, `MuiLinearProgress`, `MuiSkeleton`, `MuiSnackbar` (`(closed)` with the reason, `autoHideDuration`) and `MuiSnackbarContent`. Pages Alert, Backdrop, Dialog, Progress, Skeleton and Snackbar in English and Russian.
 
 ### Fixed
 

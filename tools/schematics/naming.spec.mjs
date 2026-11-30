@@ -28,6 +28,12 @@ describe('outputName (PLAN §1.4)', () => {
     expect(outputName(callback)).toBe(output);
   });
 
+  it('R3: transition callbacks keep clear of the transition inputs `enter` and `exit`', () => {
+    expect(outputName('onEnter')).toBe('enterStart');
+    expect(outputName('onExit')).toBe('exitStart');
+    expect(outputName('onEntered')).toBe('entered');
+  });
+
   it('R3: fails for a native name without a rename, so the table gets an entry', () => {
     expect(() => outputName('onWheel')).toThrow(/no Angular name for the native event "wheel"/);
   });
