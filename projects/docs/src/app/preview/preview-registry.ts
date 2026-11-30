@@ -57,6 +57,26 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/surfaces/card/demos/card-header-demo').then((m) => m.CardHeaderDemo),
   paper: () =>
     import('../pages/material/surfaces/paper/demos/paper-basic-demo').then((m) => m.PaperBasicDemo),
+  'bottom-navigation': () =>
+    import('../pages/material/navigation/bottom-navigation/demos/bottom-navigation-basic-demo').then(
+      (m) => m.BottomNavigationBasicDemo,
+    ),
+  breadcrumbs: () =>
+    import('../pages/material/navigation/breadcrumbs/demos/breadcrumbs-basic-demo').then(
+      (m) => m.BreadcrumbsBasicDemo,
+    ),
+  drawer: () =>
+    import('../pages/material/navigation/drawer/demos/drawer-permanent-demo').then(
+      (m) => m.DrawerPermanentDemo,
+    ),
+  link: () =>
+    import('../pages/material/navigation/link/demos/link-underline-demo').then(
+      (m) => m.LinkUnderlineDemo,
+    ),
+  pagination: () =>
+    import('../pages/material/navigation/pagination/demos/pagination-variants-demo').then(
+      (m) => m.PaginationVariantsDemo,
+    ),
   list: () =>
     import('../pages/material/data-display/list/demos/list-folder-demo').then(
       (m) => m.ListFolderDemo,

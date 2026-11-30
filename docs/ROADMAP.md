@@ -26,7 +26,7 @@
 | 11   | Material — Data display II                             | ✅     | `fd54794`    | `a5fc58f` `fix(material): address stage 11 review` | [stage-11](reviews/stage-11.md) |
 | 12   | Material — Feedback                                    | ✅     | `bcb4df3`    | `9b60dca` `fix(material): address stage 12 review` | [stage-12](reviews/stage-12.md) |
 | 13   | Material — Surfaces                                    | ✅     | `e1ea34c`    | `fix(material): address stage 13 review`           | [stage-13](reviews/stage-13.md) |
-| 14   | Material — Navigation I                                | ⬜     |              |                                                    |                                 |
+| 14   | Material — Navigation I                                | 🔄     |              |                                                    |                                 |
 | 15   | Material — Navigation II                               | ⬜     |              |                                                    |                                 |
 | 16   | Material — Layout                                      | ⬜     |              |                                                    |                                 |
 | 17   | Material — Utils                                       | ⬜     |              |                                                    |                                 |
@@ -395,16 +395,19 @@
 
 ### Этап 14 — Material — Navigation I (`ngx-mui-material/material`)
 
-| Экспорт                   | Страница            | Селектор                       | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| ------------------------- | ------------------- | ------------------------------ | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiBottomNavigation       | `bottom-navigation` | `mui-bottom-navigation`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiBottomNavigationAction | `bottom-navigation` | `mui-bottom-navigation-action` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiBreadcrumbs            | `breadcrumbs`       | `mui-breadcrumbs`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiLink                   | `link`              | `mui-link`                     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiPagination             | `pagination`        | `mui-pagination`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiPaginationItem         | `pagination`        | `mui-pagination-item`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDrawer                 | `drawer`            | `mui-drawer`                   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiSwipeableDrawer        | `drawer`            | `mui-swipeable-drawer`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт                   | Страница            | Селектор                       | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos               | Preview | Статус  |
+| ------------------------- | ------------------- | ------------------------------ | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------------------- | ------- | ------- |
+| MuiBottomNavigation       | `bottom-navigation` | `mui-bottom-navigation`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2                 | ✅      | ✅ done |
+| MuiBottomNavigationAction | `bottom-navigation` | `mui-bottom-navigation-action` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (bottom-navigation) | (page)  | ✅ done |
+| MuiBreadcrumbs            | `breadcrumbs`       | `mui-breadcrumbs`              | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4                 | ✅      | ✅ done |
+| MuiLink                   | `link`              | `mui-link`                     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4                 | ✅      | ✅ done |
+| MuiPagination             | `pagination`        | `mui-pagination`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5                 | ✅      | ✅ done |
+| MuiPaginationItem         | `pagination`        | `mui-pagination-item`          | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (pagination)        | (page)  | ✅ done |
+| MuiDrawer                 | `drawer`            | `mui-drawer`                   | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4                 | ✅      | ✅ done |
+| MuiSwipeableDrawer        | `drawer`            | `mui-swipeable-drawer`         | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (drawer)            | (page)  | ✅ done |
+
+- Breadcrumbs собирает `mui-link` и `mui-typography` (`BREADCRUMBS_CHILD`); `MuiTypography` стал собираемым ребёнком (вне крошек монтируется сам, как `MuiAvatar`). Жесты `mui-swipeable-drawer` проверены в `swipeable-drawer.browser.spec.ts`.
+- [ ] Отложено: Drawer — Responsive, Persistent, Mini variant, Clipped under the app bar (нужны `Hidden`/`useMediaQuery`-демо и раскладка с App Bar); Pagination — Custom icons, Router integration (после гайда Router links); Breadcrumbs — Router integration, Customization (`Chip`); Link — Accessibility-демо с `Typography`, Router integration; Bottom Navigation — Fixed positioning демо.
 
 ### Этап 15 — Material — Navigation II (`ngx-mui-material/material`)
 

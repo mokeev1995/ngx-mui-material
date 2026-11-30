@@ -39,6 +39,9 @@ for (const route of guides) {
 /** Pages whose MUI component renders bare HTML: no `Mui…-root` class and no Emotion styles. */
 const BARE = new Map([['textarea-autosize', '<textarea']]);
 
+/** Pages whose MUI root is a bare `nav` with an Emotion class but no rules of its own (styles live in its children). */
+const UNSTYLED_ROOT = new Set(['pagination']);
+
 for (const entry of CATALOG.filter((e) => e.status !== 'planned')) {
   test(`component page ${entry.id} has a demo and server-rendered MUI markup`, async ({
     page,
@@ -60,7 +63,9 @@ for (const entry of CATALOG.filter((e) => e.status !== 'planned')) {
     expect(html).toContain(`<style data-emotion="`);
     // Some roots (Autocomplete) have only nested rules: `.cls .Part{`, `.cls:hover{`, `.cls.Mui-x{`.
     const styles = (html.match(/<style data-emotion="[^>]*>[^<]*/g) ?? []).join('\n');
-    expect(styles).toMatch(new RegExp(`\\.${emotionClass}[{ .:]`));
+    if (!UNSTYLED_ROOT.has(entry.id)) {
+      expect(styles).toMatch(new RegExp(`\\.${emotionClass}[{ .:]`));
+    }
 
     await open(page, routeOf(entry));
     await expect(page.locator('ng-doc-demo').first()).toBeVisible();

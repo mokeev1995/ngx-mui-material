@@ -349,16 +349,26 @@ export const CATALOG: readonly CatalogEntry[] = [
   ),
   material('surfaces', 13, 'paper', 'Paper', ['MuiPaper'], { status: 'stable' }),
   // Navigation
-  material('navigation', 14, 'bottom-navigation', 'Bottom Navigation', [
-    'MuiBottomNavigation',
-    'MuiBottomNavigationAction',
-  ]),
-  material('navigation', 14, 'breadcrumbs', 'Breadcrumbs', ['MuiBreadcrumbs']),
-  material('navigation', 14, 'drawer', 'Drawer', ['MuiDrawer', 'MuiSwipeableDrawer']),
-  material('navigation', 14, 'link', 'Link', ['MuiLink']),
+  material(
+    'navigation',
+    14,
+    'bottom-navigation',
+    'Bottom Navigation',
+    ['MuiBottomNavigation', 'MuiBottomNavigationAction'],
+    { status: 'stable' },
+  ),
+  material('navigation', 14, 'breadcrumbs', 'Breadcrumbs', ['MuiBreadcrumbs'], {
+    status: 'stable',
+  }),
+  material('navigation', 14, 'drawer', 'Drawer', ['MuiDrawer', 'MuiSwipeableDrawer'], {
+    status: 'stable',
+  }),
+  material('navigation', 14, 'link', 'Link', ['MuiLink'], { status: 'stable' }),
   material('navigation', 15, 'menu', 'Menu', ['MuiMenu', 'MuiMenuList']),
   material('navigation', 15, 'menubar', 'Menubar', ['MuiMenubar']),
-  material('navigation', 14, 'pagination', 'Pagination', ['MuiPagination', 'MuiPaginationItem']),
+  material('navigation', 14, 'pagination', 'Pagination', ['MuiPagination', 'MuiPaginationItem'], {
+    status: 'stable',
+  }),
   material('navigation', 15, 'speed-dial', 'Speed Dial', [
     'MuiSpeedDial',
     'MuiSpeedDialAction',

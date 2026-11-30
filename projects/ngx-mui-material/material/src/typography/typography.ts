@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, TemplateRef, input, viewChild } from '@angular/core';
 import Typography, { type TypographyProps } from '@mui/material/Typography';
-import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
-import { injectReactComponent } from 'ngx-react-interop';
+import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
+import { BREADCRUMBS_CHILD, BREADCRUMBS_COLLECTOR } from '../internal/breadcrumbs-collector';
 
 /**
- * MUI `Typography`.
+ * MUI `Typography`. Directly in a `mui-breadcrumbs` it is one of its items (ADR 0004).
  *
  * @see https://mui.com/material-ui/react-typography/
  *
@@ -12,9 +12,13 @@ import { injectReactComponent } from 'ngx-react-interop';
  */
 @Component({
   selector: 'mui-typography',
-  template: '<ng-content />',
+  template: '<ng-template #content><ng-content /></ng-template>',
   host: { style: 'display: contents' },
   hostDirectives: [MUI_DOM_ATTRIBUTES],
+  providers: [
+    { provide: BREADCRUMBS_COLLECTOR, useValue: null },
+    { provide: BREADCRUMBS_CHILD, useExisting: MuiTypography },
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MuiTypography {
@@ -39,5 +43,9 @@ export class MuiTypography {
   /** MUI `variantMapping` prop. */
   readonly variantMapping = input<TypographyProps['variantMapping']>();
 
-  readonly react = injectReactComponent(Typography);
+  private readonly content = viewChild<TemplateRef<unknown>>('content');
+
+  readonly child = ɵcollectableChild(BREADCRUMBS_COLLECTOR, Typography, {
+    content: () => this.content(),
+  });
 }

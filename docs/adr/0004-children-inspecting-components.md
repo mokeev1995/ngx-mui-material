@@ -51,3 +51,7 @@ Also fixed in stage 5: a collectable child that mounts itself (no parent collect
 - **Probing the content** (an empty child shows MUI's fallback, as an Avatar does) is opt-in: `probe: true`. Without it the content template is always rendered and no view is created to look at it.
 - **No `reactSlot`.** `reactSlot` finds its bridge through the DOM, and a collected child has none: a slot of a collected child is an `<ng-template #name>` read with `contentChild` and passed as a prop (`mui-list-item`: `#secondaryAction`).
 - **Limitations.** Whatever sits directly in a collecting parent and is not one of its collected children is not rendered (a `Collapse` between list rows, a table row that is not in a body); put it inside a row or item.
+
+## Addendum (stage 14): items that are other wrappers
+
+`mui-breadcrumbs` takes its items from wrappers that are useful on their own: `mui-link` and `mui-typography`. Both are collectable children (`BREADCRUMBS_COLLECTOR`, shared `BREADCRUMBS_CHILD` token for template order), provide the collector as `null` for their own content, and mount themselves when no breadcrumbs collect them, as `mui-avatar` does in an avatar group. `mui-bottom-navigation` collects `mui-bottom-navigation-action` the same way (one kind of child, so `contentChildren(MuiBottomNavigationAction)`). Collector tokens live in `material/src/internal/`: a token in the parent's file made the child import the parent and the parent import the child. Anything else placed directly in breadcrumbs is not rendered.
