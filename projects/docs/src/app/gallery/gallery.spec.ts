@@ -2,11 +2,13 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { NgDocThemeService } from '@ng-doc/app/services/theme';
+import { provideMui } from 'ngx-mui-material';
+import { flushReact } from 'ngx-react-interop/testing';
 import { CATALOG, SECTIONS, type CatalogEntry } from '../catalog/catalog';
 import { Gallery, matchesFilter } from './gallery';
 
 const button = CATALOG.find((entry) => entry.id === 'button') as CatalogEntry;
-const list = CATALOG.find((entry) => entry.id === 'accordion') as CatalogEntry;
+const list = CATALOG.find((entry) => entry.id === 'bottom-navigation') as CatalogEntry;
 
 describe('matchesFilter', () => {
   it('matches the title, the page id and the exports, ignoring case', () => {
@@ -23,12 +25,14 @@ describe('Gallery', () => {
   async function render() {
     TestBed.configureTestingModule({
       providers: [
+        provideMui(),
         provideRouter([]),
         { provide: NgDocThemeService, useValue: { theme: theme.asReadonly() } },
       ],
     });
     const fixture = TestBed.createComponent(Gallery);
     await fixture.whenStable();
+    for (let i = 0; i < 4; i++) await flushReact();
     return { fixture, element: fixture.nativeElement as HTMLElement };
   }
 
@@ -40,7 +44,7 @@ describe('Gallery', () => {
 
   it('links planned entries to the MUI documentation and shows the placeholder image', async () => {
     const { element } = await render();
-    const card = element.querySelector('[data-entry="accordion"]') as HTMLElement;
+    const card = element.querySelector('[data-entry="bottom-navigation"]') as HTMLElement;
     const link = card.querySelector('a') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe(list.mui);
     expect(link.getAttribute('target')).toBe('_blank');

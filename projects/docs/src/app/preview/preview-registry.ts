@@ -45,6 +45,18 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/feedback/snackbar/demos/snackbar-content-demo').then(
       (m) => m.SnackbarContentDemo,
     ),
+  accordion: () =>
+    import('../pages/material/surfaces/accordion/demos/accordion-basic-demo').then(
+      (m) => m.AccordionBasicDemo,
+    ),
+  'app-bar': () =>
+    import('../pages/material/surfaces/app-bar/demos/app-bar-basic-demo').then(
+      (m) => m.AppBarBasicDemo,
+    ),
+  card: () =>
+    import('../pages/material/surfaces/card/demos/card-header-demo').then((m) => m.CardHeaderDemo),
+  paper: () =>
+    import('../pages/material/surfaces/paper/demos/paper-basic-demo').then((m) => m.PaperBasicDemo),
   list: () =>
     import('../pages/material/data-display/list/demos/list-folder-demo').then(
       (m) => m.ListFolderDemo,

@@ -18,15 +18,22 @@
       <ul class="docs-gallery__grid">
         @for (card of group.cards; track card.entry.id) {
           <li class="docs-gallery__card" [attr.data-entry]="card.entry.id">
-            @if (card.entry.status === 'planned') {
-              <a class="docs-gallery__link" [href]="card.entry.mui" target="_blank" rel="noopener">
-                <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
-              </a>
-            } @else {
-              <a class="docs-gallery__link" [routerLink]="card.route">
-                <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
-              </a>
-            }
+            <mui-card variant="outlined" [sx]="cardSx">
+              @if (card.entry.status === 'planned') {
+                <a
+                  class="docs-gallery__link"
+                  [href]="card.entry.mui"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
+                </a>
+              } @else {
+                <a class="docs-gallery__link" [routerLink]="card.route">
+                  <ng-container *ngTemplateOutlet="body; context: { $implicit: card }" />
+                </a>
+              }
+            </mui-card>
           </li>
         }
       </ul>

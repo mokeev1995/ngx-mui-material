@@ -323,22 +323,31 @@ export const CATALOG: readonly CatalogEntry[] = [
     status: 'stable',
   }),
   // Surfaces
-  material('surfaces', 13, 'accordion', 'Accordion', [
-    'MuiAccordion',
-    'MuiAccordionSummary',
-    'MuiAccordionDetails',
-    'MuiAccordionActions',
-  ]),
-  material('surfaces', 13, 'app-bar', 'App Bar', ['MuiAppBar', 'MuiToolbar']),
-  material('surfaces', 13, 'card', 'Card', [
-    'MuiCard',
-    'MuiCardHeader',
-    'MuiCardMedia',
-    'MuiCardContent',
-    'MuiCardActions',
-    'MuiCardActionArea',
-  ]),
-  material('surfaces', 13, 'paper', 'Paper', ['MuiPaper']),
+  material(
+    'surfaces',
+    13,
+    'accordion',
+    'Accordion',
+    ['MuiAccordion', 'MuiAccordionSummary', 'MuiAccordionDetails', 'MuiAccordionActions'],
+    { status: 'stable' },
+  ),
+  material('surfaces', 13, 'app-bar', 'App Bar', ['MuiAppBar', 'MuiToolbar'], { status: 'stable' }),
+  material(
+    'surfaces',
+    13,
+    'card',
+    'Card',
+    [
+      'MuiCard',
+      'MuiCardHeader',
+      'MuiCardMedia',
+      'MuiCardContent',
+      'MuiCardActions',
+      'MuiCardActionArea',
+    ],
+    { status: 'stable' },
+  ),
+  material('surfaces', 13, 'paper', 'Paper', ['MuiPaper'], { status: 'stable' }),
   // Navigation
   material('navigation', 14, 'bottom-navigation', 'Bottom Navigation', [
     'MuiBottomNavigation',

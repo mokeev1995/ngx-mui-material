@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { MuiCard } from 'ngx-mui-material/material';
 import { RouterLink } from '@angular/router';
 import {
   CATALOG,
@@ -33,7 +34,7 @@ export function matchesFilter(entry: CatalogEntry, text: string): boolean {
 /** All components, grouped by section, with previews (like mui.com's "All components"). */
 @Component({
   selector: 'docs-gallery',
-  imports: [RouterLink, NgTemplateOutlet],
+  imports: [RouterLink, NgTemplateOutlet, MuiCard],
   templateUrl: './gallery.html',
   styleUrl: './gallery.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +42,11 @@ export function matchesFilter(entry: CatalogEntry, text: string): boolean {
 export class Gallery {
   private readonly colorScheme = inject(ColorScheme);
 
+  protected readonly cardSx = {
+    height: '100%',
+    overflow: 'hidden',
+    '&:hover, &:focus-within': { borderColor: 'primary.main' },
+  };
   protected readonly filter = signal('');
   protected readonly mode = computed(() => (this.colorScheme.dark() ? 'dark' : 'light'));
   protected readonly texts = {

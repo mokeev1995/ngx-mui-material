@@ -132,7 +132,7 @@
 - [x] 4.4 `catalog.ts` со всеми записями (83 страницы, 14 секций) + тест
 - [x] 4.5 Лендинг и галерея `/components` (фильтр, превью light/dark, плашки Planned/Experimental)
 - [ ] 4.5a Галерея на `mui-text-field` (фильтр) — этап 7
-- [ ] 4.5b Карточки галереи на `mui-card` — этап 13
+- [x] 4.5b Карточки галереи на `mui-card`
 - [x] 4.6 `/preview/:id` (маршрут на каждую запись каталога) + `docs-previews.mjs`, заглушки `planned-{light,dark}.png`
 - [x] 4.7 Гайды EN+RU: написаны Installation, Supported platforms, Theming, Dark mode, sx и className, Styled engine и CSP, Passing any prop, Server rendering, Testing, FAQ, Roadmap, Changelog; заглушки с номером этапа — Usage (5), Events (5), Content and slots (5), Forms (7), Router links (18). Гайд Customization → Icons не нужен: его заменяет страница Icons (этап 10)
 - [x] 4.8 Категории навигации (`docs-page` создаёт их по каталогу) + API (`ng-doc.api.ts`, scope на entry point; схематик `entry-point` добавляет новые)
@@ -375,21 +375,23 @@
 
 ### Этап 13 — Material — Surfaces (`ngx-mui-material/material`)
 
-| Экспорт             | Страница    | Селектор                | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| ------------------- | ----------- | ----------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiAccordion        | `accordion` | `mui-accordion`         | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiAccordionSummary | `accordion` | `mui-accordion-summary` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiAccordionDetails | `accordion` | `mui-accordion-details` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiAccordionActions | `accordion` | `mui-accordion-actions` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiAppBar           | `app-bar`   | `mui-app-bar`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiToolbar          | `app-bar`   | `mui-toolbar`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCard             | `card`      | `mui-card`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCardHeader       | `card`      | `mui-card-header`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCardMedia        | `card`      | `mui-card-media`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCardContent      | `card`      | `mui-card-content`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCardActions      | `card`      | `mui-card-actions`      | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCardActionArea   | `card`      | `mui-card-action-area`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiPaper            | `paper`     | `mui-paper`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт             | Страница    | Селектор                | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos       | Preview | Статус  |
+| ------------------- | ----------- | ----------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----------- | ------- | ------- |
+| MuiAccordion        | `accordion` | `mui-accordion`         | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5         | ✅      | ✅ done |
+| MuiAccordionSummary | `accordion` | `mui-accordion-summary` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (accordion) | (page)  | ✅ done |
+| MuiAccordionDetails | `accordion` | `mui-accordion-details` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (accordion) | (page)  | ✅ done |
+| MuiAccordionActions | `accordion` | `mui-accordion-actions` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (accordion) | (page)  | ✅ done |
+| MuiAppBar           | `app-bar`   | `mui-app-bar`           | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/3         | ✅      | ✅ done |
+| MuiToolbar          | `app-bar`   | `mui-toolbar`           | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (app-bar)   | (page)  | ✅ done |
+| MuiCard             | `card`      | `mui-card`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5         | ✅      | ✅ done |
+| MuiCardHeader       | `card`      | `mui-card-header`       | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
+| MuiCardMedia        | `card`      | `mui-card-media`        | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
+| MuiCardContent      | `card`      | `mui-card-content`      | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
+| MuiCardActions      | `card`      | `mui-card-actions`      | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
+| MuiCardActionArea   | `card`      | `mui-card-action-area`  | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
+| MuiPaper            | `paper`     | `mui-paper`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2         | ✅      | ✅ done |
+
+- [ ] Отложено: Accordion — Customization и Transition (нужны `Fade`/`Collapse`, этап 17); App Bar — демо с Drawer (этап 14), Hide on scroll, Back to top, Enable color on dark, Fixed placement; Card — Complex interaction (`Collapse`), UI Controls; Paper — Elevation в dark mode
 
 ### Этап 14 — Material — Navigation I (`ngx-mui-material/material`)
 
