@@ -25,3 +25,4 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 ### Fixed
 
 - A collectable child (`ɵcollectableChild`) that mounts itself now renders its projected content.
+- `MuiAvatar` with no content shows MUI's own fallbacks again (the first letter of `alt`, the person icon): a collectable child passes no `children` when its template projects nothing.

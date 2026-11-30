@@ -1,5 +1,6 @@
 import {
   DestroyRef,
+  afterNextRender,
   InjectionToken,
   computed,
   inject,
@@ -86,6 +87,10 @@ export interface ɵCollectableChild<C extends AnyComponent> extends ɵCollectedC
 
 let nextKey = 0;
 
+const TEXT_NODE = 3;
+const isContent = (node: Node): boolean =>
+  node.nodeType !== TEXT_NODE || (node.textContent ?? '').trim() !== '';
+
 /**
  * Makes the current component a child that a collecting parent can render: its props are always
  * computed with `injectReactProps`; inside a parent providing `token` it registers with the parent
@@ -100,11 +105,23 @@ export function ɵcollectableChild<C extends AnyComponent>(
   { content, ...options }: ɵCollectableChildOptions<C> = {},
 ): ɵCollectableChild<C> {
   const collector = inject(token, { optional: true });
+  const filled = content ? computed(content) : undefined;
+  // Whether the template projects anything. Unknown until the first render, then fixed: a template
+  // is a black box, so an empty one is found by rendering it once.
+  const hasContent = signal(false);
+  afterNextRender(() => {
+    const template = filled?.();
+    if (!template) return;
+    const view = template.createEmbeddedView({});
+    view.detectChanges();
+    hasContent.set(view.rootNodes.some(isContent));
+    view.destroy();
+  });
   const child: ɵCollectableChild<C> = {
     key: `mui-child-${nextKey++}`,
     component,
     props: injectReactProps(component, options),
-    content: content ? computed(content) : undefined,
+    content: filled ? computed(() => (hasContent() ? filled() : undefined)) : undefined,
     collected: collector !== null,
   };
   if (collector) {
@@ -117,11 +134,10 @@ export function ɵcollectableChild<C extends AnyComponent>(
       props: () => {
         const own = options.props?.() ?? {};
         const content = template?.();
-        return (
-          content
-            ? { children: createElement(AngularTemplate, { template: content }), ...own }
-            : own
-        ) as Partial<ComponentProps<C>>;
+        return (content
+          ? { children: createElement(AngularTemplate, { template: content }), ...own }
+          : // The host holds only the template's anchor comment, which the bridge takes for content.
+            { children: null, ...own }) as unknown as Partial<ComponentProps<C>>;
       },
     });
   }

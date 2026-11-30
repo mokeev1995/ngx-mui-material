@@ -25,4 +25,9 @@ describe('MuiAvatar', () => {
     // jsdom does not load images; MUI shows the image only after it loaded, so check the fallback.
     expect(host.querySelector('.MuiAvatar-root')).not.toBeNull();
   });
+
+  it('shows the default person icon when it has no content', async () => {
+    const { host } = await renderWrapper(MuiAvatar);
+    expect(host.querySelector('.MuiAvatar-root [data-testid="PersonIcon"]')).not.toBeNull();
+  });
 });
