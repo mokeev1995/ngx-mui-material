@@ -42,7 +42,36 @@ class Host {
 })
 class Icon {}
 
+@Component({
+  imports: [MuiAccordion, MuiAccordionSummary, MuiAccordionDetails],
+  template: `<mui-accordion id="outer" [expanded]="true">
+    <mui-accordion-summary>Outer</mui-accordion-summary>
+    <mui-accordion-details>
+      <mui-accordion id="inner" [expanded]="true">
+        <mui-accordion-summary>Inner</mui-accordion-summary>
+        <mui-accordion-details>Inner body</mui-accordion-details>
+      </mui-accordion>
+    </mui-accordion-details>
+  </mui-accordion>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Nested {}
+
 describe('MuiAccordion', () => {
+  it('keeps a nested accordion inside the details of the outer one', async () => {
+    const { el } = await renderHost(Nested);
+    const outer = el.querySelector('#outer')!;
+    const own = [...outer.querySelectorAll('.MuiAccordionSummary-root')].filter(
+      (summary) => !summary.closest('#inner'),
+    );
+    expect(own).toHaveLength(1);
+    expect(
+      outer.querySelector('.MuiAccordionDetails-root #inner .MuiAccordionSummary-root')
+        ?.textContent,
+    ).toBe('Inner');
+    expect(el.querySelectorAll('.MuiAccordionSummary-root')).toHaveLength(2);
+  });
+
   // MUI's Accordion reads its first child (the summary), so the contract helper, which renders it
   // empty, does not apply: the inputs are checked through a host with a summary.
   it('passes inputs to React and updates them in place', async () => {
