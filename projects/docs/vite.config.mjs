@@ -31,7 +31,14 @@ export default ({ mode }) => {
     publicDir: false,
     // Page configs (`ng-doc.page.ts`) are bundled too: they read the locale the same way in Node
     // (the generator) and in the browser.
-    define: { 'process.env.DOCS_LOCALE': JSON.stringify(locale) },
+    define: {
+      'process.env.DOCS_LOCALE': JSON.stringify(locale),
+      // The dev server builds one language, so its language menu links to the built site
+      // (`npm run build:docs && node tools/docs-serve.mjs`, port 4300).
+      'process.env.DOCS_SWITCH_ORIGIN': JSON.stringify(
+        mode === 'development' ? 'http://localhost:4300' : '',
+      ),
+    },
     plugins: [
       createNgDocApplicationPlugin({
         workspaceRoot,

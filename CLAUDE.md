@@ -123,6 +123,7 @@ Found by the stage 1 spikes (details in the ADRs):
 - Docs: NG-DOC prints the page title itself; Markdown pages start with text, not `# {{ NgDocPage.title }}`.
 - Docs: `npm run typecheck` does not cover `projects/docs/src` (it imports `@ng-doc/generated`, created by the docs build); the docs build and `ng test docs` type-check it.
 - Docs: `catalog.ts` is imported by Node tools with type stripping: plain data, erasable TypeScript only, no imports. The root `package.json` is `"type": "module"` for that.
+- Docs: `npm start` (the dev server) builds one language, so `/ru/…` does not exist there (NG04002); its language menu links to the built site on port 4300 (`npm run build:docs`, then `node tools/docs-serve.mjs --port=4300`).
 - Docs: NG-DOC's search tokenizer is English and drops Cyrillic words (ROADMAP 4.14).
 - A collected child (ADR 0004) has no host element in the DOM: only `click` is passed on to `(click)` on it (`ɵcollectableChild`); other native events never fire. A collecting parent renders only its collected children: anything else placed directly in it is dropped. Parents that only count their children (button groups) do not collect; they give each child its position class (ADR 0004 addendum).
 - A `model()` takes MUI's new value at once, even with a one-way `[value]`: to refuse a change, set the model back (`group.value.set(…)`), as the toggle button "enforce value set" demo does.

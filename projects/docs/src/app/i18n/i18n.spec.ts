@@ -1,4 +1,4 @@
-import { DOCS_LOCALE, otherLocaleHref, t } from './i18n';
+import { DOCS_LOCALE, localeHref, t } from './i18n';
 
 describe('docs i18n', () => {
   it('defaults to English', () => {
@@ -7,14 +7,17 @@ describe('docs i18n', () => {
     expect(t({ en: 'Components', ru: 'Компоненты' }, 'ru')).toBe('Компоненты');
   });
 
-  it('links a page to the same page of the other language', () => {
-    expect(otherLocaleHref('/ngx-mui-material/', '/components?q=1', 'en')).toBe(
+  it('links a page to the same page of another language', () => {
+    expect(localeHref('/ngx-mui-material/', '/components?q=1', 'ru', 'en')).toBe(
       '/ngx-mui-material/ru/components?q=1',
     );
-    expect(otherLocaleHref('/ngx-mui-material/ru/', '/components', 'ru')).toBe(
+    expect(localeHref('/ngx-mui-material/ru/', '/components', 'en', 'ru')).toBe(
       '/ngx-mui-material/components',
     );
-    expect(otherLocaleHref('/ngx-mui-material/ru', '/', 'ru')).toBe('/ngx-mui-material/');
-    expect(otherLocaleHref('/', '/', 'en')).toBe('/ru/');
+    expect(localeHref('/ngx-mui-material/ru', '/', 'en', 'ru')).toBe('/ngx-mui-material/');
+    expect(localeHref('/', '/', 'ru', 'en')).toBe('/ru/');
+    expect(localeHref('/ngx-mui-material/', '/a', 'ru', 'en', 'http://localhost:4300')).toBe(
+      'http://localhost:4300/ngx-mui-material/ru/a',
+    );
   });
 });
