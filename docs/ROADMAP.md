@@ -24,7 +24,7 @@
 | 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review`  | [stage-09](reviews/stage-09.md) |
 | 10   | Material — Data display I                              | ✅     | `c811271`    | `56bbe70` `fix(material): address stage 10 review` | [stage-10](reviews/stage-10.md) |
 | 11   | Material — Data display II                             | ✅     | `fd54794`    | `a5fc58f` `fix(material): address stage 11 review` | [stage-11](reviews/stage-11.md) |
-| 12   | Material — Feedback                                    | 🔄     |              |                                                    |                                 |
+| 12   | Material — Feedback                                    | ✅     | `bcb4df3`    | `HASH` `fix(material): address stage 12 review`    | [stage-12](reviews/stage-12.md) |
 | 13   | Material — Surfaces                                    | ⬜     |              |                                                    |                                 |
 | 14   | Material — Navigation I                                | ⬜     |              |                                                    |                                 |
 | 15   | Material — Navigation II                               | ⬜     |              |                                                    |                                 |

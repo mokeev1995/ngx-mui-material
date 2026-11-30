@@ -105,4 +105,14 @@ describe('MuiDialog', () => {
     });
     expect(host.querySelector('.MuiDialog-paperFullScreen')).not.toBeNull();
   });
+
+  it('emits transitionExited after it has closed', async () => {
+    const rendered = await renderWrapper(MuiDialog, {
+      inputs: { open: true, disablePortal: true },
+    });
+    let exited = 0;
+    rendered.instance.transitionExited.subscribe(() => exited++);
+    await rendered.setInput('open', false);
+    await vi.waitFor(() => expect(exited).toBe(1));
+  });
 });
