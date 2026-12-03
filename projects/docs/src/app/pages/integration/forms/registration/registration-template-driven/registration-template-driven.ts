@@ -454,7 +454,7 @@ export class RegistrationTemplateDriven extends RegistrationBase {
     }
     // While the server thinks, the form is disabled.
     form.form.disable({ emitEvent: false });
-    await this.send(structuredClone(this.model));
+    await this.send(this.model);
     form.form.enable();
     for (const name of Object.keys(this.serverErrors())) {
       const control = form.controls[name];

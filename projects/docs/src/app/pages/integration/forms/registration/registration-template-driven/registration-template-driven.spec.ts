@@ -83,7 +83,10 @@ describe('RegistrationTemplateDriven', () => {
     const sent = fixture.componentInstance.onSubmit();
     await vi.advanceTimersByTimeAsync(3000);
     await sent;
-    expect(fixture.componentInstance.state().kind).toBe('success');
+    const state = fixture.componentInstance.state();
+    expect(state.kind).toBe('success');
+    // Dates reach the server as ISO strings, not as the insides of a Dayjs object.
+    expect(state).toMatchObject({ data: { birthday: expect.stringMatching(/^\d{4}-\d\d-\d\dT/) } });
     vi.useRealTimers();
   });
 

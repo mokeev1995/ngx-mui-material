@@ -36,7 +36,7 @@
 | 21   | Data Grid — страницы функций                           | ✅     | `87d80b0`    | `docs(repo): record stage 21 review`               | [stage-21](reviews/stage-21.md) |
 | 22   | Pickers — даты                                         | ✅     | `4b83d84`    | `fix(date-pickers): address stage 22 review`       | [stage-22](reviews/stage-22.md) |
 | 23   | Pickers — время, дата-время, гайды                     | ✅     | `59826a5`    | `fix(date-pickers): address stage 23 review`       | [stage-23](reviews/stage-23.md) |
-| 24   | Страница Forms и полная демо-форма                     | 🟡     |              |                                                    |                                 |
+| 24   | Страница Forms и полная демо-форма                     | ✅     | `ad8e640`    | `fix(forms): address stage 24 review`              | [stage-24](reviews/stage-24.md) |
 | 25   | Charts — типы графиков                                 | ⬜     |              |                                                    |                                 |
 | 26   | Charts — композиция и функции                          | ⬜     |              |                                                    |                                 |
 | 27   | Tree View                                              | ⬜     |              |                                                    |                                 |
