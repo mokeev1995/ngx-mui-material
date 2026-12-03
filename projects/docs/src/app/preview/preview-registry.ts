@@ -101,6 +101,18 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/navigation/menubar/demos/menubar-basic-demo').then(
       (m) => m.MenubarBasicDemo,
     ),
+  masonry: () =>
+    import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
+      (m) => m.MasonryBasicDemo,
+    ),
+  timeline: () =>
+    import('../pages/material/lab/timeline/demos/timeline-opposite-demo').then(
+      (m) => m.TimelineOppositeDemo,
+    ),
+  'lab-tabs': () =>
+    import('../pages/material/lab/lab-tabs/demos/lab-tabs-basic-demo').then(
+      (m) => m.LabTabsBasicDemo,
+    ),
   tabs: () =>
     import('../pages/material/navigation/tabs/demos/tabs-basic-demo').then((m) => m.TabsBasicDemo),
   stepper: () =>

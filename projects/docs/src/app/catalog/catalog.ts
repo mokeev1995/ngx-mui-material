@@ -460,18 +460,28 @@ export const CATALOG: readonly CatalogEntry[] = [
     status: 'stable',
   }),
   // Lab
-  material('lab', 19, 'masonry', 'Masonry', ['MuiMasonry']),
-  material('lab', 19, 'timeline', 'Timeline', [
-    'MuiTimeline',
-    'MuiTimelineItem',
-    'MuiTimelineSeparator',
-    'MuiTimelineConnector',
-    'MuiTimelineContent',
-    'MuiTimelineDot',
-    'MuiTimelineOppositeContent',
-  ]),
+  material('lab', 19, 'masonry', 'Masonry', ['MuiMasonry', 'MuiMasonryItem'], {
+    status: 'experimental',
+  }),
+  material(
+    'lab',
+    19,
+    'timeline',
+    'Timeline',
+    [
+      'MuiTimeline',
+      'MuiTimelineItem',
+      'MuiTimelineSeparator',
+      'MuiTimelineConnector',
+      'MuiTimelineContent',
+      'MuiTimelineDot',
+      'MuiTimelineOppositeContent',
+    ],
+    { status: 'experimental' },
+  ),
   material('lab', 19, 'lab-tabs', 'Tabs (Lab)', ['MuiTabContext', 'MuiTabList', 'MuiTabPanel'], {
     mui: `${MATERIAL}react-tabs/`,
+    status: 'experimental',
   }),
   // Data Grid
   x(

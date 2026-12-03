@@ -37,6 +37,7 @@
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
+    "@mui/lab": "^9.0.0-beta.11",
     "@mui/material": "^9.0.0",
     "ngx-react-interop": "^1.1.1",
     "react": ">=19.0.0",
@@ -61,6 +62,9 @@
     "@emotion/styled": {
       "optional": true
     },
+    "@mui/lab": {
+      "optional": true
+    },
     "@mui/material": {
       "optional": true
     }
@@ -75,6 +79,7 @@
     "./testing": "./testing/src/public-api.ts",
     "./material": "./material/src/public-api.ts",
     "./menubar": "./menubar/src/public-api.ts",
-    "./router": "./router/src/public-api.ts"
+    "./router": "./router/src/public-api.ts",
+    "./lab": "./lab/src/public-api.ts"
   }
 }

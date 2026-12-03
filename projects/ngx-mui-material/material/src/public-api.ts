@@ -93,6 +93,7 @@ export { MuiDrawer } from './drawer/drawer';
 export { MuiSwipeableDrawer } from './swipeable-drawer/swipeable-drawer';
 export { MuiTabs } from './tabs/tabs';
 export { MuiTab } from './tab/tab';
+export { TABS_COLLECTOR as ɵTABS_COLLECTOR } from './internal/tabs-collector';
 export { MuiMenu } from './menu/menu';
 export { MuiMenuList } from './menu-list/menu-list';
 export { MuiTabScrollButton } from './tab-scroll-button/tab-scroll-button';

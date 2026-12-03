@@ -31,7 +31,7 @@
 | 16   | Material — Layout                                      | ✅     | `9a2a19c`    | `docs(repo): record stage 16 review`               | [stage-16](reviews/stage-16.md) |
 | 17   | Material — Utils                                       | ✅     | `d1b20e1`    | `docs(repo): record stage 17 review`               | [stage-17](reviews/stage-17.md) |
 | 18   | Angular Router (`/router`)                             | ✅     | `6a66ab4`    | `fix(router): address stage 18 review`             | [stage-18](reviews/stage-18.md) |
-| 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                    |                                 |
+| 19   | Lab                                                    | 🔄     |              |                                                    |                                 |
 | 20   | Data Grid — ядро                                       | ⬜     |              |                                                    |                                 |
 | 21   | Data Grid — страницы функций                           | ⬜     |              |                                                    |                                 |
 | 22   | Pickers — даты                                         | ⬜     |              |                                                    |                                 |
@@ -490,21 +490,22 @@
 - [x] Документация: категория Utils, 10 страниц EN/RU, 22 демо, превью; `anchorEl` берётся из `button.react.ref()`
 - [ ] Отложено: Popover — Mouse over через `onMouseEnter` на `mui-typography`; Modal — Transitions (`closeAfterTransition` + `Fade` в `slots.backdrop`), Keep mounted; ClickAwayListener — Portal; Popper — Scroll playground, Virtual element; Transitions — Container и Slide-from-container, Transitions + `FormControlLabel` collapse of children
 
-### Этап 19 — Lab (требует подтверждения) (`ngx-mui-material/lab`)
+### Этап 19 — Lab (подтверждён пользователем 2026-12-03) (`ngx-mui-material/lab`)
 
-| Экспорт                    | Страница   | Селектор                        | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| -------------------------- | ---------- | ------------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiMasonry                 | `masonry`  | `mui-masonry`                   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimeline                | `timeline` | `mui-timeline`                  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimelineItem            | `timeline` | `mui-timeline-item`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimelineSeparator       | `timeline` | `mui-timeline-separator`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimelineConnector       | `timeline` | `mui-timeline-connector`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimelineContent         | `timeline` | `mui-timeline-content`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimelineDot             | `timeline` | `mui-timeline-dot`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimelineOppositeContent | `timeline` | `mui-timeline-opposite-content` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTabContext              | `lab-tabs` | `mui-tab-context`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTabList                 | `lab-tabs` | `mui-tab-list`                  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTabPanel                | `lab-tabs` | `mui-tab-panel`                 | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт                    | Страница   | Селектор                        | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos      | Preview | Статус  |
+| -------------------------- | ---------- | ------------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ---------- | ------- | ------- |
+| MuiMasonry                 | `masonry`  | `mui-masonry`                   | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6        | ✅      | ✅ done |
+| MuiMasonryItem             | `masonry`  | `mui-masonry-item`              | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (masonry)  | (page)  | ✅ done |
+| MuiTimeline                | `timeline` | `mui-timeline`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 9/9        | ✅      | ✅ done |
+| MuiTimelineItem            | `timeline` | `mui-timeline-item`             | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
+| MuiTimelineSeparator       | `timeline` | `mui-timeline-separator`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
+| MuiTimelineConnector       | `timeline` | `mui-timeline-connector`        | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
+| MuiTimelineContent         | `timeline` | `mui-timeline-content`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
+| MuiTimelineDot             | `timeline` | `mui-timeline-dot`              | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
+| MuiTimelineOppositeContent | `timeline` | `mui-timeline-opposite-content` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
+| MuiTabContext              | `lab-tabs` | `mui-tab-context`               | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 1/1        | ✅      | ✅ done |
+| MuiTabList                 | `lab-tabs` | `mui-tab-list`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (lab-tabs) | (page)  | ✅ done |
+| MuiTabPanel                | `lab-tabs` | `mui-tab-panel`                 | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (lab-tabs) | (page)  | ✅ done |
 
 ### Этап 20 — Data Grid — ядро (`ngx-mui-material/x-data-grid`)
 
