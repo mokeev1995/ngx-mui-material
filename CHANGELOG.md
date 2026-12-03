@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-03
+
+First public pre-release: the API may still change before 1.0.
+
 ### Added
 
 - `ngx-mui-material/x-date-pickers` entry point (optional `@mui/x-date-pickers` peer): `withDatePickers({ dateAdapter, adapterLocale, dateFormats, localeText })` (a feature of `provideMui()`, always inside the theme), `MuiLocalizationProvider` for part of a page, and the date components `MuiDatePicker`, `MuiDesktopDatePicker`, `MuiMobileDatePicker`, `MuiStaticDatePicker`, `MuiDateCalendar`, `MuiMonthCalendar`, `MuiYearCalendar`, `MuiDateField` and `MuiPickerDay`. The value components are form controls (`[(value)]`, `formControlName`, `ngModel`, `[formField]`; error, required and disabled follow the form, touched on blur or close); `onError` is `(errored)`. `ng add --packages=x-date-pickers --dateAdapter=dayjs|date-fns|luxon|moment` installs the packages and adds `withDatePickers()`. Pages Quickstart, Date Picker and Date Field in English and Russian.

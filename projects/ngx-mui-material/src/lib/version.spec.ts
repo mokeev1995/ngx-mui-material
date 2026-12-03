@@ -7,7 +7,8 @@ describe('VERSION', () => {
   });
 
   it('exposes major, minor and patch parts', () => {
-    const [major, minor, patch] = manifest.version.split('.');
-    expect([VERSION.major, VERSION.minor, VERSION.patch]).toEqual([major, minor, patch]);
+    // Angular's `Version` keeps a pre-release suffix in the patch: `0.1.0-alpha.1` has the patch `0-alpha.1`.
+    const [major, minor, ...rest] = manifest.version.split('.');
+    expect([VERSION.major, VERSION.minor, VERSION.patch]).toEqual([major, minor, rest.join('.')]);
   });
 });
