@@ -175,6 +175,7 @@ function x(
 }
 
 const control = { formControl: true };
+const inProgress = { status: 'in-progress' } as const;
 
 export const CATALOG: readonly CatalogEntry[] = [
   // Inputs
@@ -592,24 +593,54 @@ export const CATALOG: readonly CatalogEntry[] = [
     { ...control, status: 'in-progress' },
   ),
   // Charts
-  x('charts', 25, 'bars', 'Bar Chart', ['MuiBarChart'], 'react-charts/bars/'),
-  x('charts', 25, 'lines', 'Line Chart', ['MuiLineChart'], 'react-charts/lines/'),
-  x('charts', 25, 'pie', 'Pie Chart', ['MuiPieChart'], 'react-charts/pie/'),
-  x('charts', 25, 'scatter', 'Scatter Chart', ['MuiScatterChart'], 'react-charts/scatter/'),
-  x('charts', 25, 'sparkline', 'Sparkline', ['MuiSparkLineChart'], 'react-charts/sparkline/'),
-  x('charts', 25, 'gauge', 'Gauge', ['MuiGauge', 'MuiGaugeContainer'], 'react-charts/gauge/'),
-  x('charts', 25, 'radar', 'Radar Chart', ['MuiRadarChart'], 'react-charts/radar/'),
+  x('charts', 25, 'bars', 'Bar Chart', ['MuiBarChart'], 'react-charts/bars/', inProgress),
+  x('charts', 25, 'lines', 'Line Chart', ['MuiLineChart'], 'react-charts/lines/', inProgress),
+  x('charts', 25, 'pie', 'Pie Chart', ['MuiPieChart'], 'react-charts/pie/', inProgress),
   x(
     'charts',
     25,
-    'radial',
-    'Radial Charts',
-    ['MuiRadialBarChart', 'MuiRadialLineChart'],
-    'react-charts/',
+    'scatter',
+    'Scatter Chart',
+    ['MuiScatterChart'],
+    'react-charts/scatter/',
+    inProgress,
   ),
   x(
     'charts',
     25,
+    'sparkline',
+    'Sparkline',
+    ['MuiSparkLineChart'],
+    'react-charts/sparkline/',
+    inProgress,
+  ),
+  x(
+    'charts',
+    25,
+    'gauge',
+    'Gauge',
+    [
+      'MuiGauge',
+      'MuiGaugeContainer',
+      'MuiGaugeReferenceArc',
+      'MuiGaugeValueArc',
+      'MuiGaugeValueText',
+    ],
+    'react-charts/gauge/',
+    inProgress,
+  ),
+  x('charts', 25, 'radar', 'Radar Chart', ['MuiRadarChart'], 'react-charts/radar/', inProgress),
+  x(
+    'charts',
+    26,
+    'radial',
+    'Radial Charts',
+    ['MuiChartsRadialDataProvider'],
+    'react-charts/radial-axes/',
+  ),
+  x(
+    'charts',
+    26,
     'charts-composition',
     'Chart composition',
     [

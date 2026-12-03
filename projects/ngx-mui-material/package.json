@@ -39,6 +39,7 @@
     "@emotion/styled": "^11.14.0",
     "@mui/lab": "^9.0.0-beta.11",
     "@mui/material": "^9.0.0",
+    "@mui/x-charts": "^9.0.0",
     "@mui/x-data-grid": "^9.0.0",
     "@mui/x-date-pickers": "^9.0.0",
     "ngx-react-interop": "^1.1.1",
@@ -70,6 +71,9 @@
     "@mui/material": {
       "optional": true
     },
+    "@mui/x-charts": {
+      "optional": true
+    },
     "@mui/x-data-grid": {
       "optional": true
     },
@@ -90,6 +94,7 @@
     "./router": "./router/src/public-api.ts",
     "./lab": "./lab/src/public-api.ts",
     "./x-data-grid": "./x-data-grid/src/public-api.ts",
-    "./x-date-pickers": "./x-date-pickers/src/public-api.ts"
+    "./x-date-pickers": "./x-date-pickers/src/public-api.ts",
+    "./x-charts": "./x-charts/src/public-api.ts"
   }
 }

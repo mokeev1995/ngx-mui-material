@@ -129,6 +129,19 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/x/date-pickers/date-fields/demos/date-fields-basic-demo').then(
       (m) => m.DateFieldsBasicDemo,
     ),
+  bars: () => import('../pages/x/charts/bars/demos/bars-basic-demo').then((m) => m.BarsBasicDemo),
+  lines: () => import('../pages/x/charts/lines/demos/lines-area-demo').then((m) => m.LinesAreaDemo),
+  pie: () => import('../pages/x/charts/pie/demos/pie-donut-demo').then((m) => m.PieDonutDemo),
+  scatter: () =>
+    import('../pages/x/charts/scatter/demos/scatter-basic-demo').then((m) => m.ScatterBasicDemo),
+  sparkline: () =>
+    import('../pages/x/charts/sparkline/demos/sparkline-basic-demo').then(
+      (m) => m.SparklineBasicDemo,
+    ),
+  gauge: () =>
+    import('../pages/x/charts/gauge/demos/gauge-basic-demo').then((m) => m.GaugeBasicDemo),
+  radar: () =>
+    import('../pages/x/charts/radar/demos/radar-multi-demo').then((m) => m.RadarMultiDemo),
   masonry: () =>
     import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
       (m) => m.MasonryBasicDemo,

@@ -189,9 +189,16 @@ describe('ng-add', () => {
   });
 
   it('installs the MUI X packages that exist, and rejects the others for now', async () => {
-    const tree = await runner.runSchematic('ng-add', { packages: ['x-data-grid'] }, base);
+    const tree = await runner.runSchematic(
+      'ng-add',
+      { packages: ['x-data-grid', 'x-charts'] },
+      base,
+    );
     expect(pkg(tree).dependencies['@mui/x-data-grid']).toBe(PEER_VERSIONS['@mui/x-data-grid']);
-    await expect(runner.runSchematic('ng-add', { packages: ['x-charts'] }, base)).rejects.toThrow();
+    expect(pkg(tree).dependencies['@mui/x-charts']).toBe(PEER_VERSIONS['@mui/x-charts']);
+    await expect(
+      runner.runSchematic('ng-add', { packages: ['x-tree-view'] }, base),
+    ).rejects.toThrow();
     const plain = await runner.runSchematic('ng-add', { packages: [] }, await app());
     expect(pkg(plain).dependencies['@mui/x-data-grid']).toBeUndefined();
   });
