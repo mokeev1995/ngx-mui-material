@@ -42,6 +42,22 @@ class TreeHost {
   readonly tree = injectTreeViewApiRef();
 }
 
+@Component({
+  imports: [MuiRichTreeView],
+  template: `
+    <mui-rich-tree-view
+      [items]="items"
+      [isItemEditable]="true"
+      (itemLabelChange)="renamed.push($event)"
+    />
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class EditableHost {
+  readonly items = items;
+  readonly renamed: { itemId: string; label: string }[] = [];
+}
+
 const labels = (el: HTMLElement) =>
   Array.from(el.querySelectorAll('[role="treeitem"]')).map((item) => item.id);
 
@@ -90,5 +106,21 @@ describe('MuiRichTreeView', () => {
     await settle();
     expect(host.expanded()).toEqual(['docs']);
     expect(el.textContent).toContain('CV');
+  });
+
+  it('emits (itemLabelChange) with the item and the new label after editing', async () => {
+    const { host, el } = await renderHost(EditableHost);
+    await settle();
+    const item = el.querySelector<HTMLElement>('[role="treeitem"]')!;
+    item.focus();
+    item.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await settle();
+    const input = el.querySelector<HTMLInputElement>('input')!;
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    setter.call(input, 'Papers');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await settle();
+    expect(host.renamed).toEqual([{ itemId: 'docs', label: 'Papers' }]);
   });
 });
