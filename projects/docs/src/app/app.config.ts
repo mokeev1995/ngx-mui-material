@@ -15,7 +15,11 @@ import { provideNgDocTexts } from '@ng-doc/app/providers/texts';
 import { NG_DOC_TEXTS_RU } from '@ng-doc/app/texts/ru';
 import { NG_DOC_ROUTING, provideNgDocContext } from '@ng-doc/generated';
 import { stemmer as russianStemmer } from '@orama/stemmers/russian';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { ruRU } from '@mui/x-date-pickers/locales';
+import 'dayjs/locale/ru';
 import { provideMui, withMuiFormErrors, withMuiTheme, withStyledEngine } from 'ngx-mui-material';
+import { withDatePickers } from 'ngx-mui-material/x-date-pickers';
 import { routes } from './app.routes';
 import { demoErrorMessages, demoShowErrorsWhen } from './forms-demo-config';
 import { DOCS_LOCALE } from './i18n/i18n';
@@ -44,6 +48,14 @@ export const appConfig: ApplicationConfig = {
     provideMui(
       withStyledEngine({ injectFirst: true }),
       withMuiTheme(() => inject(ColorScheme).muiTheme()),
+      withDatePickers({
+        dateAdapter: AdapterDayjs,
+        adapterLocale: DOCS_LOCALE,
+        localeText:
+          DOCS_LOCALE === 'ru'
+            ? ruRU.components.MuiLocalizationProvider.defaultProps.localeText
+            : undefined,
+      }),
       withMuiFormErrors({
         messages: demoErrorMessages,
         // A function that reads a signal: the Forms guide switches it.

@@ -1,5 +1,6 @@
 import { PLATFORM_ID, type OutputRef, type Signal, type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import type { MuiFeature } from 'ngx-mui-material';
 import { renderWrapper, type RenderWrapperOptions } from './render';
 
 /** Configuration of {@link describeWrapperContract}. */
@@ -25,6 +26,8 @@ export interface WrapperContract<T> {
   readonly outputs?: Readonly<Record<string, (root: HTMLElement) => void>>;
   /** Text content to project (for wrappers with `children`). */
   readonly content?: string;
+  /** Features of `provideMui()` the component needs, such as `withDatePickers()`. */
+  readonly features?: readonly MuiFeature[];
   /** Skip the native `click` check (components without a clickable root). */
   readonly noClick?: boolean;
 }
@@ -51,7 +54,11 @@ function rootOf(host: HTMLElement, selector: string): HTMLElement {
  * unmounts; the server platform does not fail.
  */
 export function describeWrapperContract<T>(contract: WrapperContract<T>): void {
-  const base: RenderWrapperOptions = { inputs: contract.required, content: contract.content };
+  const base: RenderWrapperOptions = {
+    inputs: contract.required,
+    content: contract.content,
+    features: contract.features,
+  };
 
   describe(`${contract.wrapper.name} contract`, () => {
     afterEach(() => TestBed.resetTestingModule());

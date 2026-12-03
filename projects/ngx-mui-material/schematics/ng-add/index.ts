@@ -21,6 +21,13 @@ const RUNTIME_PEERS = [
   '@emotion/styled',
   '@emotion/cache',
 ] as const;
+/** The adapter class (import path of `@mui/x-date-pickers`) and the library of each date option. */
+const DATE_ADAPTERS = {
+  dayjs: { adapter: 'AdapterDayjs', library: 'dayjs' },
+  'date-fns': { adapter: 'AdapterDateFns', library: 'date-fns' },
+  luxon: { adapter: 'AdapterLuxon', library: 'luxon' },
+  moment: { adapter: 'AdapterMoment', library: 'moment' },
+} as const;
 const FONT_WEIGHTS = [300, 400, 500, 700] as const;
 const GOOGLE_FONTS_LINKS = `    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,6 +103,12 @@ function dependencies(options: Schema): Rule {
     add('@fontsource/roboto', EXTRA_VERSIONS['@fontsource/roboto']);
   if (options.icons) add('@mui/icons-material', PEER_VERSIONS['@mui/material']);
   for (const name of options.packages) add(`@mui/${name}`, PEER_VERSIONS[`@mui/${name}`]);
+  if (options.packages.includes('x-date-pickers')) {
+    const library = DATE_ADAPTERS[options.dateAdapter].library;
+    add(library, EXTRA_VERSIONS[library]);
+    if (library === 'luxon')
+      add('@types/luxon', EXTRA_VERSIONS['@types/luxon'], DependencyType.Dev);
+  }
   add('@types/react', EXTRA_VERSIONS['@types/react'], DependencyType.Dev);
   add('@types/react-dom', EXTRA_VERSIONS['@types/react-dom'], DependencyType.Dev);
   return chain(rules);
@@ -132,6 +145,12 @@ function provider(options: Schema, target: Target): Rule {
         const features = [`${mui('withMuiTheme')}(${external('muiTheme', './mui-theme')})`];
         if (options.cssBaseline) features.push(`${mui('withCssBaseline')}()`);
         if (options.formErrors) features.push(`${mui('withMuiFormErrors')}()`);
+        if (options.packages.includes('x-date-pickers')) {
+          const { adapter } = DATE_ADAPTERS[options.dateAdapter];
+          const adapterClass = external(adapter, `@mui/x-date-pickers/${adapter}`);
+          const withPickers = external('withDatePickers', `${LIBRARY}/x-date-pickers`);
+          features.push(`${withPickers}({ dateAdapter: ${adapterClass} })`);
+        }
         const call = `${mui('provideMui')}(${features.join(', ')})`;
         if (!options.strictMode) return code`${call}`;
         return code`${call}, ${external('provideReactInterop', 'ngx-react-interop')}(${external('withStrictMode', 'ngx-react-interop')}())`;

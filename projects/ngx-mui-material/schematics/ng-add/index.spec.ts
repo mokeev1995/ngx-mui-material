@@ -196,6 +196,50 @@ describe('ng-add', () => {
     expect(pkg(plain).dependencies['@mui/x-data-grid']).toBeUndefined();
   });
 
+  describe('x-date-pickers', () => {
+    it('installs the package and the chosen date library, and adds withDatePickers', async () => {
+      const tree = await runner.runSchematic(
+        'ng-add',
+        { packages: ['x-date-pickers'], dateAdapter: 'date-fns' },
+        await app(),
+      );
+      expect(pkg(tree).dependencies['@mui/x-date-pickers']).toBe(
+        PEER_VERSIONS['@mui/x-date-pickers'],
+      );
+      expect(pkg(tree).dependencies['date-fns']).toBeDefined();
+      expect(pkg(tree).dependencies['dayjs']).toBeUndefined();
+      const config = read(tree, '/projects/demo/src/app/app.config.ts');
+      expect(config).toContain('withDatePickers({ dateAdapter: AdapterDateFns })');
+      expect(config).toContain("from 'ngx-mui-material/x-date-pickers'");
+      expect(config).toContain("from '@mui/x-date-pickers/AdapterDateFns'");
+    });
+
+    it('uses dayjs by default and installs luxon types for luxon', async () => {
+      const dayjs = await runner.runSchematic(
+        'ng-add',
+        { packages: ['x-date-pickers'] },
+        await app(),
+      );
+      expect(pkg(dayjs).dependencies['dayjs']).toBeDefined();
+      expect(read(dayjs, '/projects/demo/src/app/app.config.ts')).toContain(
+        'withDatePickers({ dateAdapter: AdapterDayjs })',
+      );
+      const luxon = await runner.runSchematic(
+        'ng-add',
+        { packages: ['x-date-pickers'], dateAdapter: 'luxon' },
+        await app(),
+      );
+      expect(pkg(luxon).dependencies['luxon']).toBeDefined();
+      expect(pkg(luxon).devDependencies['@types/luxon']).toBeDefined();
+    });
+
+    it('adds nothing without the package', async () => {
+      const tree = await runner.runSchematic('ng-add', { dateAdapter: 'luxon' }, await app());
+      expect(pkg(tree).dependencies['luxon']).toBeUndefined();
+      expect(read(tree, '/projects/demo/src/app/app.config.ts')).not.toContain('withDatePickers');
+    });
+  });
+
   it('is idempotent', async () => {
     const first = await runner.runSchematic('ng-add', { font: 'google-fonts' }, await app());
     const config = read(first, '/projects/demo/src/app/app.config.ts');

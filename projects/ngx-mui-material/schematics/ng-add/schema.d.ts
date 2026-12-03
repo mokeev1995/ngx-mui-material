@@ -7,5 +7,6 @@ export interface Schema {
   font: 'fontsource' | 'google-fonts' | 'none';
   icons: boolean;
   formErrors: boolean;
+  dateAdapter: 'dayjs' | 'date-fns' | 'luxon' | 'moment';
   strictMode: boolean;
 }

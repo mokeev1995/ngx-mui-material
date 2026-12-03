@@ -8,6 +8,7 @@ import {
   type EnvironmentProviders,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import type { MuiFeature } from 'ngx-mui-material';
 import { provideMuiTesting } from 'ngx-mui-material/testing';
 import { settle } from './act';
 
@@ -19,6 +20,8 @@ export interface RenderWrapperOptions {
   readonly content?: string;
   /** Extra providers (after `provideMuiTesting()`). */
   readonly providers?: readonly (Provider | EnvironmentProviders)[];
+  /** Features of `provideMui()` for the test, such as `withDatePickers()`. */
+  readonly features?: readonly MuiFeature[];
 }
 
 /** A wrapper created by {@link renderWrapper}. */
@@ -42,7 +45,10 @@ export async function renderWrapper<T>(
   options: RenderWrapperOptions = {},
 ): Promise<RenderedWrapper<T>> {
   TestBed.configureTestingModule({
-    providers: [provideMuiTesting(), ...((options.providers ?? []) as Provider[])],
+    providers: [
+      provideMuiTesting(...(options.features ?? [])),
+      ...((options.providers ?? []) as Provider[]),
+    ],
   });
   const appRef = TestBed.inject(ApplicationRef);
   const ref = createComponent(type, {
@@ -78,9 +84,10 @@ export async function renderWrapper<T>(
 export async function renderHost<T>(
   type: Type<T>,
   providers: readonly (Provider | EnvironmentProviders)[] = [],
+  features: readonly MuiFeature[] = [],
 ) {
   TestBed.configureTestingModule({
-    providers: [provideMuiTesting(), ...(providers as Provider[])],
+    providers: [provideMuiTesting(...features), ...(providers as Provider[])],
   });
   const fixture = TestBed.createComponent(type);
   await settle(4);

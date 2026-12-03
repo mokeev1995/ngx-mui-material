@@ -21,6 +21,11 @@ export const EXTRA_VERSIONS = {
   '@types/react': '^19.0.0',
   '@types/react-dom': '^19.0.0',
   '@fontsource/roboto': '^5.0.0',
+  dayjs: '^1.11.0',
+  'date-fns': '^4.0.0',
+  luxon: '^3.0.0',
+  '@types/luxon': '^3.0.0',
+  moment: '^2.30.0',
 } as const;
 
 /** Minimum Angular major version. */

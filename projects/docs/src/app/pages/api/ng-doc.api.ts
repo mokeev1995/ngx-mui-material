@@ -40,6 +40,11 @@ const api: NgDocApi = {
       route: 'x-data-grid',
       include: 'projects/ngx-mui-material/x-data-grid/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/x-date-pickers',
+      route: 'x-date-pickers',
+      include: 'projects/ngx-mui-material/x-date-pickers/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

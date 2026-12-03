@@ -34,7 +34,7 @@
 | 19   | Lab                                                    | ✅     | `ba33702`    | `docs(repo): record stage 19 review`               | [stage-19](reviews/stage-19.md) |
 | 20   | Data Grid — ядро                                       | ✅     | `1988710`    | `docs(repo): record stage 20 review`               | [stage-20](reviews/stage-20.md) |
 | 21   | Data Grid — страницы функций                           | ✅     | `87d80b0`    | `docs(repo): record stage 21 review`               | [stage-21](reviews/stage-21.md) |
-| 22   | Pickers — даты                                         | ⬜     |              |                                                    |                                 |
+| 22   | Pickers — даты                                         | 🔄     |              |                                                    |                                 |
 | 23   | Pickers — время, дата-время, гайды                     | ⬜     |              |                                                    |                                 |
 | 24   | Страница Forms и полная демо-форма                     | ⬜     |              |                                                    |                                 |
 | 25   | Charts — типы графиков                                 | ⬜     |              |                                                    |                                 |
@@ -557,17 +557,17 @@
 
 | Экспорт                 | Страница                  | Селектор                    | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
 | ----------------------- | ------------------------- | --------------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
-| withDatePickers()       | `date-pickers-quickstart` | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiLocalizationProvider | `date-pickers-quickstart` | `mui-localization-provider` | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDatePicker           | `date-components`         | `mui-date-picker`           | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDesktopDatePicker    | `date-components`         | `mui-desktop-date-picker`   | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiMobileDatePicker     | `date-components`         | `mui-mobile-date-picker`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiStaticDatePicker     | `date-components`         | `mui-static-date-picker`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDateCalendar         | `date-components`         | `mui-date-calendar`         | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiMonthCalendar        | `date-components`         | `mui-month-calendar`        | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiYearCalendar         | `date-components`         | `mui-year-calendar`         | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiPickersDay           | `date-components`         | `mui-pickers-day`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖         | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDateField            | `date-fields`             | `mui-date-field`            | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| withDatePickers()       | `date-pickers-quickstart` | ➖                          | ➖       | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
+| MuiLocalizationProvider | `date-pickers-quickstart` | `mui-localization-provider` | context  | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
+| MuiDatePicker           | `date-components`         | `mui-date-picker`           | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiDesktopDatePicker    | `date-components`         | `mui-desktop-date-picker`   | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiMobileDatePicker     | `date-components`         | `mui-mobile-date-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiStaticDatePicker     | `date-components`         | `mui-static-date-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiDateCalendar         | `date-components`         | `mui-date-calendar`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiMonthCalendar        | `date-components`         | `mui-month-calendar`        | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiYearCalendar         | `date-components`         | `mui-year-calendar`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiPickerDay            | `date-components`         | `mui-picker-day`            | ➖       | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiDateField            | `date-fields`             | `mui-date-field`            | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 3/3   | ✅      | ✅ done |
 
 ### Этап 23 — Date and Time Pickers — время и дата-время (`ngx-mui-material/x-date-pickers`)
 
@@ -689,8 +689,8 @@
 
 ### Date and Time Pickers (этапы 22–23)
 
-- [ ] Overview · Quickstart · Base concepts
-- [ ] Date components · Time components · Date Time components · Field components
+- [x] Overview · Quickstart (этап 22) · Base concepts
+- [x] Date components · Time components · Date Time components · Field components
 - [ ] Плашки Pro: Date Range · Time Range · Date Time Range
 - [ ] Validation · Components lifecycle · Shortcuts · Accessibility
 - [ ] Localization: Translated components · Date format and localization · UTC and timezones · Calendar systems

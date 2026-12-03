@@ -109,6 +109,18 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/x/data-grid/data-grid-toolbar/demos/data-grid-toolbar-basic-demo').then(
       (m) => m.DataGridToolbarBasicDemo,
     ),
+  'date-pickers-quickstart': () =>
+    import('../pages/x/date-pickers/date-pickers-quickstart/demos/date-pickers-quickstart-basic-demo').then(
+      (m) => m.DatePickersQuickstartBasicDemo,
+    ),
+  'date-components': () =>
+    import('../pages/x/date-pickers/date-components/demos/date-components-static-demo').then(
+      (m) => m.DateComponentsStaticDemo,
+    ),
+  'date-fields': () =>
+    import('../pages/x/date-pickers/date-fields/demos/date-fields-basic-demo').then(
+      (m) => m.DateFieldsBasicDemo,
+    ),
   masonry: () =>
     import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
       (m) => m.MasonryBasicDemo,

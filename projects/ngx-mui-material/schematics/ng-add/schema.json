@@ -13,7 +13,7 @@
     "packages": {
       "type": "array",
       "description": "MUI X packages to install (the others follow with their stages).",
-      "items": { "type": "string", "enum": ["x-data-grid"] },
+      "items": { "type": "string", "enum": ["x-data-grid", "x-date-pickers"] },
       "uniqueItems": true,
       "default": []
     },
@@ -64,6 +64,12 @@
       "description": "Add withMuiFormErrors() with the default English messages.",
       "default": true,
       "x-prompt": "Add default form error messages (withMuiFormErrors)?"
+    },
+    "dateAdapter": {
+      "type": "string",
+      "description": "The date library of the pickers (used with the x-date-pickers package).",
+      "enum": ["dayjs", "date-fns", "luxon", "moment"],
+      "default": "dayjs"
     },
     "strictMode": {
       "type": "boolean",

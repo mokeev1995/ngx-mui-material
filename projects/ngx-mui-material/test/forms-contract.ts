@@ -1,6 +1,7 @@
 import type { Type, WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { FormControl } from '@angular/forms';
+import type { MuiFeature } from 'ngx-mui-material';
 import { flush, settle } from './act';
 import { renderHost } from './render';
 
@@ -24,6 +25,8 @@ export interface FormControlContract<V> {
   /** Name in the test titles. */
   readonly name: string;
   readonly hosts: FormControlHosts<V>;
+  /** Features of `provideMui()` the control needs, such as `withDatePickers()`. */
+  readonly features?: readonly MuiFeature[];
   /** Two non-empty values: the first is the initial one of every host. */
   readonly values: readonly [V, V];
   /** The value that fails the required validator. */
@@ -40,8 +43,8 @@ export interface FormControlContract<V> {
   hasError?(el: HTMLElement): boolean;
 }
 
-async function render<T>(type: Type<T>) {
-  const rendered = await renderHost(type);
+async function render<T>(type: Type<T>, features: readonly MuiFeature[] = []) {
+  const rendered = await renderHost(type, [], features);
   await settle();
   return rendered;
 }
@@ -58,7 +61,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
     afterEach(() => TestBed.resetTestingModule());
 
     it('[(value)] without a form', async () => {
-      const { host, el } = await render(contract.hosts.plain);
+      const { host, el } = await render(contract.hosts.plain, contract.features);
       expect(contract.read(el)).toEqual(initial);
       await contract.write(el, next);
       await flush();
@@ -66,7 +69,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
     });
 
     it('Reactive Forms: value both ways, disable, reset', async () => {
-      const { host, el } = await render(contract.hosts.reactive);
+      const { host, el } = await render(contract.hosts.reactive, contract.features);
       expect(contract.read(el)).toEqual(initial);
 
       await contract.write(el, next);
@@ -89,7 +92,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
     });
 
     it('Reactive Forms: touched on blur', async () => {
-      const { host, el } = await render(contract.hosts.reactive);
+      const { host, el } = await render(contract.hosts.reactive, contract.features);
       await contract.blur(el);
       await flush();
       expect(host.control.touched).toBe(true);
@@ -98,7 +101,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
     const hasError = contract.hasError;
     if (hasError) {
       it('Reactive Forms: error shown once touched', async () => {
-        const { host, el } = await render(contract.hosts.reactive);
+        const { host, el } = await render(contract.hosts.reactive, contract.features);
         host.control.setValue(contract.empty);
         await flush();
         expect(hasError(el)).toBe(false);
@@ -110,7 +113,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
       });
 
       it('Signal Forms: error shown once touched', async () => {
-        const { host, el } = await render(contract.hosts.signalForms);
+        const { host, el } = await render(contract.hosts.signalForms, contract.features);
         host.model.set({ field: contract.empty });
         await flush();
         expect(hasError(el)).toBe(false);
@@ -123,7 +126,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
     }
 
     it('template-driven forms: ngModel both ways', async () => {
-      const { host, el } = await render(contract.hosts.ngModel);
+      const { host, el } = await render(contract.hosts.ngModel, contract.features);
       expect(contract.read(el)).toEqual(initial);
       await contract.write(el, next);
       await flush();
@@ -131,7 +134,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
     });
 
     it('Signal Forms: value both ways', async () => {
-      const { host, el } = await render(contract.hosts.signalForms);
+      const { host, el } = await render(contract.hosts.signalForms, contract.features);
       expect(contract.read(el)).toEqual(initial);
 
       await contract.write(el, next);
@@ -144,7 +147,7 @@ export function describeFormControlContract<V>(contract: FormControlContract<V>)
     });
 
     it('stops following the form control after destroy', async () => {
-      const { host, fixture } = await render(contract.hosts.reactive);
+      const { host, fixture } = await render(contract.hosts.reactive, contract.features);
       fixture.destroy();
       expect(() => host.control.setValue(next)).not.toThrow();
     });
