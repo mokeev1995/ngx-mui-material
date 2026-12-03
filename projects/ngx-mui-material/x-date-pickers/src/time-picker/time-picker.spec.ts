@@ -120,6 +120,28 @@ class Behaviors {
   readonly closed = signal(false);
 }
 
+@Component({
+  imports: [MuiTimePicker, ReactiveFormsModule],
+  template: `<mui-time-picker [minTime]="min" [formControl]="control" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ReactiveLimit {
+  readonly min = dayjs('2026-03-04T09:00');
+  readonly control = new FormControl<Value>(dayjs('2026-03-04T10:00'));
+}
+
+describe('MuiTimePicker validation as a form error', () => {
+  it('puts the picker error on the Reactive Forms control and clears it', async () => {
+    const { el, host } = await renderHost(ReactiveLimit, [], features);
+    type(el, '07:00 AM');
+    await flush();
+    expect(host.control.errors).toHaveProperty('minTime');
+    type(el, '11:00 AM');
+    await flush();
+    expect(host.control.errors).toBeNull();
+  });
+});
+
 describe('MuiTimePicker', () => {
   it('reports a validation error through (errored)', async () => {
     const { el, host } = await renderHost(Behaviors, [], features);
