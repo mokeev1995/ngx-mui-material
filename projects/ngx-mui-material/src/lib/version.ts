@@ -7,7 +7,7 @@ import { Version } from '@angular/core';
  * @example
  * ```ts
  * import { VERSION } from 'ngx-mui-material';
- * console.log(VERSION.full); // '0.1.0-alpha.5'
+ * console.log(VERSION.full); // '0.1.0-alpha.6'
  * ```
  */
-export const VERSION = new Version('0.1.0-alpha.5');
+export const VERSION = new Version('0.1.0-alpha.6');
