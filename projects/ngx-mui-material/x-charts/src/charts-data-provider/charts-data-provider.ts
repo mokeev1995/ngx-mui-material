@@ -5,7 +5,9 @@ import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `ChartsDataProvider`.
+ * MUI `ChartsDataProvider`: Holds the chart data for the parts placed in it (HTML legend, wrapper, surface).
+ *
+ * @see https://mui.com/x/react-charts/composition/
  *
  * @muiExclude apiRef — ref: use the bridge ref or a dedicated helper
  * @muiExclude id — DOM attribute: MUI_DOM_ATTRIBUTES

@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `PiePlot`.
+ * MUI `PiePlot`: Draws pie arcs.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-pie-plot',

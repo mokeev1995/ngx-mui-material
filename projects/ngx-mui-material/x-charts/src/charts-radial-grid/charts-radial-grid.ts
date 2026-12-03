@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsRadialGrid`.
+ * MUI `ChartsRadialGrid`: The grid of spokes and circles.
+ *
+ * @see https://mui.com/x/react-charts/radial-axes/
  */
 @Component({
   selector: 'mui-charts-radial-grid',

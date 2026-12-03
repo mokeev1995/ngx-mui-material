@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { settle } from '../../../test/act';
 import { renderHost } from '../../../test/render';
 import { MuiBarPlot } from '../bar-plot/bar-plot';
+import { MuiChartsTooltip } from '../charts-tooltip/charts-tooltip';
 import { MuiChartsLegend } from '../charts-legend/charts-legend';
 import { MuiChartsSurface } from '../charts-surface/charts-surface';
 import { MuiChartsWrapper } from '../charts-wrapper/charts-wrapper';
@@ -56,5 +57,24 @@ describe('MuiChartsDataProvider', () => {
     fixture.detectChanges();
     await settle();
     expect(el.querySelector('.MuiChartsLegend-root')?.textContent).toContain('Costs');
+  });
+
+  it('lets a tooltip sit in the provider without a surface around it', async () => {
+    @Component({
+      imports: [MuiChartsDataProvider, MuiChartsTooltip],
+      template: `<mui-charts-data-provider
+        [series]="series"
+        [xAxis]="xAxis"
+        [width]="300"
+        [height]="200"
+        ><mui-charts-tooltip
+      /></mui-charts-data-provider>`,
+      changeDetection: ChangeDetectionStrategy.OnPush,
+    })
+    class TooltipOnly {
+      readonly series = [{ type: 'bar' as const, data: [1, 2, 3] }];
+      readonly xAxis = [{ scaleType: 'band' as const, data: ['A', 'B', 'C'] }];
+    }
+    await expect(renderHost(TooltipOnly)).resolves.toBeDefined();
   });
 });

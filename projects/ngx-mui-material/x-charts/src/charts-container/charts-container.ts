@@ -21,7 +21,17 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsContainer`.
+ * MUI `ChartsContainer`: A data provider and a surface in one: it draws the plots and axes placed in it, in template order.
+ *
+ * @see https://mui.com/x/react-charts/composition/
+ *
+ * @example
+ * ```html
+ * <mui-charts-container [series]="series" [xAxis]="xAxis" [height]="260">
+ *   <mui-bar-plot />
+ *   <mui-charts-x-axis axisId="x" />
+ * </mui-charts-container>
+ * ```
  *
  * @muiExclude apiRef — ref: use the bridge ref or a dedicated helper
  * @muiExclude id — DOM attribute: MUI_DOM_ATTRIBUTES

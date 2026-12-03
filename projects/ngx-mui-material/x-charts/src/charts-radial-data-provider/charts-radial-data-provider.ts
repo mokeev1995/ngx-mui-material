@@ -15,7 +15,9 @@ import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `ChartsRadialDataProvider`.
+ * MUI `ChartsRadialDataProvider`: Holds the data of radial axes for the surface placed in it.
+ *
+ * @see https://mui.com/x/react-charts/radial-axes/
  *
  * @muiExclude apiRef — ref: use the bridge ref or a dedicated helper
  * @muiExclude id — DOM attribute: MUI_DOM_ATTRIBUTES

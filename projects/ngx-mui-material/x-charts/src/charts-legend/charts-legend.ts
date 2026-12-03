@@ -8,7 +8,9 @@ import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `ChartsLegend`.
+ * MUI `ChartsLegend`: The HTML legend; place it in `mui-charts-data-provider`, usually inside `mui-charts-wrapper`.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  *
  * @muiExclude tabIndex — DOM attribute: MUI_DOM_ATTRIBUTES
  */

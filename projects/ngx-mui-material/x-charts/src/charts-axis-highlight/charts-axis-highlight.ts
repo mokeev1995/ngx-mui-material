@@ -11,7 +11,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsAxisHighlight`.
+ * MUI `ChartsAxisHighlight`: Marks the axis value under the pointer.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-charts-axis-highlight',

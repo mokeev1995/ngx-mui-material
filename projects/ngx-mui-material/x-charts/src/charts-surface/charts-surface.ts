@@ -13,7 +13,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsSurface`.
+ * MUI `ChartsSurface`: The SVG of a composed chart; it draws the plots and axes placed in it, in template order.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  *
  * @muiExclude title — DOM attribute: MUI_DOM_ATTRIBUTES
  */

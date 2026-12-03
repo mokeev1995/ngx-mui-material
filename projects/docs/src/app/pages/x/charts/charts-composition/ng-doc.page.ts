@@ -1,4 +1,5 @@
 import type { NgDocPage } from '@ng-doc/core';
+import { MuiChartsContainer } from 'ngx-mui-material/x-charts';
 import Category from '../ng-doc.category';
 import { ChartsCompositionContainerDemo } from './demos/charts-composition-container-demo';
 import { ChartsCompositionProviderDemo } from './demos/charts-composition-provider-demo';
@@ -21,6 +22,12 @@ const page: NgDocPage = {
     ChartsCompositionScatterDemo,
     ChartsCompositionPieDemo,
     ChartsCompositionReferenceDemo,
+  },
+  playgrounds: {
+    ChartsContainerPlayground: {
+      target: MuiChartsContainer,
+      template: `<ng-doc-selector [series]="[{ type: 'pie', data: [{ id: 'a', value: 3 }, { id: 'b', value: 5 }] }]" [height]="200" />`,
+    },
   },
 };
 

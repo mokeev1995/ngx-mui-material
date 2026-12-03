@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsGrid`.
+ * MUI `ChartsGrid`: The grid lines.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-charts-grid',

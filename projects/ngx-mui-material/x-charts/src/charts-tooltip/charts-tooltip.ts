@@ -7,7 +7,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsTooltip`.
+ * MUI `ChartsTooltip`: The tooltip.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  *
  * @muiExclude popperRef — ref: use the bridge ref or a dedicated helper
  */

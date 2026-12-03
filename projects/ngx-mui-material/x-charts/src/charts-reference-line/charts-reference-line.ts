@@ -11,7 +11,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsReferenceLine`.
+ * MUI `ChartsReferenceLine`: A line at an x or y value.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-charts-reference-line',

@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `AreaPlot`.
+ * MUI `AreaPlot`: Draws the filled areas under lines.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-area-plot',

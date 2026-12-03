@@ -4,7 +4,9 @@ import { MUI_DOM_ATTRIBUTES } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
 
 /**
- * MUI `ChartsWrapper`.
+ * MUI `ChartsWrapper`: Lays out the HTML around a chart, such as the legend.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-charts-wrapper',

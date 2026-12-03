@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `BarPlot`.
+ * MUI `BarPlot`: Draws the bars of the chart.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-bar-plot',

@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsRotationAxis`.
+ * MUI `ChartsRotationAxis`: The axis around the circle.
+ *
+ * @see https://mui.com/x/react-charts/radial-axes/
  */
 @Component({
   selector: 'mui-charts-rotation-axis',

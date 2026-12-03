@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsRadiusAxis`.
+ * MUI `ChartsRadiusAxis`: The axis along the radius.
+ *
+ * @see https://mui.com/x/react-charts/radial-axes/
  */
 @Component({
   selector: 'mui-charts-radius-axis',

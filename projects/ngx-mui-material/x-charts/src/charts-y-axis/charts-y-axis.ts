@@ -9,7 +9,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsYAxis`.
+ * MUI `ChartsYAxis`: The vertical axis.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-charts-y-axis',

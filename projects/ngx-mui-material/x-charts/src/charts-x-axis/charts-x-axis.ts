@@ -9,7 +9,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsXAxis`.
+ * MUI `ChartsXAxis`: The horizontal axis.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  */
 @Component({
   selector: 'mui-charts-x-axis',

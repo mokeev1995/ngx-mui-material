@@ -8,7 +8,9 @@ import {
 } from '../internal/charts-surface-children';
 
 /**
- * MUI `ChartsClipPath`.
+ * MUI `ChartsClipPath`: A clip path for the drawing area.
+ *
+ * @see https://mui.com/x/react-charts/composition/
  *
  * @muiExclude id — DOM attribute: MUI_DOM_ATTRIBUTES
  */
