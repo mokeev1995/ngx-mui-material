@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  inject,
   input,
   model,
   output,
@@ -11,7 +10,6 @@ import type { FormValueControl, ValidationError } from '@angular/forms/signals';
 import { DateField, type DateFieldProps } from '@mui/x-date-pickers/DateField';
 import {
   MUI_DOM_ATTRIBUTES,
-  MuiDomAttributes,
   MuiFormControlBinding,
   injectMuiFieldState,
   provideMuiValueHost,
@@ -142,7 +140,6 @@ export class MuiDateField implements FormValueControl<DateFieldProps['value']> {
   readonly touch = output();
 
   private readonly field = injectMuiFieldState(this);
-  private readonly attributes = inject(MuiDomAttributes, { self: true });
 
   readonly react = injectReactComponent(DateField, {
     exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors'],

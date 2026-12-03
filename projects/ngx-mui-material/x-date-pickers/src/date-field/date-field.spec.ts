@@ -5,6 +5,7 @@ import dayjs, { type Dayjs } from 'dayjs';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { withDatePickers } from '../with-date-pickers/with-date-pickers';
 import { describeFormControlContract } from '../../../test/forms-contract';
+import { renderWrapper } from '../../../test/render';
 import { describeWrapperContract } from '../../../test/contract';
 import { MuiDateField } from './date-field';
 
@@ -97,4 +98,12 @@ describeFormControlContract<Value>({
   },
   isDisabled: (el) => input(el).disabled,
   hasError: (el) => el.querySelector('.Mui-error') !== null,
+});
+
+describe('MuiDateField', () => {
+  it('passes name to the native input', async () => {
+    const { host, setInput } = await renderWrapper(MuiDateField, { features });
+    await setInput('name', 'birthday');
+    expect(host.querySelector('input')?.getAttribute('name')).toBe('birthday');
+  });
 });
