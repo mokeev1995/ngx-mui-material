@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [0.1.0-alpha.4] - 2026-12-03
+
 ### Added
 
 - Charts in `ngx-mui-material/x-charts` (`@mui/x-charts`, Community): `MuiBarChart`, `MuiLineChart`, `MuiPieChart`, `MuiScatterChart`, `MuiSparkLineChart`, `MuiRadarChart`, `MuiGauge` and `MuiGaugeContainer` with its parts `MuiGaugeReferenceArc`, `MuiGaugeValueArc` and `MuiGaugeValueText` (drawn inside the container's SVG). Data and options are inputs, `[(highlightedItem)]`, `[(highlightedAxis)]`, `[(hiddenItems)]`, `[(tooltipItem)]` and `[(tooltipAxis)]` are two-way, clicks are outputs (`itemClick`, `axisClick`, `markClick`, `lineClick`, `areaClick`). Pages Charts overview, Bar, Line, Pie, Scatter, Sparkline, Gauge, Radar and Pro/Premium (EN/RU).
