@@ -59,4 +59,4 @@ MUI даёт списку `role="tablist"`, а вкладкам `role="tab"` с 
 
 ## API
 
-`MuiTabs`, `MuiTab`, `MuiTabScrollButton`. React API: <https://mui.com/material-ui/api/tabs/>.
+`MuiTabs`, `MuiTab`, `MuiTabScrollButton`, `MuiTabContext`, `MuiTabList`, `MuiTabPanel`. React API: <https://mui.com/material-ui/api/tabs/>.

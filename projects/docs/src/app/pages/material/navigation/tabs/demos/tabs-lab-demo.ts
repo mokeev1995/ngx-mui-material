@@ -4,7 +4,7 @@ import { MuiTabContext, MuiTabList, MuiTabPanel } from 'ngx-mui-material/lab';
 import { t } from '../../../../../i18n/i18n';
 
 @Component({
-  selector: 'docs-lab-tabs-basic-demo',
+  selector: 'docs-tabs-lab-demo',
   imports: [MuiTabContext, MuiTabList, MuiTabPanel, MuiTab],
   template: `
     <mui-tab-context [(value)]="value">
@@ -26,7 +26,7 @@ import { t } from '../../../../../i18n/i18n';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LabTabsBasicDemo {
+export class TabsLabDemo {
   protected readonly t = t;
   protected readonly value = signal('1');
 }

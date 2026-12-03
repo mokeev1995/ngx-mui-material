@@ -4,6 +4,7 @@ import Category from '../ng-doc.category';
 import { TabsBasicDemo } from './demos/tabs-basic-demo';
 import { TabsRouterDemo } from './demos/tabs-router-demo';
 import { TabsColoredDemo } from './demos/tabs-colored-demo';
+import { TabsLabDemo } from './demos/tabs-lab-demo';
 import { TabsIconsDemo } from './demos/tabs-icons-demo';
 import { TabsScrollableDemo } from './demos/tabs-scrollable-demo';
 import { TabsVariantsDemo } from './demos/tabs-variants-demo';
@@ -24,6 +25,7 @@ const page: NgDocPage = {
     TabsScrollableDemo,
     TabsVerticalDemo,
     TabsIconsDemo,
+    TabsLabDemo,
   },
   playgrounds: {
     TabsPlayground: {

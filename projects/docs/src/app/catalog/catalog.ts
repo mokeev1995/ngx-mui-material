@@ -411,9 +411,16 @@ export const CATALOG: readonly CatalogEntry[] = [
     ],
     { status: 'stable' },
   ),
-  material('navigation', 15, 'tabs', 'Tabs', ['MuiTabs', 'MuiTab', 'MuiTabScrollButton'], {
-    status: 'stable',
-  }),
+  material(
+    'navigation',
+    15,
+    'tabs',
+    'Tabs',
+    ['MuiTabs', 'MuiTab', 'MuiTabScrollButton', 'MuiTabContext', 'MuiTabList', 'MuiTabPanel'],
+    {
+      status: 'stable',
+    },
+  ),
   // Layout
   material('layout', 16, 'box', 'Box', ['MuiBox'], { status: 'stable' }),
   material('layout', 16, 'container', 'Container', ['MuiContainer'], { status: 'stable' }),
@@ -479,10 +486,6 @@ export const CATALOG: readonly CatalogEntry[] = [
     ],
     { status: 'experimental' },
   ),
-  material('lab', 19, 'lab-tabs', 'Tabs (Lab)', ['MuiTabContext', 'MuiTabList', 'MuiTabPanel'], {
-    mui: `${MATERIAL}react-tabs/`,
-    status: 'experimental',
-  }),
   // Data Grid
   x(
     'data-grid',

@@ -503,9 +503,9 @@
 | MuiTimelineContent         | `timeline` | `mui-timeline-content`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
 | MuiTimelineDot             | `timeline` | `mui-timeline-dot`              | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
 | MuiTimelineOppositeContent | `timeline` | `mui-timeline-opposite-content` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (timeline) | (page)  | ✅ done |
-| MuiTabContext              | `lab-tabs` | `mui-tab-context`               | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 1/1        | ✅      | ✅ done |
-| MuiTabList                 | `lab-tabs` | `mui-tab-list`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (lab-tabs) | (page)  | ✅ done |
-| MuiTabPanel                | `lab-tabs` | `mui-tab-panel`                 | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (lab-tabs) | (page)  | ✅ done |
+| MuiTabContext              | `tabs`     | `mui-tab-context`               | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)     | (page)  | ✅ done |
+| MuiTabList                 | `tabs`     | `mui-tab-list`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)     | (page)  | ✅ done |
+| MuiTabPanel                | `tabs`     | `mui-tab-panel`                 | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)     | (page)  | ✅ done |
 
 ### Этап 20 — Data Grid — ядро (`ngx-mui-material/x-data-grid`)
 
