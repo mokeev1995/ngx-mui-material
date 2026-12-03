@@ -29,7 +29,7 @@
 | 14   | Material — Navigation I                                | ✅     | `46a11e9`    | `fix(material): address stage 14 review`           | [stage-14](reviews/stage-14.md) |
 | 15   | Material — Navigation II                               | ✅     | `1c1432e`    | `fix(material): address stage 15 review`           | [stage-15](reviews/stage-15.md) |
 | 16   | Material — Layout                                      | ✅     | `9a2a19c`    | `docs(repo): record stage 16 review`               | [stage-16](reviews/stage-16.md) |
-| 17   | Material — Utils                                       | 🔄     |              |                                                    |                                 |
+| 17   | Material — Utils                                       | ✅     | `d1b20e1`    | `docs(repo): record stage 17 review`               | [stage-17](reviews/stage-17.md) |
 | 18   | Angular Router (`/router`)                             | ⬜     |              |                                                    |                                 |
 | 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                    |                                 |
 | 20   | Data Grid — ядро                                       | ⬜     |              |                                                    |                                 |
