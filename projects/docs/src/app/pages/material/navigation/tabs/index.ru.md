@@ -36,6 +36,12 @@
 
 {{ NgDocActions.demo('TabsIconsDemo') }}
 
+## Интеграция с роутером
+
+Вкладки-навигация: каждая вкладка — ссылка, а `value` следует за текущим URL. `muiRouterLink` — в `ngx-mui-material/router`; см. [Ссылки роутера](/integration/router-links).
+
+{{ NgDocActions.demo('TabsRouterDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('TabsPlayground') }}

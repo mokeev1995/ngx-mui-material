@@ -14,6 +14,12 @@ Without `showLabels` only the selected action shows its label.
 
 {{ NgDocActions.demo('BottomNavigationNoLabelsDemo') }}
 
+## Router integration
+
+Each action is a link; `value` of the navigation follows the current URL. See [Router links](/integration/router-links).
+
+{{ NgDocActions.demo('BottomNavigationRouterDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('BottomNavigationPlayground') }}

@@ -26,6 +26,12 @@ MUI документация: <https://mui.com/material-ui/react-breadcrumbs/>.
 
 {{ NgDocActions.demo('BreadcrumbsItemsDemo') }}
 
+## Интеграция с роутером
+
+Элементы `mui-link` тоже принимают `muiRouterLink`: элемент рисует `<a href>` и переходит через роутер. См. [Ссылки роутера](/integration/router-links).
+
+{{ NgDocActions.demo('BreadcrumbsRouterDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('BreadcrumbsPlayground') }}

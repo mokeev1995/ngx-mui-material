@@ -32,6 +32,7 @@
     "@angular/common": ">=22.0.0",
     "@angular/core": ">=22.0.0",
     "@angular/forms": ">=22.0.0",
+    "@angular/router": ">=22.0.0",
     "@base-ui/react": "^1.9.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
@@ -43,6 +44,9 @@
   },
   "peerDependenciesMeta": {
     "@angular/forms": {
+      "optional": true
+    },
+    "@angular/router": {
       "optional": true
     },
     "@base-ui/react": {
@@ -70,6 +74,7 @@
     ".": "./src/public-api.ts",
     "./testing": "./testing/src/public-api.ts",
     "./material": "./material/src/public-api.ts",
-    "./menubar": "./menubar/src/public-api.ts"
+    "./menubar": "./menubar/src/public-api.ts",
+    "./router": "./router/src/public-api.ts"
   }
 }

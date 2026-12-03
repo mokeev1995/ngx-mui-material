@@ -44,6 +44,12 @@ Subheader rows stay at the top of a scrolling list; `disableSticky` turns that o
 
 {{ NgDocActions.demo('ListDividersDemo') }}
 
+## Router integration
+
+A list item button becomes a link; `muiRouterLinkActive="selected"` highlights the one that matches the URL. See [Router links](/integration/router-links).
+
+{{ NgDocActions.demo('ListRouterDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ListPlayground') }}

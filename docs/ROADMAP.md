@@ -30,7 +30,7 @@
 | 15   | Material — Navigation II                               | ✅     | `1c1432e`    | `fix(material): address stage 15 review`           | [stage-15](reviews/stage-15.md) |
 | 16   | Material — Layout                                      | ✅     | `9a2a19c`    | `docs(repo): record stage 16 review`               | [stage-16](reviews/stage-16.md) |
 | 17   | Material — Utils                                       | ✅     | `d1b20e1`    | `docs(repo): record stage 17 review`               | [stage-17](reviews/stage-17.md) |
-| 18   | Angular Router (`/router`)                             | ⬜     |              |                                                    |                                 |
+| 18   | Angular Router (`/router`)                             | 🔄     |              |                                                    |                                 |
 | 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                    |                                 |
 | 20   | Data Grid — ядро                                       | ⬜     |              |                                                    |                                 |
 | 21   | Data Grid — страницы функций                           | ⬜     |              |                                                    |                                 |
@@ -154,9 +154,9 @@
 
 ### Этап 18 — Router
 
-- [ ] `MuiRouterLink` (`muiRouterLink`) + `muiRouterLinkActive`
-- [ ] Поддержка на: button, link, list-item-button, menu-item, tab, bottom-navigation-action, fab, icon-button, card-action-area, pagination-item
-- [ ] Гайд Router links, демо в Breadcrumbs, Tabs, List, BottomNavigation
+- [x] `MuiRouterLink` (`muiRouterLink`) + `muiRouterLinkActive` (`aria-current`, `selected`)
+- [x] Поддержка на: button, link, list-item-button, menu-item, tab, bottom-navigation-action, fab, icon-button, card-action-area, pagination-item (тесты: button, icon-button, fab, link, list-item-button, tab, bottom-navigation-action; остальные — тот же `ButtonBase`)
+- [x] Гайд Router links, демо в Breadcrumbs, Tabs, List, BottomNavigation
 
 ### Этап 24 — Страница Forms
 

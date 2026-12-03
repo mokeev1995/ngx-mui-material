@@ -26,6 +26,12 @@ Links lead up the hierarchy; the last item is plain text for the current page.
 
 {{ NgDocActions.demo('BreadcrumbsItemsDemo') }}
 
+## Router integration
+
+`mui-link` items take `muiRouterLink` as well: the item renders an `<a href>` and navigates through the router. See [Router links](/integration/router-links).
+
+{{ NgDocActions.demo('BreadcrumbsRouterDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('BreadcrumbsPlayground') }}

@@ -36,6 +36,12 @@ Give the icon as `<ng-template #icon>` inside the tab; `iconPosition` is `top`, 
 
 {{ NgDocActions.demo('TabsIconsDemo') }}
 
+## Router integration
+
+Nav tabs: each tab is a link, and `value` follows the current URL. `muiRouterLink` is in `ngx-mui-material/router`; see [Router links](/integration/router-links).
+
+{{ NgDocActions.demo('TabsRouterDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('TabsPlayground') }}

@@ -2,6 +2,7 @@ import type { NgDocPage } from '@ng-doc/core';
 import { MuiBreadcrumbs, MuiLink, MuiTypography } from 'ngx-mui-material/material';
 import Category from '../ng-doc.category';
 import { BreadcrumbsBasicDemo } from './demos/breadcrumbs-basic-demo';
+import { BreadcrumbsRouterDemo } from './demos/breadcrumbs-router-demo';
 import { BreadcrumbsSeparatorDemo } from './demos/breadcrumbs-separator-demo';
 import { BreadcrumbsCollapsedDemo } from './demos/breadcrumbs-collapsed-demo';
 import { BreadcrumbsItemsDemo } from './demos/breadcrumbs-items-demo';
@@ -14,6 +15,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiLink, MuiTypography],
   demos: {
+    BreadcrumbsRouterDemo,
     BreadcrumbsBasicDemo,
     BreadcrumbsSeparatorDemo,
     BreadcrumbsCollapsedDemo,

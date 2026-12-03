@@ -2,6 +2,7 @@ import type { NgDocPage } from '@ng-doc/core';
 import { MuiTab, MuiTabs } from 'ngx-mui-material/material';
 import Category from '../ng-doc.category';
 import { TabsBasicDemo } from './demos/tabs-basic-demo';
+import { TabsRouterDemo } from './demos/tabs-router-demo';
 import { TabsColoredDemo } from './demos/tabs-colored-demo';
 import { TabsIconsDemo } from './demos/tabs-icons-demo';
 import { TabsScrollableDemo } from './demos/tabs-scrollable-demo';
@@ -16,6 +17,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiTab],
   demos: {
+    TabsRouterDemo,
     TabsBasicDemo,
     TabsColoredDemo,
     TabsVariantsDemo,

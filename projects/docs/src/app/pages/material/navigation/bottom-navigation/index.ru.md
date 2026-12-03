@@ -14,6 +14,12 @@ MUI документация: <https://mui.com/material-ui/react-bottom-navigati
 
 {{ NgDocActions.demo('BottomNavigationNoLabelsDemo') }}
 
+## Интеграция с роутером
+
+Каждое действие — ссылка, а `value` навигации следует за текущим URL. См. [Ссылки роутера](/integration/router-links).
+
+{{ NgDocActions.demo('BottomNavigationRouterDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('BottomNavigationPlayground') }}

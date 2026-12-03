@@ -44,6 +44,12 @@
 
 {{ NgDocActions.demo('ListDividersDemo') }}
 
+## Интеграция с роутером
+
+Кнопка элемента списка становится ссылкой; `muiRouterLinkActive="selected"` подсвечивает ту, что совпала с URL. См. [Ссылки роутера](/integration/router-links).
+
+{{ NgDocActions.demo('ListRouterDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('ListPlayground') }}

@@ -2,6 +2,7 @@ import type { NgDocPage } from '@ng-doc/core';
 import { MuiList, MuiListItem, MuiListItemText } from 'ngx-mui-material/material';
 import Category from '../ng-doc.category';
 import { ListBasicDemo } from './demos/list-basic-demo';
+import { ListRouterDemo } from './demos/list-router-demo';
 import { ListNestedDemo } from './demos/list-nested-demo';
 import { ListFolderDemo } from './demos/list-folder-demo';
 import { ListSelectedDemo } from './demos/list-selected-demo';
@@ -17,6 +18,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiListItem, MuiListItemText],
   demos: {
+    ListRouterDemo,
     ListBasicDemo,
     ListNestedDemo,
     ListFolderDemo,
