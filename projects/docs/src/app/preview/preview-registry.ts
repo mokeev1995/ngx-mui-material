@@ -55,6 +55,24 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     ),
   card: () =>
     import('../pages/material/surfaces/card/demos/card-header-demo').then((m) => m.CardHeaderDemo),
+  box: () =>
+    import('../pages/material/layout/box/demos/box-basic-demo').then((m) => m.BoxBasicDemo),
+  container: () =>
+    import('../pages/material/layout/container/demos/container-basic-demo').then(
+      (m) => m.ContainerBasicDemo,
+    ),
+  grid: () =>
+    import('../pages/material/layout/grid/demos/grid-breakpoints-demo').then(
+      (m) => m.GridBreakpointsDemo,
+    ),
+  stack: () =>
+    import('../pages/material/layout/stack/demos/stack-dividers-demo').then(
+      (m) => m.StackDividersDemo,
+    ),
+  'image-list': () =>
+    import('../pages/material/layout/image-list/demos/image-list-title-bar-demo').then(
+      (m) => m.ImageListTitleBarDemo,
+    ),
   paper: () =>
     import('../pages/material/surfaces/paper/demos/paper-basic-demo').then((m) => m.PaperBasicDemo),
   'bottom-navigation': () =>

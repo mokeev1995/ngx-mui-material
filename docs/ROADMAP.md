@@ -28,7 +28,7 @@
 | 13   | Material — Surfaces                                    | ✅     | `e1ea34c`    | `fix(material): address stage 13 review`           | [stage-13](reviews/stage-13.md) |
 | 14   | Material — Navigation I                                | ✅     | `46a11e9`    | `fix(material): address stage 14 review`           | [stage-14](reviews/stage-14.md) |
 | 15   | Material — Navigation II                               | ✅     | `1c1432e`    | `fix(material): address stage 15 review`           | [stage-15](reviews/stage-15.md) |
-| 16   | Material — Layout                                      | ⬜     |              |                                                    |                                 |
+| 16   | Material — Layout                                      | 🔄     | см. git log  |                                                    |                                 |
 | 17   | Material — Utils                                       | ⬜     |              |                                                    |                                 |
 | 18   | Angular Router (`/router`)                             | ⬜     |              |                                                    |                                 |
 | 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                    |                                 |
@@ -447,13 +447,15 @@
 
 | Экспорт             | Страница     | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
 | ------------------- | ------------ | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiBox              | `box`        | `mui-box`                 | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiContainer        | `container`  | `mui-container`           | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiGrid             | `grid`       | `mui-grid`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiStack            | `stack`      | `mui-stack`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiImageList        | `image-list` | `mui-image-list`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiImageListItem    | `image-list` | `mui-image-list-item`     | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiImageListItemBar | `image-list` | `mui-image-list-item-bar` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiBox              | `box`        | `mui-box`                 | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
+| MuiContainer        | `container`  | `mui-container`           | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
+| MuiGrid             | `grid`       | `mui-grid`                | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiStack            | `stack`      | `mui-stack`               | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiImageList        | `image-list` | `mui-image-list`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5   | ✅      | ✅ done |
+| MuiImageListItem    | `image-list` | `mui-image-list-item`     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5   | ✅      | ✅ done |
+| MuiImageListItemBar | `image-list` | `mui-image-list-item-bar` | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5   | ✅      | ✅ done |
+
+- Stack отдаёт содержимое как один проецируемый элемент, поэтому по умолчанию `useFlexGap = true` (margin-отступы MUI не достают до элементов), а проп `divider` исключён (`@muiExclude`): разделитель — `mui-divider` между элементами. `ImageList` собирает `mui-image-list-item` (`ul > li`); директива `muiImageListItemImg` добавляет `<img>` класс `MuiImageListItem-img` (MUI оформляет только прямой React-`img`). Демо не требуют сети: картинки — SVG data URI.
 
 ### Этап 17 — Material — Utils (`ngx-mui-material/material`)
 

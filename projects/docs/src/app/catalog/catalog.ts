@@ -415,15 +415,18 @@ export const CATALOG: readonly CatalogEntry[] = [
     status: 'stable',
   }),
   // Layout
-  material('layout', 16, 'box', 'Box', ['MuiBox']),
-  material('layout', 16, 'container', 'Container', ['MuiContainer']),
-  material('layout', 16, 'grid', 'Grid', ['MuiGrid']),
-  material('layout', 16, 'image-list', 'Image List', [
-    'MuiImageList',
-    'MuiImageListItem',
-    'MuiImageListItemBar',
-  ]),
-  material('layout', 16, 'stack', 'Stack', ['MuiStack']),
+  material('layout', 16, 'box', 'Box', ['MuiBox'], { status: 'stable' }),
+  material('layout', 16, 'container', 'Container', ['MuiContainer'], { status: 'stable' }),
+  material('layout', 16, 'grid', 'Grid', ['MuiGrid'], { status: 'stable' }),
+  material(
+    'layout',
+    16,
+    'image-list',
+    'Image List',
+    ['MuiImageList', 'MuiImageListItem', 'MuiImageListItemBar', 'MuiImageListItemImg'],
+    { status: 'stable' },
+  ),
+  material('layout', 16, 'stack', 'Stack', ['MuiStack'], { status: 'stable' }),
   // Utils
   material('utils', 17, 'click-away-listener', 'Click-Away Listener', ['MuiClickAwayListener']),
   material('utils', 17, 'css-baseline', 'CSS Baseline', [
