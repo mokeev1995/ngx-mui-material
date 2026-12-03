@@ -42,6 +42,17 @@
 
 {{ NgDocActions.demo('TabsRouterDemo') }}
 
+## Экспериментальный API
+
+`mui-tab-context`, `mui-tab-list` и `mui-tab-panel` — экспериментальный API вкладок из `@mui/lab`: контекст хранит выбранное значение, список показывает вкладки, а каждая панель показывает содержимое, когда выбрано её значение. Нужен `@mui/lab`, импорт из `ngx-mui-material/lab`; вкладки — тот же `mui-tab`. `[(value)]` на `mui-tab-context` хранит значение выбранной вкладки; у каждого `mui-tab` и его `mui-tab-panel` одно общее `value`.
+
+{{ NgDocActions.demo('TabsLabDemo') }}
+
+- `mui-tab-list` записывает выбранное значение обратно в контекст. Ещё у него есть выход `(changed)` с новым значением, а входы те же, что у `mui-tabs` (`variant`, `orientation`, `centered`, `scrollButtons`, …), кроме `value`.
+- Список сам рендерит свои `mui-tab` и выдаёт каждому `id` и `aria-controls` его панели (ADR 0004).
+- Панель рендерит содержимое, только пока выбрано её значение; `[keepMounted]="true"` оставляет его в DOM (скрытым).
+- Контекст не показывает своего элемента, а `mui-tab-list` и `mui-tab-panel` требуют его как предка.
+
 ## Песочница
 
 {{ NgDocActions.playground('TabsPlayground') }}
