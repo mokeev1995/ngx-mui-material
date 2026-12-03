@@ -49,7 +49,7 @@ Imports between entry points and from docs use the package name (`ngx-mui-materi
 | Add an entry point                  | `npx ng g ./tools/schematics:entry-point <name> --peer=@mui/<package>` (red until its first wrapper)                            |
 | **All gates**                       | `npm run verify`                                                                                                                |
 
-Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill). **The first version must be published by the user by hand: remind them at the end of every stage until ROADMAP task NPM1 is done.**
+Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm token; see the `release` skill). The first version (`0.1.0-alpha.1`) was published by hand and Trusted Publishing is set up (NPM1 done). **From stage 23 on, every finished stage ends with a new `0.1.0-alpha.N` release** (`release` skill: bump, CHANGELOG, `chore(release)` commit, push, tag `vX.Y.Z-alpha.N`); the user approved this as a standing rule.
 
 `npm run build` also compiles the shipped schematics (`build:schematics`); `npm run test:ng-add` packs the build, runs `ng add` in a fresh `ng new` app, builds it and checks a button in Chromium (needs network; run `npm run build` first). Schematic specs run with `npm run test:tools`.
 
