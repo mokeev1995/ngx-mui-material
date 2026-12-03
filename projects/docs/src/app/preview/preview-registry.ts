@@ -187,4 +187,38 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/inputs/toggle-button/demos/toggle-button-basic-demo').then(
       (m) => m.ToggleButtonBasicDemo,
     ),
+  'click-away-listener': () =>
+    import('../pages/material/utils/click-away-listener/demos/click-away-listener-basic-demo').then(
+      (m) => m.ClickAwayListenerBasicDemo,
+    ),
+  'css-baseline': () =>
+    import('../pages/material/utils/css-baseline/demos/css-baseline-scoped-demo').then(
+      (m) => m.CssBaselineScopedDemo,
+    ),
+  'dark-mode': () =>
+    import('../pages/material/utils/dark-mode/demos/dark-mode-basic-demo').then(
+      (m) => m.DarkModeBasicDemo,
+    ),
+  modal: () =>
+    import('../pages/material/utils/modal/demos/modal-basic-demo').then((m) => m.ModalBasicDemo),
+  'no-ssr': () =>
+    import('../pages/material/utils/no-ssr/demos/no-ssr-basic-demo').then((m) => m.NoSsrBasicDemo),
+  popover: () =>
+    import('../pages/material/utils/popover/demos/popover-hover-demo').then(
+      (m) => m.PopoverHoverDemo,
+    ),
+  popper: () =>
+    import('../pages/material/utils/popper/demos/popper-placement-demo').then(
+      (m) => m.PopperPlacementDemo,
+    ),
+  portal: () =>
+    import('../pages/material/utils/portal/demos/portal-basic-demo').then((m) => m.PortalBasicDemo),
+  transitions: () =>
+    import('../pages/material/utils/transitions/demos/transitions-fade-demo').then(
+      (m) => m.TransitionsFadeDemo,
+    ),
+  'use-media-query': () =>
+    import('../pages/material/utils/use-media-query/demos/use-media-query-basic-demo').then(
+      (m) => m.UseMediaQueryBasicDemo,
+    ),
 };

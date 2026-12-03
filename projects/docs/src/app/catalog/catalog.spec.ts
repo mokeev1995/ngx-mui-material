@@ -31,8 +31,8 @@ describe('catalog', () => {
   });
 
   it('shows the planned placeholder until a page exists', () => {
-    const list = CATALOG.find((entry) => entry.id === 'click-away-listener') as CatalogEntry;
+    const list = CATALOG.find((entry) => entry.id === 'masonry') as CatalogEntry;
     expect(previewOf(list)).toBe('planned');
-    expect(previewOf({ ...list, status: 'stable' })).toBe('click-away-listener');
+    expect(previewOf({ ...list, status: 'stable' })).toBe('masonry');
   });
 });

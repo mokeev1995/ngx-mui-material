@@ -12,6 +12,11 @@ import { CacheProvider } from '@emotion/react';
 import CssBaseline, { type CssBaselineProps } from '@mui/material/CssBaseline';
 import { ThemeProvider, type Theme } from '@mui/material/styles';
 import { reactProvider } from 'ngx-react-interop';
+import {
+  ColorSchemeBridge,
+  MUI_COLOR_SCHEME,
+  createColorSchemeState,
+} from '../theme/inject-color-scheme';
 import { MUI_THEME } from '../theme/mui-theme-token';
 import { MUI_FEATURE_ORDER, ɵmuiFeature, type MuiFeature } from './mui-feature';
 
@@ -33,8 +38,12 @@ export function withMuiTheme(theme: Theme | (() => Theme)): MuiFeature {
   return ɵmuiFeature(
     'theme',
     MUI_FEATURE_ORDER.theme,
-    [reactProvider(ThemeProvider, () => ({ theme: inject(MUI_THEME)() }))],
     [
+      reactProvider(ThemeProvider, () => ({ theme: inject(MUI_THEME)() })),
+      reactProvider(ColorSchemeBridge, () => ({ state: inject(MUI_COLOR_SCHEME) })),
+    ],
+    [
+      { provide: MUI_COLOR_SCHEME, useFactory: createColorSchemeState },
       {
         provide: MUI_THEME,
         useFactory: () => {

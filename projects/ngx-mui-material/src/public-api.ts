@@ -14,6 +14,11 @@ export {
 export type { MuiFeature } from './lib/providers/mui-feature';
 export { injectMuiTheme } from './lib/theme/inject-mui-theme';
 export { muiMediaQuery } from './lib/theme/mui-media-query';
+export {
+  injectColorScheme,
+  type MuiColorMode,
+  type MuiColorScheme,
+} from './lib/theme/inject-color-scheme';
 
 // Props and DOM attributes
 export { MuiProps } from './lib/attributes/mui-props';

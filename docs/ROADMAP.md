@@ -29,7 +29,7 @@
 | 14   | Material — Navigation I                                | ✅     | `46a11e9`    | `fix(material): address stage 14 review`           | [stage-14](reviews/stage-14.md) |
 | 15   | Material — Navigation II                               | ✅     | `1c1432e`    | `fix(material): address stage 15 review`           | [stage-15](reviews/stage-15.md) |
 | 16   | Material — Layout                                      | ✅     | `9a2a19c`    | `docs(repo): record stage 16 review`               | [stage-16](reviews/stage-16.md) |
-| 17   | Material — Utils                                       | ⬜     |              |                                                    |                                 |
+| 17   | Material — Utils                                       | 🔄     |              |                                                    |                                 |
 | 18   | Angular Router (`/router`)                             | ⬜     |              |                                                    |                                 |
 | 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                    |                                 |
 | 20   | Data Grid — ядро                                       | ⬜     |              |                                                    |                                 |
@@ -462,22 +462,33 @@
 
 | Экспорт              | Страница              | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
 | -------------------- | --------------------- | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiClickAwayListener | `click-away-listener` | `mui-click-away-listener` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCssBaseline       | `css-baseline`        | `mui-css-baseline`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiScopedCssBaseline | `css-baseline`        | `mui-scoped-css-baseline` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiGlobalStyles      | `css-baseline`        | `mui-global-styles`       | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiModal             | `modal`               | `mui-modal`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiNoSsr             | `no-ssr`              | `mui-no-ssr`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiPopover           | `popover`             | `mui-popover`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiPopper            | `popper`              | `mui-popper`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiPortal            | `portal`              | `mui-portal`              | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiCollapse          | `transitions`         | `mui-collapse`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiFade              | `transitions`         | `mui-fade`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiGrow              | `transitions`         | `mui-grow`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiSlide             | `transitions`         | `mui-slide`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiZoom              | `transitions`         | `mui-zoom`                | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| muiMediaQuery()      | `use-media-query`     | ➖                        | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| injectColorScheme()  | `dark-mode`           | ➖                        | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiClickAwayListener | `click-away-listener` | `mui-click-away-listener` | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/3   | ✅      | ✅ done |
+| MuiCssBaseline       | `css-baseline`        | `mui-css-baseline`        | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/3   | ✅      | ✅ done |
+| MuiScopedCssBaseline | `css-baseline`        | `mui-scoped-css-baseline` | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/3   | ✅      | ✅ done |
+| MuiGlobalStyles      | `css-baseline`        | `mui-global-styles`       | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/3   | ✅      | ✅ done |
+| MuiModal             | `modal`               | `mui-modal`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/4   | ✅      | ✅ done |
+| MuiNoSsr             | `no-ssr`              | `mui-no-ssr`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
+| MuiPopover           | `popover`             | `mui-popover`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/6   | ✅      | ✅ done |
+| MuiPopper            | `popper`              | `mui-popper`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4   | ✅      | ✅ done |
+| MuiPortal            | `portal`              | `mui-portal`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 1/1   | ✅      | ✅ done |
+| MuiCollapse          | `transitions`         | `mui-collapse`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/9   | ✅      | ✅ done |
+| MuiFade              | `transitions`         | `mui-fade`                | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/9   | ✅      | ✅ done |
+| MuiGrow              | `transitions`         | `mui-grow`                | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/9   | ✅      | ✅ done |
+| MuiSlide             | `transitions`         | `mui-slide`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/9   | ✅      | ✅ done |
+| MuiZoom              | `transitions`         | `mui-zoom`                | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/9   | ✅      | ✅ done |
+| muiMediaQuery()      | `use-media-query`     | ➖                        | —        | ✅   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
+| injectColorScheme()  | `dark-mode`           | ➖                        | —        | ✅   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | 1/1   | ✅      | ✅ done |
+
+Задачи этапа 17:
+
+- [x] 14 обёрток: `ClickAwayListener`, `CssBaseline`, `ScopedCssBaseline`, `GlobalStyles`, `Modal`, `NoSsr`, `Popover`, `Popper`, `Portal`, `Collapse`, `Fade`, `Grow`, `Slide`, `Zoom`
+- [x] Переходы `Fade`/`Grow`/`Slide`/`Zoom` стилизуют блочный `<span>` вокруг содержимого (`display: contents` без бокса анимацию не показывает); `Collapse` имеет свой элемент
+- [x] `Modal`: обёртка содержимого — блок (`display: block !important` через `sx`), иначе фокус не попадает в окно; браузерный спек (фокус, Escape)
+- [x] `Popper`: проп `transition` исключён (нужны дети-функция); внутри — `mui-fade`/`mui-grow` с `keepMounted`
+- [x] `injectColorScheme()` (D7): мост `useColorScheme` в `withMuiTheme()` → сигналы `mode`, `systemMode`, `colorScheme`, метод `setMode`
+- [x] `muiMediaQuery()` — страница `use-media-query`
+- [x] Документация: категория Utils, 10 страниц EN/RU, 22 демо, превью; `anchorEl` берётся из `button.react.ref()`
+- [ ] Отложено: Popover — Mouse over через `onMouseEnter` на `mui-typography`; Modal — Transitions (`closeAfterTransition` + `Fade` в `slots.backdrop`), Keep mounted; ClickAwayListener — Portal; Popper — Scroll playground, Virtual element; Transitions — Container и Slide-from-container, Transitions + `FormControlLabel` collapse of children
 
 ### Этап 19 — Lab (требует подтверждения) (`ngx-mui-material/lab`)
 

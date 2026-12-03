@@ -428,28 +428,37 @@ export const CATALOG: readonly CatalogEntry[] = [
   ),
   material('layout', 16, 'stack', 'Stack', ['MuiStack'], { status: 'stable' }),
   // Utils
-  material('utils', 17, 'click-away-listener', 'Click-Away Listener', ['MuiClickAwayListener']),
-  material('utils', 17, 'css-baseline', 'CSS Baseline', [
-    'MuiCssBaseline',
-    'MuiScopedCssBaseline',
-    'MuiGlobalStyles',
-  ]),
+  material('utils', 17, 'click-away-listener', 'Click-Away Listener', ['MuiClickAwayListener'], {
+    status: 'stable',
+  }),
+  material(
+    'utils',
+    17,
+    'css-baseline',
+    'CSS Baseline',
+    ['MuiCssBaseline', 'MuiScopedCssBaseline', 'MuiGlobalStyles'],
+    { status: 'stable' },
+  ),
   material('utils', 17, 'dark-mode', 'Dark mode', ['injectColorScheme'], {
     mui: `${MATERIAL}customization/dark-mode/`,
+    status: 'stable',
   }),
-  material('utils', 17, 'modal', 'Modal', ['MuiModal']),
-  material('utils', 17, 'no-ssr', 'No SSR', ['MuiNoSsr']),
-  material('utils', 17, 'popover', 'Popover', ['MuiPopover']),
-  material('utils', 17, 'popper', 'Popper', ['MuiPopper']),
-  material('utils', 17, 'portal', 'Portal', ['MuiPortal']),
-  material('utils', 17, 'transitions', 'Transitions', [
-    'MuiCollapse',
-    'MuiFade',
-    'MuiGrow',
-    'MuiSlide',
-    'MuiZoom',
-  ]),
-  material('utils', 17, 'use-media-query', 'Media queries', ['muiMediaQuery']),
+  material('utils', 17, 'modal', 'Modal', ['MuiModal'], { status: 'stable' }),
+  material('utils', 17, 'no-ssr', 'No SSR', ['MuiNoSsr'], { status: 'stable' }),
+  material('utils', 17, 'popover', 'Popover', ['MuiPopover'], { status: 'stable' }),
+  material('utils', 17, 'popper', 'Popper', ['MuiPopper'], { status: 'stable' }),
+  material('utils', 17, 'portal', 'Portal', ['MuiPortal'], { status: 'stable' }),
+  material(
+    'utils',
+    17,
+    'transitions',
+    'Transitions',
+    ['MuiCollapse', 'MuiFade', 'MuiGrow', 'MuiSlide', 'MuiZoom'],
+    { status: 'stable' },
+  ),
+  material('utils', 17, 'use-media-query', 'Media queries', ['muiMediaQuery'], {
+    status: 'stable',
+  }),
   // Lab
   material('lab', 19, 'masonry', 'Masonry', ['MuiMasonry']),
   material('lab', 19, 'timeline', 'Timeline', [
