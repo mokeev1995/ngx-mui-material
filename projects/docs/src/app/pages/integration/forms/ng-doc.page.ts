@@ -7,6 +7,8 @@ import { FormsTemplateDrivenDemo } from './demos/forms-template-driven-demo';
 import { FormsMessagesDemo } from './demos/forms-messages-demo';
 import { FormsShowWhenDemo } from './demos/forms-show-when-demo';
 import { FormsDisabledReadonlyDemo } from './demos/forms-disabled-readonly-demo';
+import { FormsRegistrationDemo } from './demos/forms-registration-demo';
+import { FormsCustomControlDemo } from './demos/forms-custom-control-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -23,6 +25,8 @@ const page: NgDocPage = {
     FormsMessagesDemo,
     FormsShowWhenDemo,
     FormsDisabledReadonlyDemo,
+    FormsRegistrationDemo,
+    FormsCustomControlDemo,
   },
 };
 

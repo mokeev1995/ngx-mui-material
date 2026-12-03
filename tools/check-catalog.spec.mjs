@@ -125,4 +125,26 @@ describe('checkCatalog', () => {
       'pages/guide: missing index.ru.md',
     ]);
   });
+
+  it('requires every form control in each implementation of the Forms demo', () => {
+    const catalog = CATALOG.map((item) => ({
+      ...item,
+      exports:
+        item.id === 'toggle-button'
+          ? ['MuiToggleButtonGroup']
+          : item.id === 'text-field'
+            ? ['MuiTextField', 'MuiInput']
+            : item.exports,
+    }));
+    const roadmap = ROADMAP;
+    const demo = (source) => ({ 'signal.ts': source, 'reactive.ts': source });
+    const run = (formsDemo) => check({ catalog, roadmap, pageDirs: [DIR], formsDemo });
+    expect(run(demo('MuiToggleButtonGroup MuiTextField'))).toEqual([]);
+    expect(run(demo('MuiTextField'))).toEqual([
+      'toggle-button: no export of it in the Forms demo signal.ts',
+      'toggle-button: no export of it in the Forms demo reactive.ts',
+    ]);
+    // Without the demo sources the check is off.
+    expect(run(undefined)).toEqual([]);
+  });
 });

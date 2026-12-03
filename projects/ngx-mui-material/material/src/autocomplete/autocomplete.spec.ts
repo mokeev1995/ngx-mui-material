@@ -186,6 +186,15 @@ describe('MuiAutocomplete', () => {
     expect(host.value()).toEqual(['Alpha', 'Beta']);
   });
 
+  it('treats an empty value of a multiple autocomplete as no chips (ngModel starts with null)', async () => {
+    const { el, host } = await renderHost(Multiple);
+    await flush();
+    host.value.set(null as unknown as string[]);
+    await flush();
+    expect(el.querySelectorAll('.MuiChip-label')).toHaveLength(0);
+    expect(input(el)).not.toBeNull();
+  });
+
   it('emits inputChange with the text and the reason while typing', async () => {
     const { el, host } = await renderHost(Multiple);
     await flush();

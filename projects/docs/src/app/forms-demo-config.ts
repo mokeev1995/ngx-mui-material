@@ -20,4 +20,21 @@ export const demoErrorMessages: Readonly<Record<string, MuiErrorMessage>> = {
       ru: `Введите минимум ${String(error['requiredLength'])} символов`,
     }),
   taken: t({ en: 'This email is already taken', ru: 'Эта почта уже занята' }),
+  requiredTrue: t({ en: 'You need to accept', ru: 'Нужно согласиться' }),
+  weakPassword: t({
+    en: 'At least 8 characters with a letter and a digit',
+    ru: 'Минимум 8 символов, буква и цифра',
+  }),
+  mismatch: t({ en: 'The passwords differ', ru: 'Пароли не совпадают' }),
+  adult: t({ en: 'You must be 18 or older', ru: 'Нужно быть старше 18 лет' }),
+  atLeastOne: t({ en: 'Choose at least one', ru: 'Выберите хотя бы один' }),
+  workingHours: t({
+    en: 'Pick a future time between 09:00 and 18:00',
+    ru: 'Выберите будущее время с 09:00 до 18:00',
+  }),
+  phone: t({ en: 'Enter a phone number', ru: 'Введите номер телефона' }),
+  pattern: t({ en: 'Enter a phone number', ru: 'Введите номер телефона' }),
+  server: (error) => String(error['message']),
+  min: t({ en: 'Too small', ru: 'Слишком мало' }),
+  max: t({ en: 'Too large', ru: 'Слишком много' }),
 };

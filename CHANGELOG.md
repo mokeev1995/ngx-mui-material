@@ -4,6 +4,15 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- Forms guide: scenarios 8–14 (asynchronous validation, fields that depend on each other, dynamic fields, server errors, submit states, focus on the first invalid field, your own control) and the "Event registration" form with every control of the library, built three times: Signal Forms, Reactive Forms and template-driven, with a control panel (implementation, `variant`, `size`, when errors show, what the fake server answers). EN/RU, with end-to-end tests of all three versions.
+- `check:catalog` fails when a form control is missing from one of the three versions of the registration form.
+
+### Fixed
+
+- `mui-autocomplete` with `multiple` no longer throws when the form gives it `null` (`ngModel` starts with `null`); it shows no chips.
+
 ## [0.1.0-alpha.2] - 2026-12-03
 
 ### Added

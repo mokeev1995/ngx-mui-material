@@ -36,7 +36,7 @@
 | 21   | Data Grid — страницы функций                           | ✅     | `87d80b0`    | `docs(repo): record stage 21 review`               | [stage-21](reviews/stage-21.md) |
 | 22   | Pickers — даты                                         | ✅     | `4b83d84`    | `fix(date-pickers): address stage 22 review`       | [stage-22](reviews/stage-22.md) |
 | 23   | Pickers — время, дата-время, гайды                     | ✅     | `59826a5`    | `fix(date-pickers): address stage 23 review`       | [stage-23](reviews/stage-23.md) |
-| 24   | Страница Forms и полная демо-форма                     | ⬜     |              |                                                    |                                 |
+| 24   | Страница Forms и полная демо-форма                     | 🟡     |              |                                                    |                                 |
 | 25   | Charts — типы графиков                                 | ⬜     |              |                                                    |                                 |
 | 26   | Charts — композиция и функции                          | ⬜     |              |                                                    |                                 |
 | 27   | Tree View                                              | ⬜     |              |                                                    |                                 |
@@ -161,14 +161,14 @@
 
 ### Этап 24 — Страница Forms
 
-- [ ] 24.1 `FakeRegistrationApi` + тесты
-- [ ] 24.2 `registration-fields.ts`: опции, сообщения EN/RU, валидаторы + тесты
-- [ ] 24.3 Три реализации (Signal / Reactive / template-driven) + панель управления
-- [ ] 24.4 Сценарии 1–14
-- [ ] 24.5 Сводка ошибок, `focusFirstInvalid`
-- [ ] 24.6 EN/RU, превью, запись каталога `forms`
-- [ ] 24.7 `forms.e2e.ts`
-- [ ] 24.8 Проверка «каждый контрол в главном демо» в `check:catalog`
+- [x] 24.1 `FakeRegistrationApi` + тесты
+- [x] 24.2 `registration-fields.ts`: опции, сообщения EN/RU, валидаторы + тесты
+- [x] 24.3 Три реализации (Signal / Reactive / template-driven) + панель управления
+- [x] 24.4 Сценарии 1–14 (8–13 — текст с кодом, живое демо — главная форма; 14 — Transfer List)
+- [x] 24.5 Сводка ошибок, `focusFirstInvalid`
+- [x] 24.6 EN/RU; без превью и записи каталога: Forms — гайд, а не компонент (каталог описывает компоненты)
+- [x] 24.7 `forms.e2e.ts`
+- [x] 24.8 Проверка «каждый контрол в главном демо» в `check:catalog`
 
 ### Этап 30 — Сквозное качество
 
@@ -187,15 +187,15 @@
 
 ### Этап 5 — Material — Inputs: кнопки (`ngx-mui-material/material`)
 
-| Экспорт              | Страница                 | Селектор                  | Children          | Spec | Wrapper | Props | Контрол    | В Forms      | EN  | RU  | Demos           | Preview | Статус  |
-| -------------------- | ------------------------ | ------------------------- | ----------------- | ---- | ------- | ----- | ---------- | ------------ | --- | --- | --------------- | ------- | ------- |
-| MuiButton            | `button`                 | `mui-button`              | —                 | ✅   | ✅      | ✅    | ➖         | ➖           | ✅  | ✅  | 13/15           | ✅      | ✅ done |
-| MuiIconButton        | `button`                 | `mui-icon-button`         | —                 | ✅   | ✅      | ✅    | ➖         | ➖           | ✅  | ✅  | (button)        | ✅      | ✅ done |
-| MuiButtonBase        | `button`                 | `mui-button-base`         | —                 | ✅   | ✅      | ✅    | ➖         | ➖           | ✅  | ✅  | (button)        | ✅      | ✅ done |
-| MuiButtonGroup       | `button-group`           | `mui-button-group`        | context + позиция | ✅   | ✅      | ✅    | ➖         | ➖           | ✅  | ✅  | 6/7             | ✅      | ✅ done |
-| MuiFab               | `floating-action-button` | `mui-fab`                 | —                 | ✅   | ✅      | ✅    | ➖         | ➖           | ✅  | ✅  | 2/3             | ✅      | ✅ done |
-| MuiToggleButton      | `toggle-button`          | `mui-toggle-button`       | —                 | ✅   | ✅      | ✅    | ➖         | ➖           | ✅  | ✅  | (toggle-button) | ✅      | ✅ done |
-| MuiToggleButtonGroup | `toggle-button`          | `mui-toggle-button-group` | context + позиция | ✅   | ✅      | ✅    | `value` ✅ | ⬜ (этап 24) | ✅  | ✅  | 8/8             | ✅      | ✅ done |
+| Экспорт              | Страница                 | Селектор                  | Children          | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos           | Preview | Статус  |
+| -------------------- | ------------------------ | ------------------------- | ----------------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | --------------- | ------- | ------- |
+| MuiButton            | `button`                 | `mui-button`              | —                 | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 13/15           | ✅      | ✅ done |
+| MuiIconButton        | `button`                 | `mui-icon-button`         | —                 | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (button)        | ✅      | ✅ done |
+| MuiButtonBase        | `button`                 | `mui-button-base`         | —                 | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (button)        | ✅      | ✅ done |
+| MuiButtonGroup       | `button-group`           | `mui-button-group`        | context + позиция | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 6/7             | ✅      | ✅ done |
+| MuiFab               | `floating-action-button` | `mui-fab`                 | —                 | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 2/3             | ✅      | ✅ done |
+| MuiToggleButton      | `toggle-button`          | `mui-toggle-button`       | —                 | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (toggle-button) | ✅      | ✅ done |
+| MuiToggleButtonGroup | `toggle-button`          | `mui-toggle-button-group` | context + позиция | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 8/8             | ✅      | ✅ done |
 
 Задачи этапа 5:
 
@@ -233,7 +233,7 @@
 - [x] Гайд Forms v1: разделы 1–7 (`[(value)]`, Signal Forms, Reactive, template-driven, сообщения, `showWhen`, disabled/readonly) с живыми демо, EN/RU; docs-приложение подключает `withMuiFormErrors`
 - [ ] Отложено: тексты библиотеки (`aria-label` индикатора `pending`) — локализация, этап 28
 - [ ] Отложено: `select`-режим TextField (демо «Select») — этап 9 (`mui-menu-item`)
-- [ ] Отложено: добавить TextField/Input* в главное демо Forms (этап 24)
+- [x] TextField/Input* в главном демо Forms (этап 24)
 
 ### Этап 8 — Material — Inputs: выбор (`ngx-mui-material/material`)
 
@@ -257,7 +257,7 @@
 - [x] `disabled` формы доходит до радио группы (`RadioGroup` в MUI не имеет `disabled`): React-контекст в `internal/toggle-input.ts` (D22)
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для 5 страниц
 - [ ] Отложено: Checkbox/Switch — разделы Customization и значки (`icon`/`checkedIcon`, этап 10 с `mui-icon`); Slider — «Slider with input field», «Minimum distance», «Non-linear scale»; Rating — «Radio group» (свой `IconContainer`)
-- [ ] Отложено: добавить контролы в главное демо Forms (этап 24)
+- [x] Контролы в главном демо Forms (этап 24)
 
 ### Этап 9 — Material — Inputs: Select и Autocomplete (`ngx-mui-material/material`)
 
@@ -283,7 +283,7 @@
 - [ ] Отложено: Select — Grouping (`ListSubheader`) и Customization (этапы 11, 13); Autocomplete — Fixed options, Checkboxes, Search as you type с подсветкой, Virtualization, Country select, Custom filter, Hint
 - [ ] Отложено: Transfer List — после `List` (этап 11)
 - [ ] Отложено: текст выбранного пункта читается один раз после первого рендера в браузере: динамический текст — через `renderValue`, а при SSR поле Select до гидратации показывает пустой текст (ревью этапа 9, №2)
-- [ ] Отложено: добавить контролы в главное демо Forms (этап 24)
+- [x] Контролы в главном демо Forms (этап 24)
 
 ### Этап 10 — Material — Data display I (`ngx-mui-material/material`)
 
@@ -661,13 +661,13 @@
 
 ### Integration → Forms (этапы 7 → 24)
 
-- [ ] Гайд v1 (разделы 1–7, этап 7)
-- [ ] 1 Значение без форм · 2 Signal Forms · 3 Reactive Forms · 4 Template-driven
-- [ ] 5 Сообщения об ошибках · 6 Когда показывать ошибки · 7 disabled/readonly
-- [ ] 8 Асинхронная валидация · 9 Кросс-полевая · 10 Динамические поля
-- [ ] 11 Серверные ошибки · 12 Состояния отправки · 13 Фокус на невалидное · 14 Свой контрол (Transfer List)
-- [ ] Главное демо «Event registration»: Signal Forms · Reactive Forms · template-driven
-- [ ] Результаты: success · server validation error · network error · пустой submit
+- [x] Гайд v1 (разделы 1–7, этап 7)
+- [x] 1 Значение без форм · 2 Signal Forms · 3 Reactive Forms · 4 Template-driven
+- [x] 5 Сообщения об ошибках · 6 Когда показывать ошибки · 7 disabled/readonly
+- [x] 8 Асинхронная валидация · 9 Кросс-полевая · 10 Динамические поля
+- [x] 11 Серверные ошибки · 12 Состояния отправки · 13 Фокус на невалидное · 14 Свой контрол (Transfer List)
+- [x] Главное демо «Event registration»: Signal Forms · Reactive Forms · template-driven
+- [x] Результаты: success · server validation error · network error · пустой submit
 
 ### Data Grid (этапы 20–21)
 
@@ -771,6 +771,7 @@
 | D24 | 2026-12-03 | Имена toolbar-компонентов Data Grid                                                                                                                                    | `MuiGridToolbar`, `MuiGridToolbarButton`, `MuiGridColumnsPanelTrigger`, … (`mui-grid-*`), а не `MuiToolbar`: `mui-toolbar` уже есть в `material`, и приложение с обоими entry points получило бы два компонента с одним селектором. Слоты таблицы (`toolbar`, оверлеи, `footer`) задаются шаблоном `muiGridSlot`; `id`/`title`/`aria-describedby` идут в `slotProps.root` (корень таблицы их игнорирует), `aria-label` — обычным prop-ом                                                                                                                   |
 | D25 | 2026-12-03 | Страницы функций Data Grid                                                                                                                                             | Одна страница на раздел навигации MUI X (16 страниц), а не на каждый подраздел (около 40 отдельных страниц): подразделы — заголовки внутри страницы, демо — на каждую Community-функцию, Pro/Premium — одна общая страница с плашками. Страницы — гайды (не в каталоге), их проверяет e2e «page … renders»                                                                                                                                                                                                                                                 |
 | D26 | 2026-12-03 | Ошибка пикера — ошибка формы                                                                                                                                           | `onError` MUI (`minDate`, `invalidDate` …) попадает в форму через `injectMuiParseErrors()`: для Reactive Forms и `ngModel` `MuiFormControlBinding` добавляет валидатор по сигналу, для Signal Forms — приватный хук `ɵFORM_CONTROL_INTEGRATION` Angular (тот же, что у `transformedValue`). Публичного API для «ошибки разбора» у контрола с CVA нет; хук проверен тестами, при смене Angular его надо проверить заново                                                                                                                                    |
+| D27 | 2026-12-03 | Главная форма Forms                                                                                                                                                    | Три реализации одной формы делят `RegistrationBase`, поля и тексты; в Signal Forms `showWhen: 'submitted'` равен `touched` (форма не знает, что её отправили), поэтому в e2e переключатель проверяется через `dirty`. Известные пробелы: `MuiSlider` в Signal Forms типизирован как `number` (в демо `$any` для диапазона); Select `multiple` без чипов                                                                                                                                                                                                    |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## После 1.0 — Pro/Premium

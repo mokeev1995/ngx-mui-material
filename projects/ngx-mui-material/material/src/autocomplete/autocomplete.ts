@@ -258,6 +258,8 @@ export class MuiAutocomplete implements FormValueControl<unknown> {
       };
       return {
         id,
+        // MUI throws when `multiple` has a non-array value; `ngModel` starts with `null`.
+        ...(this.multiple() && !Array.isArray(this.value()) ? { value: [] } : {}),
         disabled: this.field.disabled(),
         readOnly: this.readOnly() || this.field.readonly() || undefined,
         renderInput:

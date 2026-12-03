@@ -8,10 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOG, routeOf } from '../projects/docs/src/app/catalog/catalog.ts';
 
-/** Stage 24 turns this on: every form control must appear in the Forms page demo. */
-export const FORMS_DEMO_CHECK = false;
-
 const PAGES = 'projects/docs/src/app/pages';
+const FORMS_DEMO = 'projects/docs/src/app/pages/integration/forms/registration';
 const PREVIEWS = 'projects/docs/public/previews';
 
 /**
@@ -74,10 +72,19 @@ export function roadmapRows(roadmap) {
  *   publicApi: string,
  *   previewRegistry: string,
  *   pageDirs: readonly string[],
+ *   formsDemo?: Readonly<Record<string, string>>,
  * }} input
  * @returns {string[]} the problems found
  */
-export function checkCatalog({ catalog, roadmap, exists, publicApi, previewRegistry, pageDirs }) {
+export function checkCatalog({
+  catalog,
+  roadmap,
+  exists,
+  publicApi,
+  previewRegistry,
+  pageDirs,
+  formsDemo,
+}) {
   const problems = [];
   const rows = roadmapRows(roadmap);
   const ids = new Set(catalog.map((entry) => entry.id));
@@ -128,6 +135,16 @@ export function checkCatalog({ catalog, roadmap, exists, publicApi, previewRegis
     }
   }
 
+  // Every form control is in each implementation of the registration demo (Forms page).
+  for (const entry of catalog) {
+    if (!entry.formControl || entry.exports.length === 0) continue;
+    for (const [file, source] of Object.entries(formsDemo ?? {})) {
+      if (!entry.exports.some((name) => new RegExp(`\\b${name}\\b`).test(source))) {
+        problems.push(`${entry.id}: no export of it in the Forms demo ${file}`);
+      }
+    }
+  }
+
   for (const dir of pageDirs) {
     for (const file of ['index.md', 'index.ru.md']) {
       if (!exists(`${dir}/${file}`)) problems.push(`${dir}: missing ${file}`);
@@ -150,11 +167,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     pageDirs: globSync(`${PAGES}/**/ng-doc.page.ts`, { cwd: root }).map((file) =>
       path.dirname(file),
     ),
+    formsDemo: Object.fromEntries(
+      globSync(`${FORMS_DEMO}/registration-*/registration-*.ts`, { cwd: root })
+        .filter((file) => /(signal-forms|reactive-forms|template-driven)\.ts$/.test(file))
+        .map((file) => [path.basename(file), read(file)]),
+    ),
   });
-  console.log(
-    `check:catalog: ${CATALOG.length} entries, ${problems.length} problem(s).` +
-      (FORMS_DEMO_CHECK ? '' : ' (Forms demo check: off until stage 24)'),
-  );
+  console.log(`check:catalog: ${CATALOG.length} entries, ${problems.length} problem(s).`);
   for (const problem of problems) console.error(`  ${problem}`);
   process.exit(problems.length > 0 ? 1 : 0);
 }
