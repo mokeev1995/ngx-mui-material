@@ -31,7 +31,7 @@
 | 16   | Material — Layout                                      | ✅     | `9a2a19c`    | `docs(repo): record stage 16 review`               | [stage-16](reviews/stage-16.md) |
 | 17   | Material — Utils                                       | ✅     | `d1b20e1`    | `docs(repo): record stage 17 review`               | [stage-17](reviews/stage-17.md) |
 | 18   | Angular Router (`/router`)                             | ✅     | `6a66ab4`    | `fix(router): address stage 18 review`             | [stage-18](reviews/stage-18.md) |
-| 19   | Lab                                                    | 🔄     |              |                                                    |                                 |
+| 19   | Lab                                                    | ✅     | `ba33702`    | `docs(repo): record stage 19 review`               | [stage-19](reviews/stage-19.md) |
 | 20   | Data Grid — ядро                                       | ⬜     |              |                                                    |                                 |
 | 21   | Data Grid — страницы функций                           | ⬜     |              |                                                    |                                 |
 | 22   | Pickers — даты                                         | ⬜     |              |                                                    |                                 |
