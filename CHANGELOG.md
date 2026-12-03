@@ -4,6 +4,11 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- Time and date-time components in `ngx-mui-material/x-date-pickers`: `MuiTimePicker`, `MuiDesktopTimePicker`, `MuiMobileTimePicker`, `MuiStaticTimePicker`, `MuiTimeClock`, `MuiDigitalClock`, `MuiMultiSectionDigitalClock`, `MuiDateTimePicker`, `MuiDesktopDateTimePicker`, `MuiMobileDateTimePicker`, `MuiStaticDateTimePicker`, `MuiTimeField` and `MuiDateTimeField` (all form controls, like the date components). Pages Time Picker and Date Time Picker, `MuiTimeField` and `MuiDateTimeField` on the fields page, and guides on picker validation, localization and customization (EN/RU).
+- `injectMuiParseErrors(errors)`: a control reports the errors it finds in its own input as errors of the form control (Reactive Forms, `ngModel` and Signal Forms). The pickers and fields use it: the reason `(errored)` reports (`minDate`, `maxDate`, `invalidDate`, `minTime` …) is now also a key of `control.errors` / an error `kind` of the Signal Forms field. English default messages for these keys in `withMuiFormErrors`.
+
 ## [0.1.0-alpha.1] - 2026-12-03
 
 First public pre-release: the API may still change before 1.0.

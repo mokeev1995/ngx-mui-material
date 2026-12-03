@@ -15,6 +15,7 @@ import {
   provideMuiValueHost,
 } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
+import { injectPickerValidation } from '../internal/picker-validation';
 
 /**
  * MUI `DateField`.
@@ -140,15 +141,19 @@ export class MuiDateField implements FormValueControl<DateFieldProps['value']> {
   readonly touch = output();
 
   private readonly field = injectMuiFieldState(this);
+  private readonly validation = injectPickerValidation();
 
   readonly react = injectReactComponent(DateField, {
     exclude: ['touched', 'dirty', 'invalid', 'pending', 'readonly', 'errors'],
     outputs: {
       valueChange: 'onChange',
-      errored: 'onError',
       touch: 'onBlur',
     },
     props: () => ({
+      onError: (error) => {
+        this.validation.report(error);
+        this.errored.emit(error);
+      },
       disabled: this.field.disabled(),
       required: this.field.required() || undefined,
       error: this.field.error() || undefined,

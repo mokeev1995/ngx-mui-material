@@ -45,6 +45,7 @@ export {
   type MuiFieldHost,
   type MuiFieldState,
 } from './lib/forms/field-state';
+export { injectMuiParseErrors, type MuiParseError } from './lib/forms/parse-errors';
 
 // Internal: shared by the entry points of this package. Not part of the supported API.
 export { MUI_FEATURE_ORDER as ɵMUI_FEATURE_ORDER, ɵmuiFeature } from './lib/providers/mui-feature';

@@ -3,9 +3,11 @@ import {
   Directive,
   Injector,
   computed,
+  effect,
   inject,
   isSignal,
   signal,
+  untracked,
   type ModelSignal,
   type Signal,
 } from '@angular/core';
@@ -18,7 +20,9 @@ import {
   Validators,
   type ControlValueAccessor,
   type ValidationErrors,
+  type ValidatorFn,
 } from '@angular/forms';
+import type { MuiParseError } from './parse-errors';
 import { MUI_VALUE_HOST, type MuiValueHost } from './value-host';
 
 /** State of the Reactive / template-driven control bound to the element. */
@@ -71,6 +75,11 @@ export class MuiFormControlBinding implements ControlValueAccessor {
   private connection: Subscription | undefined;
   private valueSubscribed = false;
   private touchSubscribed = false;
+  private parseErrors: Signal<readonly MuiParseError[]> | undefined;
+  private readonly parseValidator: ValidatorFn = () => {
+    const errors = untracked(() => this.parseErrors?.() ?? []);
+    return errors.length ? Object.fromEntries(errors.map((error) => [error.kind, error])) : null;
+  };
   private onChange: (value: unknown) => void = () => undefined;
   private onTouched: () => void = () => undefined;
 
@@ -105,6 +114,29 @@ export class MuiFormControlBinding implements ControlValueAccessor {
       submit?.unsubscribe();
       this.connection?.unsubscribe();
     });
+  }
+
+  /**
+   * Makes the errors of `errors` errors of the bound Reactive / template-driven control, next to
+   * its validators. Does nothing for `[formField]`.
+   *
+   * @returns whether such a control is bound.
+   * @internal
+   */
+  setParseErrors(errors: Signal<readonly MuiParseError[]>): boolean {
+    if (!this.ownControl()) return false;
+    this.parseErrors = errors;
+    effect(
+      () => {
+        errors();
+        const control = this.connected;
+        if (!control) return;
+        untracked(() => control.updateValueAndValidity({ emitEvent: false }));
+        this.refresh();
+      },
+      { injector: this.injector },
+    );
+    return true;
   }
 
   /** @internal ControlValueAccessor */
@@ -181,7 +213,9 @@ export class MuiFormControlBinding implements ControlValueAccessor {
     const control = this.ownControl()?.control ?? null;
     if (control !== this.connected) {
       this.connection?.unsubscribe();
+      this.connected?.removeValidators(this.parseValidator);
       this.connected = control;
+      if (this.parseErrors) control?.addValidators(this.parseValidator);
       this.connection = control?.events.subscribe(() => this.refresh());
     }
     this.refresh();

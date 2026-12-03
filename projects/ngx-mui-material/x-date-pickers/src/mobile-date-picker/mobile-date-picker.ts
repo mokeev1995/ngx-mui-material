@@ -18,6 +18,7 @@ import {
   provideMuiValueHost,
 } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
+import { injectPickerValidation } from '../internal/picker-validation';
 import { mergeTextFieldSlot } from '../internal/text-field-slot';
 
 /**
@@ -156,6 +157,7 @@ export class MuiMobileDatePicker implements FormValueControl<MobileDatePickerPro
   readonly touch = output();
 
   private readonly field = injectMuiFieldState(this);
+  private readonly validation = injectPickerValidation();
   private readonly attributes = inject(MuiDomAttributes, { self: true });
 
   readonly react = injectReactComponent(MobileDatePicker, {
@@ -163,11 +165,14 @@ export class MuiMobileDatePicker implements FormValueControl<MobileDatePickerPro
     outputs: {
       valueChange: 'onChange',
       cancelled: 'onCancel',
-      errored: 'onError',
       opened: 'onOpen',
     },
     props: () => ({
       name: this.name() || undefined,
+      onError: (error) => {
+        this.validation.report(error);
+        this.errored.emit(error);
+      },
       disabled: this.field.disabled(),
       readOnly: this.readOnly() || this.field.readonly() || undefined,
       onClose: () => {

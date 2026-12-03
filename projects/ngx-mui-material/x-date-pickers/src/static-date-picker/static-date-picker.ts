@@ -18,6 +18,7 @@ import {
   provideMuiValueHost,
 } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
+import { injectPickerValidation } from '../internal/picker-validation';
 
 /**
  * MUI `StaticDatePicker`.
@@ -136,6 +137,7 @@ export class MuiStaticDatePicker implements FormValueControl<StaticDatePickerPro
   readonly touch = output();
 
   private readonly field = injectMuiFieldState(this);
+  private readonly validation = injectPickerValidation();
   private readonly attributes = inject(MuiDomAttributes, { self: true });
 
   readonly react = injectReactComponent(StaticDatePicker, {
@@ -144,7 +146,6 @@ export class MuiStaticDatePicker implements FormValueControl<StaticDatePickerPro
       valueChange: 'onChange',
       cancelled: 'onCancel',
       closed: 'onClose',
-      errored: 'onError',
     },
     props: () => {
       const slotProps = this.slotProps();
@@ -152,6 +153,10 @@ export class MuiStaticDatePicker implements FormValueControl<StaticDatePickerPro
         Object.entries(this.attributes.attributes()).filter(([, value]) => value !== undefined),
       );
       return {
+        onError: (error) => {
+          this.validation.report(error);
+          this.errored.emit(error);
+        },
         disabled: this.field.disabled(),
         readOnly: this.readOnly() || this.field.readonly() || undefined,
         slotProps: { ...slotProps, layout: { ...attributes, ...(slotProps?.layout as object) } },

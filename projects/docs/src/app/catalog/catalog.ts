@@ -556,7 +556,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     22,
     'date-fields',
     'Date and Time Fields',
-    ['MuiDateField'],
+    ['MuiDateField', 'MuiTimeField', 'MuiDateTimeField'],
     'react-date-pickers/fields/',
     { ...control, status: 'in-progress' },
   ),
@@ -575,7 +575,7 @@ export const CATALOG: readonly CatalogEntry[] = [
       'MuiMultiSectionDigitalClock',
     ],
     'react-date-pickers/time-picker/',
-    control,
+    { ...control, status: 'in-progress' },
   ),
   x(
     'date-pickers',
@@ -589,7 +589,7 @@ export const CATALOG: readonly CatalogEntry[] = [
       'MuiStaticDateTimePicker',
     ],
     'react-date-pickers/date-time-picker/',
-    control,
+    { ...control, status: 'in-progress' },
   ),
   // Charts
   x('charts', 25, 'bars', 'Bar Chart', ['MuiBarChart'], 'react-charts/bars/'),

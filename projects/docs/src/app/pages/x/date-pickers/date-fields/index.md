@@ -1,4 +1,4 @@
-`mui-date-field` is the editable date text of the pickers without the calendar: the user types or steps through the sections (day, month, year) with the keyboard. The time and date-time fields arrive with the time pickers.
+`mui-date-field` is the editable date text of the pickers without the calendar: the user types or steps through the sections (day, month, year) with the keyboard. `mui-time-field` and `mui-date-time-field` are the same for the time and for the date with time.
 
 MUI documentation: <https://mui.com/x/react-date-pickers/fields/>.
 
@@ -11,6 +11,10 @@ MUI documentation: <https://mui.com/x/react-date-pickers/fields/>.
 `format` sets the order and the separators of the sections, `formatDensity` the spacing around them. The default format comes from the adapter's locale.
 
 {{ NgDocActions.demo('DateFieldsFormatDemo') }}
+
+## Time and date-time
+
+{{ NgDocActions.demo('DateFieldsTimeDemo') }}
 
 ## Forms
 

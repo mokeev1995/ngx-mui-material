@@ -35,7 +35,7 @@
 | 20   | Data Grid — ядро                                       | ✅     | `1988710`    | `docs(repo): record stage 20 review`               | [stage-20](reviews/stage-20.md) |
 | 21   | Data Grid — страницы функций                           | ✅     | `87d80b0`    | `docs(repo): record stage 21 review`               | [stage-21](reviews/stage-21.md) |
 | 22   | Pickers — даты                                         | ✅     | `4b83d84`    | `fix(date-pickers): address stage 22 review`       | [stage-22](reviews/stage-22.md) |
-| 23   | Pickers — время, дата-время, гайды                     | ⬜     |              |                                                    |                                 |
+| 23   | Pickers — время, дата-время, гайды                     | 🟡     |              |                                                    |                                 |
 | 24   | Страница Forms и полная демо-форма                     | ⬜     |              |                                                    |                                 |
 | 25   | Charts — типы графиков                                 | ⬜     |              |                                                    |                                 |
 | 26   | Charts — композиция и функции                          | ⬜     |              |                                                    |                                 |
@@ -574,19 +574,19 @@
 
 | Экспорт                     | Страница               | Селектор                          | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
 | --------------------------- | ---------------------- | --------------------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiTimePicker               | `time-components`      | `mui-time-picker`                 | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDesktopTimePicker        | `time-components`      | `mui-desktop-time-picker`         | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiMobileTimePicker         | `time-components`      | `mui-mobile-time-picker`          | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiStaticTimePicker         | `time-components`      | `mui-static-time-picker`          | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimeClock                | `time-components`      | `mui-time-clock`                  | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDigitalClock             | `time-components`      | `mui-digital-clock`               | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiMultiSectionDigitalClock | `time-components`      | `mui-multi-section-digital-clock` | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDateTimePicker           | `date-time-components` | `mui-date-time-picker`            | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDesktopDateTimePicker    | `date-time-components` | `mui-desktop-date-time-picker`    | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiMobileDateTimePicker     | `date-time-components` | `mui-mobile-date-time-picker`     | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiStaticDateTimePicker     | `date-time-components` | `mui-static-date-time-picker`     | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTimeField                | `date-fields`          | `mui-time-field`                  | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiDateTimeField            | `date-fields`          | `mui-date-time-field`             | ⬜       | ⬜   | ⬜      | ⬜    | `value` ⬜ | ⬜      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| MuiTimePicker               | `time-components`      | `mui-time-picker`                 | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiDesktopTimePicker        | `time-components`      | `mui-desktop-time-picker`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiMobileTimePicker         | `time-components`      | `mui-mobile-time-picker`          | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiStaticTimePicker         | `time-components`      | `mui-static-time-picker`          | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiTimeClock                | `time-components`      | `mui-time-clock`                  | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiDigitalClock             | `time-components`      | `mui-digital-clock`               | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiMultiSectionDigitalClock | `time-components`      | `mui-multi-section-digital-clock` | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiDateTimePicker           | `date-time-components` | `mui-date-time-picker`            | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiDesktopDateTimePicker    | `date-time-components` | `mui-desktop-date-time-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiMobileDateTimePicker     | `date-time-components` | `mui-mobile-date-time-picker`     | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiStaticDateTimePicker     | `date-time-components` | `mui-static-date-time-picker`     | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiTimeField                | `date-fields`          | `mui-time-field`                  | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiDateTimeField            | `date-fields`          | `mui-date-time-field`             | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
 
 ### Этап 25 — Charts — типы графиков (`ngx-mui-material/x-charts`)
 
@@ -693,9 +693,12 @@
 - [x] Overview · Quickstart (этап 22) · Base concepts
 - [x] Date components · Time components · Date Time components · Field components
 - [ ] Плашки Pro: Date Range · Time Range · Date Time Range
-- [ ] Validation · Components lifecycle · Shortcuts · Accessibility
-- [ ] Localization: Translated components · Date format and localization · UTC and timezones · Calendar systems
-- [ ] Customization: Custom subcomponents · Custom layout · Custom field · Custom opening button · Customization playground
+- [x] Validation (этап 23: ошибка пикера — ошибка формы, гайд)
+- [ ] Components lifecycle · Shortcuts · Accessibility
+- [x] Localization: Translated components · Date format and localization (этап 23, гайд)
+- [ ] Localization: UTC and timezones · Calendar systems
+- [x] Customization: Custom subcomponents (этап 23, гайд: `slots`, `slotProps`, `sx`)
+- [ ] Customization: Custom layout · Custom field · Custom opening button · Customization playground
 
 ### Charts (этапы 25–26)
 
@@ -767,6 +770,7 @@
 | D23 | 2026-11-29 | Пункты `Select`: содержимое и текст                                                                                                                                    | Пункт рисуется `Select`-ом дважды (в меню и как показанное значение), а проецируемое содержимое (`ng-content`) живёт в последнем созданном представлении шаблона. Меню получает живой шаблон, поле — текст пункта: он читается один раз из временного представления после первого рендера (`MenuItemContent` в `internal/select-items.ts`; контекст `InSelect`/`InMenu` через слот `list` меню). `ɵrenderCollected` не передаёт `children` аргументом, когда у ребёнка нет шаблона                                                                         |
 | D24 | 2026-12-03 | Имена toolbar-компонентов Data Grid                                                                                                                                    | `MuiGridToolbar`, `MuiGridToolbarButton`, `MuiGridColumnsPanelTrigger`, … (`mui-grid-*`), а не `MuiToolbar`: `mui-toolbar` уже есть в `material`, и приложение с обоими entry points получило бы два компонента с одним селектором. Слоты таблицы (`toolbar`, оверлеи, `footer`) задаются шаблоном `muiGridSlot`; `id`/`title`/`aria-describedby` идут в `slotProps.root` (корень таблицы их игнорирует), `aria-label` — обычным prop-ом                                                                                                                   |
 | D25 | 2026-12-03 | Страницы функций Data Grid                                                                                                                                             | Одна страница на раздел навигации MUI X (16 страниц), а не на каждый подраздел (около 40 отдельных страниц): подразделы — заголовки внутри страницы, демо — на каждую Community-функцию, Pro/Premium — одна общая страница с плашками. Страницы — гайды (не в каталоге), их проверяет e2e «page … renders»                                                                                                                                                                                                                                                 |
+| D26 | 2026-12-03 | Ошибка пикера — ошибка формы                                                                                                                                           | `onError` MUI (`minDate`, `invalidDate` …) попадает в форму через `injectMuiParseErrors()`: для Reactive Forms и `ngModel` `MuiFormControlBinding` добавляет валидатор по сигналу, для Signal Forms — приватный хук `ɵFORM_CONTROL_INTEGRATION` Angular (тот же, что у `transformedValue`). Публичного API для «ошибки разбора» у контрола с CVA нет; хук проверен тестами, при смене Angular его надо проверить заново                                                                                                                                    |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## После 1.0 — Pro/Premium

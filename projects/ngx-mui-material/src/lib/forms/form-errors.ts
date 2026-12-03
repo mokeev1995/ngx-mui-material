@@ -48,6 +48,18 @@ export const MUI_DEFAULT_ERROR_MESSAGES: Readonly<Record<string, MuiErrorMessage
   min: (error) => `Enter a value of at least ${length(error, 'min')}`,
   max: (error) => `Enter a value of at most ${length(error, 'max')}`,
   pattern: 'Enter a value in the expected format',
+  // Errors of the date and time pickers (`injectMuiParseErrors`).
+  invalidDate: 'Enter a valid date',
+  minDate: 'The date is too early',
+  maxDate: 'The date is too late',
+  minTime: 'The time is too early',
+  maxTime: 'The time is too late',
+  disablePast: 'Past dates are not available',
+  disableFuture: 'Future dates are not available',
+  shouldDisableDate: 'This date is not available',
+  shouldDisableMonth: 'This month is not available',
+  shouldDisableYear: 'This year is not available',
+  shouldDisableTime: 'This time is not available',
 };
 
 /** Form error configuration. @internal */

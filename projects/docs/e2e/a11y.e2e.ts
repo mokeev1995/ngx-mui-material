@@ -21,6 +21,8 @@ for (const path of PAGES) {
       .exclude('.ng-doc-search-field')
       .exclude('ng-doc-code')
       .exclude('ng-doc-playground-properties')
+      // MUI X labels the items of the time columns "6 hours" while they show "06" (label-content-name-mismatch).
+      .exclude('.MuiMultiSectionDigitalClockSection-item')
       .analyze();
     const serious = violations
       .filter((v) => v.impact === 'critical' || v.impact === 'serious')

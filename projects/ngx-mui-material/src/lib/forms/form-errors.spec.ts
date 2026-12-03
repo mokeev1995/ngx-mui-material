@@ -17,6 +17,15 @@ describe('default error messages', () => {
     ['min', { min: 1 }, 'Enter a value of at least 1'],
     ['max', { max: 5 }, 'Enter a value of at most 5'],
     ['pattern', {}, 'Enter a value in the expected format'],
+    ['invalidDate', true, 'Enter a valid date'],
+    ['minDate', true, 'The date is too early'],
+    ['maxDate', true, 'The date is too late'],
+    ['minTime', true, 'The time is too early'],
+    ['maxTime', true, 'The time is too late'],
+    ['disablePast', true, 'Past dates are not available'],
+    ['disableFuture', true, 'Future dates are not available'],
+    ['shouldDisableDate', true, 'This date is not available'],
+    ['shouldDisableTime', true, 'This time is not available'],
   ])('%s', (key, error, text) => {
     expect(formatMuiError(config, key, error)).toBe(text);
   });

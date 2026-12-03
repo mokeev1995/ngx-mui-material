@@ -120,6 +120,55 @@ class Behaviors {
   readonly closed = signal(false);
 }
 
+@Component({
+  imports: [MuiDatePicker, ReactiveFormsModule],
+  template: `<mui-date-picker [minDate]="min" [formControl]="control" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class ReactiveLimit {
+  readonly min = dayjs('2026-03-01');
+  readonly control = new FormControl<Value>(null);
+}
+
+@Component({
+  imports: [MuiDatePicker, FormField],
+  template: `<mui-date-picker [minDate]="min" [formField]="form.field" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class SignalLimit {
+  readonly min = dayjs('2026-03-01');
+  readonly model = signal<{ field: Value }>({ field: null });
+  readonly form = form(this.model);
+}
+
+describe('MuiDatePicker validation as a form error', () => {
+  it('puts the picker error on the Reactive Forms control and clears it', async () => {
+    const { el, host } = await renderHost(ReactiveLimit, [], features);
+    type(el, '01/01/2026');
+    await flush();
+    expect(host.control.errors).toHaveProperty('minDate');
+    expect(host.control.invalid).toBe(true);
+    type(el, '04/01/2026');
+    await flush();
+    expect(host.control.errors).toBeNull();
+  });
+
+  it('puts the picker error on the Signal Forms field and clears it', async () => {
+    const { el, host } = await renderHost(SignalLimit, [], features);
+    type(el, '01/01/2026');
+    await flush();
+    expect(
+      host.form
+        .field()
+        .errors()
+        .map((e) => e.kind),
+    ).toContain('minDate');
+    type(el, '04/01/2026');
+    await flush();
+    expect(host.form.field().errors()).toEqual([]);
+  });
+});
+
 describe('MuiDatePicker', () => {
   it('reports a validation error through (errored)', async () => {
     const { el, host } = await renderHost(Behaviors, [], features);

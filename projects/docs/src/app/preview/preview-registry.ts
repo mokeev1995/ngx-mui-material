@@ -117,6 +117,14 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/x/date-pickers/date-components/demos/date-components-static-demo').then(
       (m) => m.DateComponentsStaticDemo,
     ),
+  'time-components': () =>
+    import('../pages/x/date-pickers/time-components/demos/time-components-static-demo').then(
+      (m) => m.TimeComponentsStaticDemo,
+    ),
+  'date-time-components': () =>
+    import('../pages/x/date-pickers/date-time-components/demos/date-time-components-static-demo').then(
+      (m) => m.DateTimeComponentsStaticDemo,
+    ),
   'date-fields': () =>
     import('../pages/x/date-pickers/date-fields/demos/date-fields-basic-demo').then(
       (m) => m.DateFieldsBasicDemo,
