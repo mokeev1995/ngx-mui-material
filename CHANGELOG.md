@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-03
+
 ### Added
 
 - Time and date-time components in `ngx-mui-material/x-date-pickers`: `MuiTimePicker`, `MuiDesktopTimePicker`, `MuiMobileTimePicker`, `MuiStaticTimePicker`, `MuiTimeClock`, `MuiDigitalClock`, `MuiMultiSectionDigitalClock`, `MuiDateTimePicker`, `MuiDesktopDateTimePicker`, `MuiMobileDateTimePicker`, `MuiStaticDateTimePicker`, `MuiTimeField` and `MuiDateTimeField` (all form controls, like the date components). Pages Time Picker and Date Time Picker, `MuiTimeField` and `MuiDateTimeField` on the fields page, and guides on picker validation, localization and customization (EN/RU).

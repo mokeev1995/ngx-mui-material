@@ -49,7 +49,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
       - name: Publish
-        run: npm publish --access public
+        # A pre-release (0.1.0-alpha.2) goes to its own dist-tag (alpha), never to latest.
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          tag=latest
+          if [[ "$version" == *-* ]]; then tag="${version#*-}"; tag="${tag%%.*}"; fi
+          npm publish --access public --tag "$tag"
         working-directory: dist/ngx-mui-material
 
   github-release:
@@ -66,7 +71,10 @@ jobs:
       - name: Release notes from CHANGELOG.md
         run: node tools/release-notes.mjs "${GITHUB_REF_NAME#v}" > release-notes.md
       - name: Create the release
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
+        run: |
+          flags=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag "${flags[@]}"
         env:
           GH_TOKEN: ${{ github.token }}
 
