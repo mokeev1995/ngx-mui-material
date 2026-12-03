@@ -2,7 +2,7 @@ import { Directive, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, type IsActiveMatchOptions } from '@angular/router';
 import { contributeReactProps } from 'ngx-react-interop';
-import { filter, map, startWith } from 'rxjs';
+import { filter, scan } from 'rxjs';
 import { MuiRouterLink } from '../router-link/router-link';
 
 const EXACT: IsActiveMatchOptions = {
@@ -43,12 +43,13 @@ export class MuiRouterLinkActive {
     exact: false,
   });
 
+  /** Counts the finished routings: a new number, not a timestamp, so no two events look equal. */
   private readonly navigated = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
-      map(() => Date.now()),
-      startWith(0),
+      scan((count) => count + 1, 0),
     ),
+    { initialValue: 0 },
   );
 
   /** Whether the router URL matches the target of the link. */
