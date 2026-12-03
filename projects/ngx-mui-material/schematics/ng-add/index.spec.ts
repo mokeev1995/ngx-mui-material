@@ -188,9 +188,12 @@ describe('ng-add', () => {
     expect(pkg(tree).dependencies['@mui/icons-material']).toBe(PEER_VERSIONS['@mui/material']);
   });
 
-  it('accepts only an empty packages list for now', async () => {
+  it('installs the MUI X packages that exist, and rejects the others for now', async () => {
+    const tree = await runner.runSchematic('ng-add', { packages: ['x-data-grid'] }, base);
+    expect(pkg(tree).dependencies['@mui/x-data-grid']).toBe(PEER_VERSIONS['@mui/x-data-grid']);
     await expect(runner.runSchematic('ng-add', { packages: ['x-charts'] }, base)).rejects.toThrow();
-    await expect(runner.runSchematic('ng-add', { packages: [] }, base)).resolves.toBeDefined();
+    const plain = await runner.runSchematic('ng-add', { packages: [] }, await app());
+    expect(pkg(plain).dependencies['@mui/x-data-grid']).toBeUndefined();
   });
 
   it('is idempotent', async () => {

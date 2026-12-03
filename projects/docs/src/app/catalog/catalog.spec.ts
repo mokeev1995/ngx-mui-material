@@ -31,8 +31,8 @@ describe('catalog', () => {
   });
 
   it('shows the planned placeholder until a page exists', () => {
-    const list = CATALOG.find((entry) => entry.id === 'data-grid') as CatalogEntry;
+    const list = CATALOG.find((entry) => entry.id === 'simple-tree-view') as CatalogEntry;
     expect(previewOf(list)).toBe('planned');
-    expect(previewOf({ ...list, status: 'stable' })).toBe('data-grid');
+    expect(previewOf({ ...list, status: 'stable' })).toBe('simple-tree-view');
   });
 });

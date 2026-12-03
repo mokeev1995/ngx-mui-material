@@ -95,6 +95,7 @@ function dependencies(options: Schema): Rule {
   if (options.font === 'fontsource')
     add('@fontsource/roboto', EXTRA_VERSIONS['@fontsource/roboto']);
   if (options.icons) add('@mui/icons-material', PEER_VERSIONS['@mui/material']);
+  for (const name of options.packages) add(`@mui/${name}`, PEER_VERSIONS[`@mui/${name}`]);
   add('@types/react', EXTRA_VERSIONS['@types/react'], DependencyType.Dev);
   add('@types/react-dom', EXTRA_VERSIONS['@types/react-dom'], DependencyType.Dev);
   return chain(rules);

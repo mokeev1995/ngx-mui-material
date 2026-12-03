@@ -32,7 +32,7 @@
 | 17   | Material — Utils                                       | ✅     | `d1b20e1`    | `docs(repo): record stage 17 review`               | [stage-17](reviews/stage-17.md) |
 | 18   | Angular Router (`/router`)                             | ✅     | `6a66ab4`    | `fix(router): address stage 18 review`             | [stage-18](reviews/stage-18.md) |
 | 19   | Lab                                                    | ✅     | `ba33702`    | `docs(repo): record stage 19 review`               | [stage-19](reviews/stage-19.md) |
-| 20   | Data Grid — ядро                                       | ⬜     |              |                                                    |                                 |
+| 20   | Data Grid — ядро                                       | 🔄     |              |                                                    |                                 |
 | 21   | Data Grid — страницы функций                           | ⬜     |              |                                                    |                                 |
 | 22   | Pickers — даты                                         | ⬜     |              |                                                    |                                 |
 | 23   | Pickers — время, дата-время, гайды                     | ⬜     |              |                                                    |                                 |
@@ -150,7 +150,7 @@
 - [x] 6.3 `tools/ng-add-smoke.mjs`
 - [x] 6.4 CI job `ng-add`, `test:ng-add` в verify
 - [x] 6.5 Гайд Installation, README quick start через `ng add`
-- [ ] Опция `packages`: `x-data-grid` (этап 20) · `x-date-pickers` + `dateAdapter` (22) · `x-charts` (25) · `x-tree-view` (27) · `x-scheduler` (28) · `x-chat` (29) · `lab` (19, если подтверждён)
+- [x] Опция `packages`: `x-data-grid` (этап 20, готово) · `x-date-pickers` + `dateAdapter` (22) · `x-charts` (25) · `x-tree-view` (27) · `x-scheduler` (28) · `x-chat` (29) · `lab` (19, если подтверждён)
 
 ### Этап 18 — Router
 
@@ -509,23 +509,26 @@
 
 ### Этап 20 — Data Grid — ядро (`ngx-mui-material/x-data-grid`)
 
-| Экспорт                     | Страница            | Селектор                    | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| --------------------------- | ------------------- | --------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiDataGrid                 | `data-grid`         | `mui-data-grid`             | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| muiGridCell (directive)     | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| muiGridEditCell (directive) | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| muiGridHeader (directive)   | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| injectGridApiRef()          | `data-grid`         | ➖                          | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiToolbar                  | `data-grid-toolbar` | `mui-toolbar`               | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiToolbarButton            | `data-grid-toolbar` | `mui-toolbar-button`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiColumnsPanelTrigger      | `data-grid-toolbar` | `mui-columns-panel-trigger` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiFilterPanelTrigger       | `data-grid-toolbar` | `mui-filter-panel-trigger`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiExportCsv                | `data-grid-toolbar` | `mui-export-csv`            | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiExportPrint              | `data-grid-toolbar` | `mui-export-print`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiQuickFilter              | `data-grid-toolbar` | `mui-quick-filter`          | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiQuickFilterControl       | `data-grid-toolbar` | `mui-quick-filter-control`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiQuickFilterClear         | `data-grid-toolbar` | `mui-quick-filter-clear`    | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiQuickFilterTrigger       | `data-grid-toolbar` | `mui-quick-filter-trigger`  | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт                                       | Страница            | Селектор                         | Children  | Spec      | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos     | Preview | Статус  |
+| --------------------------------------------- | ------------------- | -------------------------------- | --------- | --------- | ------- | ----- | ------- | ------- | --- | --- | --------- | ------- | ------- |
+| MuiDataGrid                                   | `data-grid`         | `mui-data-grid`                  | templates | ✅        | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6       | ✅      | ✅ done |
+| MuiGridCell (directive `muiGridCell`)         | `data-grid`         | ➖                               | ➖        | ✅        | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page)    | ➖      | ✅ done |
+| MuiGridEditCell (directive `muiGridEditCell`) | `data-grid`         | ➖                               | ➖        | ✅        | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page)    | ➖      | ✅ done |
+| MuiGridHeader (directive `muiGridHeader`)     | `data-grid`         | ➖                               | ➖        | ✅        | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page)    | ➖      | ✅ done |
+| MuiGridSlot (directive `muiGridSlot`)         | `data-grid`         | ➖                               | ➖        | ✅        | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page)    | ➖      | ✅ done |
+| injectGridApiRef()                            | `data-grid`         | ➖                               | ➖        | ✅        | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page)    | ➖      | ✅ done |
+| MuiGridToolbar                                | `data-grid-toolbar` | `mui-grid-toolbar`               | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2       | ✅      | ✅ done |
+| MuiGridToolbarButton                          | `data-grid-toolbar` | `mui-grid-toolbar-button`        | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridColumnsPanelTrigger                    | `data-grid-toolbar` | `mui-grid-columns-panel-trigger` | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridFilterPanelTrigger                     | `data-grid-toolbar` | `mui-grid-filter-panel-trigger`  | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridExportCsv                              | `data-grid-toolbar` | `mui-grid-export-csv`            | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridExportPrint                            | `data-grid-toolbar` | `mui-grid-export-print`          | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridQuickFilter                            | `data-grid-toolbar` | `mui-grid-quick-filter`          | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridQuickFilterControl                     | `data-grid-toolbar` | `mui-grid-quick-filter-control`  | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridQuickFilterClear                       | `data-grid-toolbar` | `mui-grid-quick-filter-clear`    | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+| MuiGridQuickFilterTrigger                     | `data-grid-toolbar` | `mui-grid-quick-filter-trigger`  | context   | (toolbar) | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (toolbar) | ➖      | ✅ done |
+
+Имена toolbar-компонентов начинаются с `Grid`: `mui-toolbar` уже занят Material UI (D24). Контрактного теста у них нет — им нужен контекст таблицы, поэтому они проверяются составным тестом `grid-toolbar.spec.ts` внутри `mui-data-grid`. Шаблоны ячеек, редакторов, заголовков и слотов собираются через `contentChildren` (ADR 0010); слот `muiGridSlot` — дополнение к плану.
 
 ### Этап 22 — Date and Time Pickers — даты (`ngx-mui-material/x-date-pickers`)
 
@@ -738,6 +741,7 @@
 | D21 | 2026-11-29 | Декоративные элементы и `pending` у текстовых полей                                                                                                                    | `TextField` и семейство `InputBase` рендерятся через внутренние React-обёртки (`TextFieldWithAdornments`, `*WithPending`): `endAdornment` из `<ng-template reactSlot>` приходит обычным prop-ом, поэтому индикатор `pending` добавляется после него, а не затирает его. Для `TextField` `startAdornment`/`endAdornment` — свои inputs (MUI держит их в `slotProps.input`)                                                                                                                                                                                  |
 | D22 | 2026-11-29 | Переключатели, группа радио, слайдер и рейтинг как контролы                                                                                                            | `Checkbox`/`Switch` не `implements FormCheckboxControl`: у них есть MUI-prop `value`, а контракт запрещает его (во время выполнения `[formField]` берёт `checked`). У `Slider` `min`/`max` не совпадают с типами `FormValueControl`. `Radio.checked` — `input` + `checkedChange`, не `model`: внутри группы решает её значение, иначе нажатый радио остаётся отмеченным после `setValue`. У MUI `RadioGroup` нет `disabled`: `RadioGroupWithDisabled` передаёт его радио через React-контекст. `id` — prop, остальные атрибуты хоста — в `slotProps.input` |
 | D23 | 2026-11-29 | Пункты `Select`: содержимое и текст                                                                                                                                    | Пункт рисуется `Select`-ом дважды (в меню и как показанное значение), а проецируемое содержимое (`ng-content`) живёт в последнем созданном представлении шаблона. Меню получает живой шаблон, поле — текст пункта: он читается один раз из временного представления после первого рендера (`MenuItemContent` в `internal/select-items.ts`; контекст `InSelect`/`InMenu` через слот `list` меню). `ɵrenderCollected` не передаёт `children` аргументом, когда у ребёнка нет шаблона                                                                         |
+| D24 | 2026-12-03 | Имена toolbar-компонентов Data Grid                                                                                                                                    | `MuiGridToolbar`, `MuiGridToolbarButton`, `MuiGridColumnsPanelTrigger`, … (`mui-grid-*`), а не `MuiToolbar`: `mui-toolbar` уже есть в `material`, и приложение с обоими entry points получило бы два компонента с одним селектором. Слоты таблицы (`toolbar`, оверлеи, `footer`) задаются шаблоном `muiGridSlot`; `id`/`title`/`aria-describedby` идут в `slotProps.root` (корень таблицы их игнорирует), `aria-label` — обычным prop-ом                                                                                                                   |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## После 1.0 — Pro/Premium

@@ -35,6 +35,11 @@ const api: NgDocApi = {
       route: 'lab',
       include: 'projects/ngx-mui-material/lab/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/x-data-grid',
+      route: 'x-data-grid',
+      include: 'projects/ngx-mui-material/x-data-grid/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

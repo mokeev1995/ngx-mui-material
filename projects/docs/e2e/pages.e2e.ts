@@ -39,6 +39,9 @@ for (const route of guides) {
 /** Pages whose MUI component renders bare HTML: no `Mui…-root` class and no Emotion styles. */
 const BARE = new Map([['textarea-autosize', '<textarea']]);
 
+/** Pages whose component renders nothing on the server (the Data Grid root is client-only). */
+const CLIENT_ONLY = new Set(['data-grid', 'data-grid-toolbar']);
+
 /** Pages whose MUI root is a bare `nav` with an Emotion class but no rules of its own (styles live in its children). */
 const UNSTYLED_ROOT = new Set(['pagination']);
 
@@ -48,6 +51,11 @@ for (const entry of CATALOG.filter((e) => e.status !== 'planned')) {
     request,
   }) => {
     const html = await (await request.get(routeOf(entry))).text();
+    if (CLIENT_ONLY.has(entry.id)) {
+      await open(page, routeOf(entry));
+      await expect(page.locator('ng-doc-demo').first()).toBeVisible();
+      return;
+    }
     const bare = BARE.get(entry.id);
     if (bare) {
       expect(html, 'server HTML of a bare component').toContain(bare);

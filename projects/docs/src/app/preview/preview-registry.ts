@@ -101,6 +101,14 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/navigation/menubar/demos/menubar-basic-demo').then(
       (m) => m.MenubarBasicDemo,
     ),
+  'data-grid': () =>
+    import('../pages/x/data-grid/data-grid/demos/data-grid-basic-demo').then(
+      (m) => m.DataGridBasicDemo,
+    ),
+  'data-grid-toolbar': () =>
+    import('../pages/x/data-grid/data-grid-toolbar/demos/data-grid-toolbar-basic-demo').then(
+      (m) => m.DataGridToolbarBasicDemo,
+    ),
   masonry: () =>
     import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
       (m) => m.MasonryBasicDemo,

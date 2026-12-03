@@ -39,6 +39,7 @@
     "@emotion/styled": "^11.14.0",
     "@mui/lab": "^9.0.0-beta.11",
     "@mui/material": "^9.0.0",
+    "@mui/x-data-grid": "^9.0.0",
     "ngx-react-interop": "^1.1.1",
     "react": ">=19.0.0",
     "react-dom": ">=19.0.0"
@@ -67,6 +68,9 @@
     },
     "@mui/material": {
       "optional": true
+    },
+    "@mui/x-data-grid": {
+      "optional": true
     }
   },
   "schematics": "./schematics/collection.json",
@@ -80,6 +84,7 @@
     "./material": "./material/src/public-api.ts",
     "./menubar": "./menubar/src/public-api.ts",
     "./router": "./router/src/public-api.ts",
-    "./lab": "./lab/src/public-api.ts"
+    "./lab": "./lab/src/public-api.ts",
+    "./x-data-grid": "./x-data-grid/src/public-api.ts"
   }
 }

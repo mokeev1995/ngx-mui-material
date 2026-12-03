@@ -12,6 +12,7 @@ const entryPointLoaders: Record<string, () => Promise<Record<string, unknown>>> 
   './menubar': () => import('ngx-mui-material/menubar'),
   './router': () => import('ngx-mui-material/router'),
   './lab': () => import('ngx-mui-material/lab'),
+  './x-data-grid': () => import('ngx-mui-material/x-data-grid'),
   // <entry-point-loaders>
 };
 

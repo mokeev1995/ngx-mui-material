@@ -12,9 +12,9 @@
     },
     "packages": {
       "type": "array",
-      "description": "MUI X packages to install (none are available yet).",
-      "items": { "type": "string" },
-      "maxItems": 0,
+      "description": "MUI X packages to install (the others follow with their stages).",
+      "items": { "type": "string", "enum": ["x-data-grid"] },
+      "uniqueItems": true,
       "default": []
     },
     "theme": {

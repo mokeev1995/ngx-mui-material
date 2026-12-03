@@ -28,6 +28,8 @@ const RENAMES = Object.freeze({
   // Transition callbacks: `enter` and `exit` are also transition inputs.
   enter: 'enterStart',
   exit: 'exitStart',
+  // Data Grid: the `resize` event of the viewport.
+  resize: 'resized',
 });
 
 const NATIVE_EVENTS = getNativeEventNames();

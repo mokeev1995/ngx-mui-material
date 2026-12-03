@@ -48,13 +48,21 @@ describe('classifyProps', () => {
   });
 
   it('rule 8 only for callbacks that receive the event first: others still need a name', () => {
-    // e.g. Data Grid onResize(containerSize, event, details) is not a DOM event.
+    const drag = {
+      name: 'onDrag',
+      type: '(…) => void',
+      callback: { params: ['containerSize', 'event', 'details'] },
+    };
+    expect(() => classifyProps([drag])).toThrow(/no Angular name for the native event "drag"/);
+  });
+
+  it('names the Data Grid `onResize(containerSize, event, details)` output `resized`', () => {
     const resize = {
       name: 'onResize',
       type: '(…) => void',
       callback: { params: ['containerSize', 'event', 'details'] },
     };
-    expect(() => classifyProps([resize])).toThrow(/no Angular name for the native event "resize"/);
+    expect(classifyProps([resize]).outputs.map((output) => output.name)).toEqual(['resized']);
   });
 
   it('R2: Slider value + onChange(event, value) → model with the second argument', () => {
