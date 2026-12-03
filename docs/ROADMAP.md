@@ -28,7 +28,7 @@
 | 13   | Material — Surfaces                                    | ✅     | `e1ea34c`    | `fix(material): address stage 13 review`           | [stage-13](reviews/stage-13.md) |
 | 14   | Material — Navigation I                                | ✅     | `46a11e9`    | `fix(material): address stage 14 review`           | [stage-14](reviews/stage-14.md) |
 | 15   | Material — Navigation II                               | ✅     | `1c1432e`    | `fix(material): address stage 15 review`           | [stage-15](reviews/stage-15.md) |
-| 16   | Material — Layout                                      | 🔄     | см. git log  |                                                    |                                 |
+| 16   | Material — Layout                                      | ✅     | `9a2a19c`    | `docs(repo): record stage 16 review`               | [stage-16](reviews/stage-16.md) |
 | 17   | Material — Utils                                       | ⬜     |              |                                                    |                                 |
 | 18   | Angular Router (`/router`)                             | ⬜     |              |                                                    |                                 |
 | 19   | Lab (требует подтверждения)                            | ⬜     |              |                                                    |                                 |
@@ -456,6 +456,7 @@
 | MuiImageListItemBar | `image-list` | `mui-image-list-item-bar` | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5   | ✅      | ✅ done |
 
 - Stack отдаёт содержимое как один проецируемый элемент, поэтому по умолчанию `useFlexGap = true` (margin-отступы MUI не достают до элементов), а проп `divider` исключён (`@muiExclude`): разделитель — `mui-divider` между элементами. `ImageList` собирает `mui-image-list-item` (`ul > li`); директива `muiImageListItemImg` добавляет `<img>` класс `MuiImageListItem-img` (MUI оформляет только прямой React-`img`). Демо не требуют сети: картинки — SVG data URI.
+- [ ] Отложено: Grid — Nested, Offset, Columns; ImageList — Custom, action icon; Container — Breakpoints.
 
 ### Этап 17 — Material — Utils (`ngx-mui-material/material`)
 
