@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { GaugeValueText, type GaugeValueTextProps } from '@mui/x-charts/Gauge';
 import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
-import { GAUGE_CHILD, GAUGE_CONTAINER_COLLECTOR } from '../gauge-container/gauge-container';
+import {
+  GAUGE_CHILD,
+  GAUGE_CONTAINER_COLLECTOR,
+  ɵrequireGaugeContainer,
+} from '../gauge-container/gauge-container';
 
 /**
  * MUI `GaugeValueText`: the text in the middle of the gauge. Place it in `mui-gauge-container`,
@@ -36,6 +40,9 @@ export class MuiGaugeValueText {
   readonly lineHeight = input<GaugeValueTextProps['lineHeight']>();
   /** MUI `text` prop: a string, or a function of `{ value, valueMin, valueMax }`. */
   readonly text = input<GaugeValueTextProps['text']>();
+
+  // Before `child`: outside the container, a clear error instead of React's.
+  private readonly inContainer = ɵrequireGaugeContainer('mui-gauge-value-text');
 
   readonly child = ɵcollectableChild(GAUGE_CONTAINER_COLLECTOR, GaugeValueText);
 }

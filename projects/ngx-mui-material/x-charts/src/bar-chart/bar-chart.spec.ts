@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import type { BarItemIdentifier, HighlightItemIdentifier } from '@mui/x-charts';
 import { describeWrapperContract } from '../../../test/contract';
 import { settle } from '../../../test/act';
-import { renderHost } from '../../../test/render';
+import { renderHost, renderWrapper } from '../../../test/render';
 import { MuiBarChart } from './bar-chart';
 
 const series = [{ id: 'sales', data: [3, 5, 2] }];
@@ -63,5 +63,34 @@ describe('MuiBarChart', () => {
     await settle();
     expect(bars(el)[2]!.getAttribute('data-highlighted')).toBe('true');
     expect(bars(el)[0]!.hasAttribute('data-highlighted')).toBe(false);
+  });
+
+  // MUI X treats any defined `tooltipItem`, `tooltipAxis` … as controlled: an unbound chart must
+  // report the changes without receiving them back.
+  it('reports state changes without making an unbound chart controlled', async () => {
+    const { instance } = await renderWrapper(MuiBarChart, {
+      inputs: { series, xAxis, width: 300, height: 200 },
+    });
+    const props = () =>
+      instance.react.props() as Record<string, ((value: unknown) => void) | undefined>;
+    const emitted: unknown[] = [];
+    instance.tooltipItemChange.subscribe((value: unknown) => emitted.push(value));
+    instance.highlightedItemChange.subscribe((value: unknown) => emitted.push(value));
+    const item = { type: 'bar', seriesId: 'sales', dataIndex: 1 };
+
+    props()['onTooltipItemChange']?.(item);
+    props()['onHighlightChange']?.(null);
+    await settle();
+
+    expect(emitted).toEqual([item, null]);
+    for (const name of [
+      'tooltipItem',
+      'tooltipAxis',
+      'highlightedItem',
+      'highlightedAxis',
+      'hiddenItems',
+    ]) {
+      expect(props()[name]).toBeUndefined();
+    }
   });
 });

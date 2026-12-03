@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-  type InputSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal } from '@angular/core';
 import { ScatterChart, type ScatterChartProps } from '@mui/x-charts/ScatterChart';
 import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
@@ -99,14 +92,42 @@ export class MuiScatterChart {
   readonly yAxis = input<ScatterChartProps['yAxis']>();
   /** MUI `zAxis` prop. */
   readonly zAxis = input<ScatterChartProps['zAxis']>();
-  /** MUI `hiddenItems`, two-way: `[(hiddenItems)]`. */
-  readonly hiddenItems = model<ScatterChartProps['hiddenItems']>();
-  /** MUI `highlightedItem`, two-way: `[(highlightedItem)]`. */
-  readonly highlightedItem = model<ScatterChartProps['highlightedItem']>();
-  /** MUI `tooltipAxis`, two-way: `[(tooltipAxis)]`. */
-  readonly tooltipAxis = model<ScatterChartProps['tooltipAxis']>();
-  /** MUI `tooltipItem`, two-way: `[(tooltipItem)]`. */
-  readonly tooltipItem = model<ScatterChartProps['tooltipItem']>();
+  /**
+   * MUI `hiddenItems`: set it to control the state, or bind `[(hiddenItems)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly hiddenItems: InputSignal<ScatterChartProps['hiddenItems']> =
+    input<ScatterChartProps['hiddenItems']>();
+  /** MUI `onHiddenItemsChange`. */
+  readonly hiddenItemsChange =
+    output<Parameters<NonNullable<ScatterChartProps['onHiddenItemsChange']>>[0]>();
+  /**
+   * MUI `highlightedItem`: set it to control the state, or bind `[(highlightedItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedItem: InputSignal<ScatterChartProps['highlightedItem']> =
+    input<ScatterChartProps['highlightedItem']>();
+  /** MUI `onHighlightChange`. */
+  readonly highlightedItemChange =
+    output<Parameters<NonNullable<ScatterChartProps['onHighlightChange']>>[0]>();
+  /**
+   * MUI `tooltipAxis`: set it to control the state, or bind `[(tooltipAxis)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipAxis: InputSignal<ScatterChartProps['tooltipAxis']> =
+    input<ScatterChartProps['tooltipAxis']>();
+  /** MUI `onTooltipAxisChange`. */
+  readonly tooltipAxisChange =
+    output<Parameters<NonNullable<ScatterChartProps['onTooltipAxisChange']>>[0]>();
+  /**
+   * MUI `tooltipItem`: set it to control the state, or bind `[(tooltipItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipItem: InputSignal<ScatterChartProps['tooltipItem']> =
+    input<ScatterChartProps['tooltipItem']>();
+  /** MUI `onTooltipItemChange`. */
+  readonly tooltipItemChange =
+    output<Parameters<NonNullable<ScatterChartProps['onTooltipItemChange']>>[0]>();
   /** MUI `onAxisClick`. */
   readonly axisClick = output<Parameters<NonNullable<ScatterChartProps['onAxisClick']>>[1]>();
   /** MUI `onItemClick`. */

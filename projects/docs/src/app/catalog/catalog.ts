@@ -634,7 +634,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     'charts',
     26,
     'radial',
-    'Radial Charts',
+    'Radial Axes',
     ['MuiChartsRadialDataProvider'],
     'react-charts/radial-axes/',
   ),

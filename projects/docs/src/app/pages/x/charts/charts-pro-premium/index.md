@@ -8,7 +8,7 @@ Heatmap, Funnel and Sankey charts, zoom and pan, export as an image or PDF.
 
 ## Premium — planned
 
-Candlestick charts and the WebGL renderer for very large series.
+Radial bar and radial line charts, Candlestick charts and the WebGL renderer for very large series.
 
 ## Meanwhile
 

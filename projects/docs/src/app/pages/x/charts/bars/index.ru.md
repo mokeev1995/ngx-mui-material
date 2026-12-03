@@ -63,5 +63,5 @@
 ## Особенности Angular
 
 - Inputs сохраняют имена и типы MUI (`BarChartProps`); чтобы обновить данные, передайте новый массив — график перерисуется на месте.
-- `[(highlightedItem)]`, `[(highlightedAxis)]`, `[(hiddenItems)]`, `[(tooltipItem)]` и `[(tooltipAxis)]` — двусторонние.
+- `[(highlightedItem)]`, `[(highlightedAxis)]`, `[(hiddenItems)]`, `[(tooltipItem)]` и `[(tooltipAxis)]` — двусторонние. Без привязки график ведёт это состояние сам; чтобы только следить за ним, достаточно события, например `(tooltipItemChange)`.
 - `id` и `aria-*` на элементе попадают на SVG графика; `title` и `desc` описывают график.

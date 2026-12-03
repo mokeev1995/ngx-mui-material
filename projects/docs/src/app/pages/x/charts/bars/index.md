@@ -63,5 +63,5 @@ Composition of plots, axes and legends in your own SVG is the subject of the [ch
 ## Angular specifics
 
 - Inputs keep the MUI names and types (`BarChartProps`); pass new arrays to update the data, the chart redraws in place.
-- `[(highlightedItem)]`, `[(highlightedAxis)]`, `[(hiddenItems)]`, `[(tooltipItem)]` and `[(tooltipAxis)]` are two-way.
+- `[(highlightedItem)]`, `[(highlightedAxis)]`, `[(hiddenItems)]`, `[(tooltipItem)]` and `[(tooltipAxis)]` are two-way. Left unbound, the chart keeps this state itself; to listen without taking control, use only the output, such as `(tooltipItemChange)`.
 - `id` and `aria-*` set on the element go to the chart's SVG; `title` and `desc` describe the chart.

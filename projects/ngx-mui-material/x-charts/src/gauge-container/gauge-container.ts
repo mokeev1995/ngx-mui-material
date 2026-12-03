@@ -3,6 +3,7 @@ import {
   Component,
   InjectionToken,
   contentChildren,
+  inject,
   input,
   type InputSignal,
 } from '@angular/core';
@@ -24,6 +25,20 @@ export const GAUGE_CONTAINER_COLLECTOR = ɵcreateCollector('gauge-container');
 export const GAUGE_CHILD = new InjectionToken<{ readonly child: ɵCollectedChild }>(
   'MUI gauge child',
 );
+
+/**
+ * Checks that the current part sits in `mui-gauge-container`. A part needs the gauge's context, so
+ * outside the container it throws a clear error instead of React's. Call it in a field initializer
+ * before the part's `ɵcollectableChild`.
+ *
+ * @internal
+ */
+export function ɵrequireGaugeContainer(selector: string): true {
+  if (!inject(GAUGE_CONTAINER_COLLECTOR, { optional: true, skipSelf: true })) {
+    throw new Error(`<${selector}> must be placed inside <mui-gauge-container>.`);
+  }
+  return true;
+}
 
 /**
  * MUI `GaugeContainer`: an empty gauge that draws the parts placed in it, in template order:

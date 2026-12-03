@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-  type InputSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal } from '@angular/core';
 import { LineChart, type LineChartProps } from '@mui/x-charts/LineChart';
 import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
@@ -89,16 +82,51 @@ export class MuiLineChart {
   readonly xAxis = input<LineChartProps['xAxis']>();
   /** MUI `yAxis` prop. */
   readonly yAxis = input<LineChartProps['yAxis']>();
-  /** MUI `hiddenItems`, two-way: `[(hiddenItems)]`. */
-  readonly hiddenItems = model<LineChartProps['hiddenItems']>();
-  /** MUI `highlightedItem`, two-way: `[(highlightedItem)]`. */
-  readonly highlightedItem = model<LineChartProps['highlightedItem']>();
-  /** MUI `highlightedAxis`, two-way: `[(highlightedAxis)]`. */
-  readonly highlightedAxis = model<LineChartProps['highlightedAxis']>();
-  /** MUI `tooltipAxis`, two-way: `[(tooltipAxis)]`. */
-  readonly tooltipAxis = model<LineChartProps['tooltipAxis']>();
-  /** MUI `tooltipItem`, two-way: `[(tooltipItem)]`. */
-  readonly tooltipItem = model<LineChartProps['tooltipItem']>();
+  /**
+   * MUI `hiddenItems`: set it to control the state, or bind `[(hiddenItems)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly hiddenItems: InputSignal<LineChartProps['hiddenItems']> =
+    input<LineChartProps['hiddenItems']>();
+  /** MUI `onHiddenItemsChange`. */
+  readonly hiddenItemsChange =
+    output<Parameters<NonNullable<LineChartProps['onHiddenItemsChange']>>[0]>();
+  /**
+   * MUI `highlightedItem`: set it to control the state, or bind `[(highlightedItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedItem: InputSignal<LineChartProps['highlightedItem']> =
+    input<LineChartProps['highlightedItem']>();
+  /** MUI `onHighlightChange`. */
+  readonly highlightedItemChange =
+    output<Parameters<NonNullable<LineChartProps['onHighlightChange']>>[0]>();
+  /**
+   * MUI `highlightedAxis`: set it to control the state, or bind `[(highlightedAxis)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedAxis: InputSignal<LineChartProps['highlightedAxis']> =
+    input<LineChartProps['highlightedAxis']>();
+  /** MUI `onHighlightedAxisChange`. */
+  readonly highlightedAxisChange =
+    output<Parameters<NonNullable<LineChartProps['onHighlightedAxisChange']>>[0]>();
+  /**
+   * MUI `tooltipAxis`: set it to control the state, or bind `[(tooltipAxis)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipAxis: InputSignal<LineChartProps['tooltipAxis']> =
+    input<LineChartProps['tooltipAxis']>();
+  /** MUI `onTooltipAxisChange`. */
+  readonly tooltipAxisChange =
+    output<Parameters<NonNullable<LineChartProps['onTooltipAxisChange']>>[0]>();
+  /**
+   * MUI `tooltipItem`: set it to control the state, or bind `[(tooltipItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipItem: InputSignal<LineChartProps['tooltipItem']> =
+    input<LineChartProps['tooltipItem']>();
+  /** MUI `onTooltipItemChange`. */
+  readonly tooltipItemChange =
+    output<Parameters<NonNullable<LineChartProps['onTooltipItemChange']>>[0]>();
   /** MUI `onAreaClick`. */
   readonly areaClick = output<Parameters<NonNullable<LineChartProps['onAreaClick']>>[1]>();
   /** MUI `onAxisClick`. */

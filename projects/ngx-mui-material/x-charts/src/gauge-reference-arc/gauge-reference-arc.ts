@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { GaugeReferenceArc } from '@mui/x-charts/Gauge';
 import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
-import { GAUGE_CHILD, GAUGE_CONTAINER_COLLECTOR } from '../gauge-container/gauge-container';
+import {
+  GAUGE_CHILD,
+  GAUGE_CONTAINER_COLLECTOR,
+  ɵrequireGaugeContainer,
+} from '../gauge-container/gauge-container';
 
 /**
  * MUI `GaugeReferenceArc`: the arc of the whole range. Place it in `mui-gauge-container`, which draws it inside its SVG.
@@ -28,6 +32,9 @@ import { GAUGE_CHILD, GAUGE_CONTAINER_COLLECTOR } from '../gauge-container/gauge
 export class MuiGaugeReferenceArc {
   /** Class of the SVG element. */
   readonly className = input<string>();
+
+  // Before `child`: outside the container, a clear error instead of React's.
+  private readonly inContainer = ɵrequireGaugeContainer('mui-gauge-reference-arc');
 
   readonly child = ɵcollectableChild(GAUGE_CONTAINER_COLLECTOR, GaugeReferenceArc);
 }

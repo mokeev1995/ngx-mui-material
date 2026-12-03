@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, type Type } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { settle } from '../../../test/act';
 import { describeWrapperContract } from '../../../test/contract';
-import { renderHost } from '../../../test/render';
+import { renderHost, renderWrapper } from '../../../test/render';
 import { MuiGaugeReferenceArc } from '../gauge-reference-arc/gauge-reference-arc';
 import { MuiGaugeValueArc } from '../gauge-value-arc/gauge-value-arc';
 import { MuiGaugeValueText } from '../gauge-value-text/gauge-value-text';
@@ -68,5 +69,13 @@ describe('MuiGaugeContainer', () => {
     fixture.detectChanges();
     await settle();
     expect(el.querySelector('.MuiGauge-valueArc')).not.toBeNull();
+  });
+
+  it('explains that a part needs the container', async () => {
+    const parts: Type<unknown>[] = [MuiGaugeReferenceArc, MuiGaugeValueArc, MuiGaugeValueText];
+    for (const part of parts) {
+      await expect(renderWrapper(part)).rejects.toThrow(/inside <mui-gauge-container>/);
+      TestBed.resetTestingModule();
+    }
   });
 });

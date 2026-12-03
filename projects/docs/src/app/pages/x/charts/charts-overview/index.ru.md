@@ -41,7 +41,7 @@ export class SalesChart {
 | `mui-gauge`, `mui-gauge-container` | [Шкала](/x/charts/gauge)                 |
 | `mui-radar-chart`                  | [Лепестковая диаграмма](/x/charts/radar) |
 
-Радиальные столбцы и линии в MUI X 9 строятся композицией и появятся вместе со страницей композиции; Heatmap, Funnel, Sankey и Candlestick — [Pro или Premium](/x/charts/charts-pro-premium).
+Heatmap, Funnel и Sankey входят в [Pro](/x/charts/charts-pro-premium); радиальные столбцы и линии и Candlestick — в Premium. В Community-пакете есть радиальные оси, они появятся вместе со страницей композиции.
 
 ## Примеры
 

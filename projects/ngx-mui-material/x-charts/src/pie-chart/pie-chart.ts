@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-  type InputSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal } from '@angular/core';
 import { PieChart, type PieChartProps } from '@mui/x-charts/PieChart';
 import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
@@ -75,12 +68,33 @@ export class MuiPieChart {
   readonly theme = input<PieChartProps['theme']>();
   /** MUI `width` prop. */
   readonly width = input<PieChartProps['width']>();
-  /** MUI `hiddenItems`, two-way: `[(hiddenItems)]`. */
-  readonly hiddenItems = model<PieChartProps['hiddenItems']>();
-  /** MUI `highlightedItem`, two-way: `[(highlightedItem)]`. */
-  readonly highlightedItem = model<PieChartProps['highlightedItem']>();
-  /** MUI `tooltipItem`, two-way: `[(tooltipItem)]`. */
-  readonly tooltipItem = model<PieChartProps['tooltipItem']>();
+  /**
+   * MUI `hiddenItems`: set it to control the state, or bind `[(hiddenItems)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly hiddenItems: InputSignal<PieChartProps['hiddenItems']> =
+    input<PieChartProps['hiddenItems']>();
+  /** MUI `onHiddenItemsChange`. */
+  readonly hiddenItemsChange =
+    output<Parameters<NonNullable<PieChartProps['onHiddenItemsChange']>>[0]>();
+  /**
+   * MUI `highlightedItem`: set it to control the state, or bind `[(highlightedItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedItem: InputSignal<PieChartProps['highlightedItem']> =
+    input<PieChartProps['highlightedItem']>();
+  /** MUI `onHighlightChange`. */
+  readonly highlightedItemChange =
+    output<Parameters<NonNullable<PieChartProps['onHighlightChange']>>[0]>();
+  /**
+   * MUI `tooltipItem`: set it to control the state, or bind `[(tooltipItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipItem: InputSignal<PieChartProps['tooltipItem']> =
+    input<PieChartProps['tooltipItem']>();
+  /** MUI `onTooltipItemChange`. */
+  readonly tooltipItemChange =
+    output<Parameters<NonNullable<PieChartProps['onTooltipItemChange']>>[0]>();
   /** MUI `onItemClick`. */
   readonly itemClick = output<Parameters<NonNullable<PieChartProps['onItemClick']>>[1]>();
 

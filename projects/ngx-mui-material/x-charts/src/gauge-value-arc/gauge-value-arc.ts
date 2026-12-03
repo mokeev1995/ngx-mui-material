@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { GaugeValueArc } from '@mui/x-charts/Gauge';
 import { MUI_DOM_ATTRIBUTES, ɵcollectableChild } from 'ngx-mui-material';
-import { GAUGE_CHILD, GAUGE_CONTAINER_COLLECTOR } from '../gauge-container/gauge-container';
+import {
+  GAUGE_CHILD,
+  GAUGE_CONTAINER_COLLECTOR,
+  ɵrequireGaugeContainer,
+} from '../gauge-container/gauge-container';
 
 /**
  * MUI `GaugeValueArc`: the arc from the minimum to the value. Place it in `mui-gauge-container`, which draws it inside its SVG.
@@ -30,6 +34,9 @@ export class MuiGaugeValueArc {
   readonly className = input<string>();
   /** MUI `skipAnimation` prop. */
   readonly skipAnimation = input<boolean>();
+
+  // Before `child`: outside the container, a clear error instead of React's.
+  private readonly inContainer = ɵrequireGaugeContainer('mui-gauge-value-arc');
 
   readonly child = ɵcollectableChild(GAUGE_CONTAINER_COLLECTOR, GaugeValueArc);
 }

@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-  type InputSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal } from '@angular/core';
 import { RadarChart, type RadarChartProps } from '@mui/x-charts/RadarChart';
 import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
@@ -84,12 +77,33 @@ export class MuiRadarChart {
   readonly theme = input<RadarChartProps['theme']>();
   /** MUI `width` prop. */
   readonly width = input<RadarChartProps['width']>();
-  /** MUI `hiddenItems`, two-way: `[(hiddenItems)]`. */
-  readonly hiddenItems = model<RadarChartProps['hiddenItems']>();
-  /** MUI `highlightedItem`, two-way: `[(highlightedItem)]`. */
-  readonly highlightedItem = model<RadarChartProps['highlightedItem']>();
-  /** MUI `tooltipItem`, two-way: `[(tooltipItem)]`. */
-  readonly tooltipItem = model<RadarChartProps['tooltipItem']>();
+  /**
+   * MUI `hiddenItems`: set it to control the state, or bind `[(hiddenItems)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly hiddenItems: InputSignal<RadarChartProps['hiddenItems']> =
+    input<RadarChartProps['hiddenItems']>();
+  /** MUI `onHiddenItemsChange`. */
+  readonly hiddenItemsChange =
+    output<Parameters<NonNullable<RadarChartProps['onHiddenItemsChange']>>[0]>();
+  /**
+   * MUI `highlightedItem`: set it to control the state, or bind `[(highlightedItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedItem: InputSignal<RadarChartProps['highlightedItem']> =
+    input<RadarChartProps['highlightedItem']>();
+  /** MUI `onHighlightChange`. */
+  readonly highlightedItemChange =
+    output<Parameters<NonNullable<RadarChartProps['onHighlightChange']>>[0]>();
+  /**
+   * MUI `tooltipItem`: set it to control the state, or bind `[(tooltipItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipItem: InputSignal<RadarChartProps['tooltipItem']> =
+    input<RadarChartProps['tooltipItem']>();
+  /** MUI `onTooltipItemChange`. */
+  readonly tooltipItemChange =
+    output<Parameters<NonNullable<RadarChartProps['onTooltipItemChange']>>[0]>();
   /** MUI `onAreaClick`. */
   readonly areaClick = output<Parameters<NonNullable<RadarChartProps['onAreaClick']>>[1]>();
   /** MUI `onAxisClick`. */

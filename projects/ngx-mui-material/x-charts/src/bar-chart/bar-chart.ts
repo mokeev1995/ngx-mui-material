@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-  type InputSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal } from '@angular/core';
 import { BarChart, type BarChartProps } from '@mui/x-charts/BarChart';
 import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
@@ -93,16 +86,51 @@ export class MuiBarChart {
   readonly xAxis = input<BarChartProps['xAxis']>();
   /** MUI `yAxis` prop. */
   readonly yAxis = input<BarChartProps['yAxis']>();
-  /** MUI `hiddenItems`, two-way: `[(hiddenItems)]`. */
-  readonly hiddenItems = model<BarChartProps['hiddenItems']>();
-  /** MUI `highlightedItem`, two-way: `[(highlightedItem)]`. */
-  readonly highlightedItem = model<BarChartProps['highlightedItem']>();
-  /** MUI `highlightedAxis`, two-way: `[(highlightedAxis)]`. */
-  readonly highlightedAxis = model<BarChartProps['highlightedAxis']>();
-  /** MUI `tooltipAxis`, two-way: `[(tooltipAxis)]`. */
-  readonly tooltipAxis = model<BarChartProps['tooltipAxis']>();
-  /** MUI `tooltipItem`, two-way: `[(tooltipItem)]`. */
-  readonly tooltipItem = model<BarChartProps['tooltipItem']>();
+  /**
+   * MUI `hiddenItems`: set it to control the state, or bind `[(hiddenItems)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly hiddenItems: InputSignal<BarChartProps['hiddenItems']> =
+    input<BarChartProps['hiddenItems']>();
+  /** MUI `onHiddenItemsChange`. */
+  readonly hiddenItemsChange =
+    output<Parameters<NonNullable<BarChartProps['onHiddenItemsChange']>>[0]>();
+  /**
+   * MUI `highlightedItem`: set it to control the state, or bind `[(highlightedItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedItem: InputSignal<BarChartProps['highlightedItem']> =
+    input<BarChartProps['highlightedItem']>();
+  /** MUI `onHighlightChange`. */
+  readonly highlightedItemChange =
+    output<Parameters<NonNullable<BarChartProps['onHighlightChange']>>[0]>();
+  /**
+   * MUI `highlightedAxis`: set it to control the state, or bind `[(highlightedAxis)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedAxis: InputSignal<BarChartProps['highlightedAxis']> =
+    input<BarChartProps['highlightedAxis']>();
+  /** MUI `onHighlightedAxisChange`. */
+  readonly highlightedAxisChange =
+    output<Parameters<NonNullable<BarChartProps['onHighlightedAxisChange']>>[0]>();
+  /**
+   * MUI `tooltipAxis`: set it to control the state, or bind `[(tooltipAxis)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipAxis: InputSignal<BarChartProps['tooltipAxis']> =
+    input<BarChartProps['tooltipAxis']>();
+  /** MUI `onTooltipAxisChange`. */
+  readonly tooltipAxisChange =
+    output<Parameters<NonNullable<BarChartProps['onTooltipAxisChange']>>[0]>();
+  /**
+   * MUI `tooltipItem`: set it to control the state, or bind `[(tooltipItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipItem: InputSignal<BarChartProps['tooltipItem']> =
+    input<BarChartProps['tooltipItem']>();
+  /** MUI `onTooltipItemChange`. */
+  readonly tooltipItemChange =
+    output<Parameters<NonNullable<BarChartProps['onTooltipItemChange']>>[0]>();
   /** MUI `onAxisClick`. */
   readonly axisClick = output<Parameters<NonNullable<BarChartProps['onAxisClick']>>[1]>();
   /** MUI `onItemClick`. */

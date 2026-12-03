@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-  type InputSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal } from '@angular/core';
 import { SparkLineChart, type SparkLineChartProps } from '@mui/x-charts/SparkLineChart';
 import { MUI_DOM_ATTRIBUTES, ɵsecondArgument } from 'ngx-mui-material';
 import { injectReactComponent } from 'ngx-react-interop';
@@ -100,16 +93,51 @@ export class MuiSparkLineChart {
   readonly xAxis = input<SparkLineChartProps['xAxis']>();
   /** MUI `yAxis` prop. */
   readonly yAxis = input<SparkLineChartProps['yAxis']>();
-  /** MUI `hiddenItems`, two-way: `[(hiddenItems)]`. */
-  readonly hiddenItems = model<SparkLineChartProps['hiddenItems']>();
-  /** MUI `highlightedItem`, two-way: `[(highlightedItem)]`. */
-  readonly highlightedItem = model<SparkLineChartProps['highlightedItem']>();
-  /** MUI `highlightedAxis`, two-way: `[(highlightedAxis)]`. */
-  readonly highlightedAxis = model<SparkLineChartProps['highlightedAxis']>();
-  /** MUI `tooltipAxis`, two-way: `[(tooltipAxis)]`. */
-  readonly tooltipAxis = model<SparkLineChartProps['tooltipAxis']>();
-  /** MUI `tooltipItem`, two-way: `[(tooltipItem)]`. */
-  readonly tooltipItem = model<SparkLineChartProps['tooltipItem']>();
+  /**
+   * MUI `hiddenItems`: set it to control the state, or bind `[(hiddenItems)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly hiddenItems: InputSignal<SparkLineChartProps['hiddenItems']> =
+    input<SparkLineChartProps['hiddenItems']>();
+  /** MUI `onHiddenItemsChange`. */
+  readonly hiddenItemsChange =
+    output<Parameters<NonNullable<SparkLineChartProps['onHiddenItemsChange']>>[0]>();
+  /**
+   * MUI `highlightedItem`: set it to control the state, or bind `[(highlightedItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedItem: InputSignal<SparkLineChartProps['highlightedItem']> =
+    input<SparkLineChartProps['highlightedItem']>();
+  /** MUI `onHighlightChange`. */
+  readonly highlightedItemChange =
+    output<Parameters<NonNullable<SparkLineChartProps['onHighlightChange']>>[0]>();
+  /**
+   * MUI `highlightedAxis`: set it to control the state, or bind `[(highlightedAxis)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly highlightedAxis: InputSignal<SparkLineChartProps['highlightedAxis']> =
+    input<SparkLineChartProps['highlightedAxis']>();
+  /** MUI `onHighlightedAxisChange`. */
+  readonly highlightedAxisChange =
+    output<Parameters<NonNullable<SparkLineChartProps['onHighlightedAxisChange']>>[0]>();
+  /**
+   * MUI `tooltipAxis`: set it to control the state, or bind `[(tooltipAxis)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipAxis: InputSignal<SparkLineChartProps['tooltipAxis']> =
+    input<SparkLineChartProps['tooltipAxis']>();
+  /** MUI `onTooltipAxisChange`. */
+  readonly tooltipAxisChange =
+    output<Parameters<NonNullable<SparkLineChartProps['onTooltipAxisChange']>>[0]>();
+  /**
+   * MUI `tooltipItem`: set it to control the state, or bind `[(tooltipItem)]`. Left unset, the chart keeps
+   * its own state (MUI X treats any value, `null` included, as controlled).
+   */
+  readonly tooltipItem: InputSignal<SparkLineChartProps['tooltipItem']> =
+    input<SparkLineChartProps['tooltipItem']>();
+  /** MUI `onTooltipItemChange`. */
+  readonly tooltipItemChange =
+    output<Parameters<NonNullable<SparkLineChartProps['onTooltipItemChange']>>[0]>();
   /** MUI `onAxisClick`. */
   readonly axisClick = output<Parameters<NonNullable<SparkLineChartProps['onAxisClick']>>[1]>();
   /** MUI `onItemClick`. */
