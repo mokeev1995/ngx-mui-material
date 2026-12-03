@@ -33,7 +33,7 @@
 | 18   | Angular Router (`/router`)                             | ✅     | `6a66ab4`    | `fix(router): address stage 18 review`             | [stage-18](reviews/stage-18.md) |
 | 19   | Lab                                                    | ✅     | `ba33702`    | `docs(repo): record stage 19 review`               | [stage-19](reviews/stage-19.md) |
 | 20   | Data Grid — ядро                                       | ✅     | `1988710`    | `docs(repo): record stage 20 review`               | [stage-20](reviews/stage-20.md) |
-| 21   | Data Grid — страницы функций                           | ⬜     |              |                                                    |                                 |
+| 21   | Data Grid — страницы функций                           | 🔄     |              |                                                    |                                 |
 | 22   | Pickers — даты                                         | ⬜     |              |                                                    |                                 |
 | 23   | Pickers — время, дата-время, гайды                     | ⬜     |              |                                                    |                                 |
 | 24   | Страница Forms и полная демо-форма                     | ⬜     |              |                                                    |                                 |
@@ -530,6 +530,29 @@
 
 Имена toolbar-компонентов начинаются с `Grid`: `mui-toolbar` уже занят Material UI (D24). Контрактного теста у них нет — им нужен контекст таблицы, поэтому они проверяются составным тестом `grid-toolbar.spec.ts` внутри `mui-data-grid`. Шаблоны ячеек, редакторов, заголовков и слотов собираются через `contentChildren` (ADR 0010); слот `muiGridSlot` — дополнение к плану.
 
+### Этап 21 — Data Grid — страницы функций (`ngx-mui-material/x-data-grid`)
+
+Сверка с навигацией MUI X 9.19 (2026-12-03): добавились разделы Components (Columns/Filter/Pivot/Computed columns/Charts/AI panel — у MUI помечены planned), Server-side data (New), Formulas, Undo and redo, Charts integration, AI Assistant (New). Страницы сгруппированы по разделам MUI (D25): одна страница на раздел, подразделы — заголовками, демо — на каждую Community-функцию.
+
+| Страница (`x/data-grid/…`)   | Разделы MUI                             | EN  | RU  | Демо | Статус |
+| ---------------------------- | --------------------------------------- | --- | --- | ---- | ------ |
+| `data-grid-layout`           | Layout, Virtualization, Scrolling       | ✅  | ✅  | 1    | ✅     |
+| `data-grid-columns`          | Columns (+ Pro-плашки)                  | ✅  | ✅  | 1    | ✅     |
+| `data-grid-rows`             | Rows (+ Pro-плашки)                     | ✅  | ✅  | 1    | ✅     |
+| `data-grid-cells`            | Cells                                   | ✅  | ✅  | 1    | ✅     |
+| `data-grid-editing`          | Editing                                 | ✅  | ✅  | 1    | ✅     |
+| `data-grid-sorting`          | Sorting                                 | ✅  | ✅  | 1    | ✅     |
+| `data-grid-filtering`        | Filtering                               | ✅  | ✅  | 1    | ✅     |
+| `data-grid-pagination`       | Pagination                              | ✅  | ✅  | 1    | ✅     |
+| `data-grid-selection`        | Row selection                           | ✅  | ✅  | 1    | ✅     |
+| `data-grid-export`           | Export, Copy and paste                  | ✅  | ✅  | 1    | ✅     |
+| `data-grid-accessibility`    | Accessibility, Localization (`ruRU`)    | ✅  | ✅  | 1    | ✅     |
+| `data-grid-server-side-data` | Server-side data (серверный режим)      | ✅  | ✅  | 1    | ✅     |
+| `data-grid-components`       | Components                              | ✅  | ✅  | 1    | ✅     |
+| `data-grid-customization`    | Styling, Overlays, Custom subcomponents | ✅  | ✅  | 1    | ✅     |
+| `data-grid-resources`        | API object, Events, State, Performance  | ✅  | ✅  | 1    | ✅     |
+| `data-grid-pro-premium`      | Плашки Pro/Premium                      | ✅  | ✅  | ➖   | ✅     |
+
 ### Этап 22 — Date and Time Pickers — даты (`ngx-mui-material/x-date-pickers`)
 
 | Экспорт                 | Страница                  | Селектор                    | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
@@ -647,22 +670,22 @@
 
 ### Data Grid (этапы 20–21)
 
-- [ ] Overview · Quickstart · Features · Demos
-- [ ] Layout
-- [ ] Columns: Definition · Dimensions · Visibility · Custom columns · Header · Menu · Autogeneration · Spanning · Groups · Recipes · Ordering (Pro-плашка) · Pinning (Pro-плашка)
-- [ ] Rows: Definition · Updates · Height · Spanning · Master detail (Pro) · Ordering (Pro) · Pinning (Pro) · Lazy loading (Pro)
-- [ ] Cells
-- [ ] Editing: Overview · Persistence · Custom edit component · Recipes
-- [ ] Sorting
-- [ ] Filtering: Overview · Quick filter · Customization · Server-side · Header filters (Pro) · Multi-filters (Pro)
-- [ ] Pagination
-- [ ] Selection: Row selection · Cell selection (Premium)
-- [ ] Export (CSV, Print; Excel — Premium) · Copy and paste · Virtualization · Accessibility · Localization · Scrolling · List view (Pro) · Server-side data
-- [ ] Components: Usage · Toolbar · Export · Quick Filter · Prompt Field · Formula Bar
-- [ ] Customization: Styling basics · Styling recipes · Overlays · Custom subcomponents
-- [ ] Resources: API object · Events · State · Performance
-- [ ] Плашки Pro/Premium: Tree data · Row grouping · Aggregation · Pivoting · Formulas · Undo-redo · Charts integration · AI Assistant
-- [ ] Сверка с текущей навигацией MUI X в начале этапа 21
+- [x] Overview · Quickstart · Features · Demos
+- [x] Layout
+- [x] Columns: Definition · Dimensions · Visibility · Custom columns · Header · Menu · Autogeneration · Spanning · Groups · Recipes · Ordering (Pro-плашка) · Pinning (Pro-плашка)
+- [x] Rows: Definition · Updates · Height · Spanning · Master detail (Pro) · Ordering (Pro) · Pinning (Pro) · Lazy loading (Pro)
+- [x] Cells
+- [x] Editing: Overview · Persistence · Custom edit component · Recipes
+- [x] Sorting
+- [x] Filtering: Overview · Quick filter · Customization · Server-side · Header filters (Pro) · Multi-filters (Pro)
+- [x] Pagination
+- [x] Selection: Row selection · Cell selection (Premium)
+- [x] Export (CSV, Print; Excel — Premium) · Copy and paste · Virtualization · Accessibility · Localization · Scrolling · List view (Pro) · Server-side data
+- [x] Components: Usage · Toolbar · Export · Quick Filter · Prompt Field · Formula Bar
+- [x] Customization: Styling basics · Styling recipes · Overlays · Custom subcomponents
+- [x] Resources: API object · Events · State · Performance
+- [x] Плашки Pro/Premium: Tree data · Row grouping · Aggregation · Pivoting · Formulas · Undo-redo · Charts integration · AI Assistant
+- [x] Сверка с текущей навигацией MUI X в начале этапа 21
 
 ### Date and Time Pickers (этапы 22–23)
 
@@ -742,6 +765,7 @@
 | D22 | 2026-11-29 | Переключатели, группа радио, слайдер и рейтинг как контролы                                                                                                            | `Checkbox`/`Switch` не `implements FormCheckboxControl`: у них есть MUI-prop `value`, а контракт запрещает его (во время выполнения `[formField]` берёт `checked`). У `Slider` `min`/`max` не совпадают с типами `FormValueControl`. `Radio.checked` — `input` + `checkedChange`, не `model`: внутри группы решает её значение, иначе нажатый радио остаётся отмеченным после `setValue`. У MUI `RadioGroup` нет `disabled`: `RadioGroupWithDisabled` передаёт его радио через React-контекст. `id` — prop, остальные атрибуты хоста — в `slotProps.input` |
 | D23 | 2026-11-29 | Пункты `Select`: содержимое и текст                                                                                                                                    | Пункт рисуется `Select`-ом дважды (в меню и как показанное значение), а проецируемое содержимое (`ng-content`) живёт в последнем созданном представлении шаблона. Меню получает живой шаблон, поле — текст пункта: он читается один раз из временного представления после первого рендера (`MenuItemContent` в `internal/select-items.ts`; контекст `InSelect`/`InMenu` через слот `list` меню). `ɵrenderCollected` не передаёт `children` аргументом, когда у ребёнка нет шаблона                                                                         |
 | D24 | 2026-12-03 | Имена toolbar-компонентов Data Grid                                                                                                                                    | `MuiGridToolbar`, `MuiGridToolbarButton`, `MuiGridColumnsPanelTrigger`, … (`mui-grid-*`), а не `MuiToolbar`: `mui-toolbar` уже есть в `material`, и приложение с обоими entry points получило бы два компонента с одним селектором. Слоты таблицы (`toolbar`, оверлеи, `footer`) задаются шаблоном `muiGridSlot`; `id`/`title`/`aria-describedby` идут в `slotProps.root` (корень таблицы их игнорирует), `aria-label` — обычным prop-ом                                                                                                                   |
+| D25 | 2026-12-03 | Страницы функций Data Grid                                                                                                                                             | Одна страница на раздел навигации MUI X (16 страниц), а не на каждый подраздел (около 40): подразделы — заголовки внутри страницы, демо — на каждую Community-функцию, Pro/Premium — одна общая страница с плашками. Страницы — гайды (не в каталоге), их проверяет e2e «page … renders»                                                                                                                                                                                                                                                                   |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 ## После 1.0 — Pro/Premium
