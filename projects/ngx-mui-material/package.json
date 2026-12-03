@@ -1,6 +1,6 @@
 {
   "name": "ngx-mui-material",
-  "version": "0.1.0-alpha.4",
+  "version": "0.1.0-alpha.5",
   "description": "Material UI and MUI X components for zoneless, signal-based Angular 22+ apps, built on ngx-react-interop: signal inputs, two-way binding, Reactive and Signal Forms, templates instead of render props, ng add.",
   "license": "MIT",
   "author": "Andrey Mokeev (https://github.com/mokeev1995)",

@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [0.1.0-alpha.5] - 2026-12-03
+
 ### Added
 
 - `ngx-mui-material/x-charts`: chart composition. `mui-charts-container`, `mui-charts-data-provider`, `mui-charts-surface`, `mui-charts-wrapper`, the plots (`mui-bar-plot`, `mui-line-plot`, `mui-area-plot`, `mui-mark-plot`, `mui-scatter-plot`, `mui-pie-plot`), `mui-charts-x-axis`, `mui-charts-y-axis`, `mui-charts-grid`, `mui-charts-legend`, `mui-charts-tooltip`, `mui-charts-reference-line`, `mui-charts-axis-highlight`, `mui-charts-clip-path`, and the radial axes (`mui-charts-radial-data-provider`, `mui-charts-rotation-axis`, `mui-charts-radius-axis`, `mui-charts-radial-grid`). Docs pages "Chart composition" and "Radial axes".
