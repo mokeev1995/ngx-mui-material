@@ -8,7 +8,7 @@ import { MuiRouterLink, MuiRouterLinkActive } from 'ngx-mui-material/router';
 
 ## 1. Links on buttons
 
-Put the directive on any wrapper of a MUI button-like component: `mui-button`, `mui-icon-button`, `mui-fab`, `mui-link`, `mui-list-item-button`, `mui-menu-item`, `mui-tab`, `mui-bottom-navigation-action`, `mui-card-action-area` and `mui-pagination-item`. It takes a URL or router commands, like Angular's `routerLink`, and the same options: `queryParams`, `fragment`, `replaceUrl`, `state` and `relativeTo`.
+Put the directive on any wrapper of a MUI button-like component: `mui-button`, `mui-icon-button`, `mui-fab`, `mui-link`, `mui-list-item-button`, `mui-menu-item`, `mui-tab`, `mui-bottom-navigation-action`, `mui-card-action-area` and `mui-pagination-item`. It takes a URL or router commands, like Angular's `routerLink`, and the same options: `queryParams`, `queryParamsHandling`, `fragment`, `preserveFragment`, `relativeTo`, `replaceUrl`, `skipLocationChange`, `state`, `info` and `target`. Relative commands and `queryParamsHandling` follow the router: the `href` updates after each navigation.
 
 {{ NgDocActions.demo('RouterLinksButtonsDemo') }}
 
@@ -23,7 +23,7 @@ A `null` or `undefined` target leaves the component a plain button, so a link ca
 
 ## 2. The active link
 
-`muiRouterLinkActive` marks the link whose target matches the current URL: the component gets `aria-current="page"`. The value `selected` also sets its `selected` prop, which list items, menu items and tabs show as the highlighted state. By default a link is active on its own URL and every URL below it; `[muiRouterLinkActiveOptions]="{ exact: true }"` limits that to the same URL.
+`muiRouterLinkActive` marks the link whose target matches the current URL: the component gets `aria-current="page"`. `ariaCurrentWhenActive` changes that value (`false` leaves it out), and `(isActiveChange)` reports every change. The value `selected` also sets its `selected` prop, which list items, menu items and tabs show as the highlighted state. By default a link is active on its own URL and every URL below it; `[muiRouterLinkActiveOptions]="{ exact: true }"` limits that to the same URL.
 
 {{ NgDocActions.demo('RouterLinksActiveDemo') }}
 

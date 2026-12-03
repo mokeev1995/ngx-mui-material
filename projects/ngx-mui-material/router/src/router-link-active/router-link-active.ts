@@ -1,8 +1,7 @@
-import { Directive, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, type IsActiveMatchOptions } from '@angular/router';
+import { Directive, computed, effect, inject, input, output, untracked } from '@angular/core';
+import { Router, type IsActiveMatchOptions } from '@angular/router';
 import { contributeReactProps } from 'ngx-react-interop';
-import { filter, scan } from 'rxjs';
+import { injectNavigationCount } from '../internal/navigation-count';
 import { MuiRouterLink } from '../router-link/router-link';
 
 const EXACT: IsActiveMatchOptions = {
@@ -20,18 +19,23 @@ const SUBSET: IsActiveMatchOptions = {
 
 /**
  * Marks a `muiRouterLink` as active while the router URL matches its target: the component gets
- * `aria-current="page"` and, with the value `selected`, its `selected` prop (the `Mui-selected`
- * state of list items, menu items and tabs).
+ * `aria-current` (`page` by default) and, with the value `selected`, its `selected` prop (the
+ * `Mui-selected` state of list items, menu items and tabs). The inputs follow Angular's
+ * `RouterLinkActive`; the one difference is that it sets MUI props instead of CSS classes. It must
+ * sit on the same element as `muiRouterLink`.
  *
  * @example
  * ```html
  * <mui-list-item-button muiRouterLink="/inbox" muiRouterLinkActive="selected">Inbox</mui-list-item-button>
  * ```
+ *
+ * @see https://angular.dev/api/router/RouterLinkActive
  */
 @Directive({ selector: '[muiRouterLinkActive]' })
 export class MuiRouterLinkActive {
   private readonly router = inject(Router);
   private readonly link = inject(MuiRouterLink, { self: true });
+  private readonly navigated = injectNavigationCount();
 
   /** `selected` also sets the component's `selected` prop; empty sets only `aria-current`. */
   readonly muiRouterLinkActive = input<'' | 'selected'>('');
@@ -42,15 +46,12 @@ export class MuiRouterLinkActive {
   readonly muiRouterLinkActiveOptions = input<{ exact: boolean } | IsActiveMatchOptions>({
     exact: false,
   });
-
-  /** Counts the finished routings: a new number, not a timestamp, so no two events look equal. */
-  private readonly navigated = toSignal(
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      scan((count) => count + 1, 0),
-    ),
-    { initialValue: 0 },
-  );
+  /** The `aria-current` value of an active link; `false` leaves it out. */
+  readonly ariaCurrentWhenActive = input<
+    'page' | 'step' | 'location' | 'date' | 'time' | boolean | undefined
+  >('page');
+  /** Emits when the link becomes active or inactive. */
+  readonly isActiveChange = output<boolean>();
 
   /** Whether the router URL matches the target of the link. */
   readonly isActive = computed(() => {
@@ -67,10 +68,21 @@ export class MuiRouterLinkActive {
   constructor() {
     contributeReactProps<Record<string, unknown>>(() => {
       if (!this.isActive()) return {};
+      const current = this.ariaCurrentWhenActive();
       return {
-        'aria-current': 'page',
+        ...(current === false || current === undefined
+          ? {}
+          : { 'aria-current': current === true ? 'true' : current }),
         ...(this.muiRouterLinkActive() === 'selected' ? { selected: true } : {}),
       };
+    });
+
+    let previous = false;
+    effect(() => {
+      const active = this.isActive();
+      if (active === previous) return;
+      previous = active;
+      untracked(() => this.isActiveChange.emit(active));
     });
   }
 }

@@ -8,7 +8,7 @@ import { MuiRouterLink, MuiRouterLinkActive } from 'ngx-mui-material/router';
 
 ## 1. Ссылки на кнопках
 
-Поставьте директиву на любую обёртку кнопочного компонента MUI: `mui-button`, `mui-icon-button`, `mui-fab`, `mui-link`, `mui-list-item-button`, `mui-menu-item`, `mui-tab`, `mui-bottom-navigation-action`, `mui-card-action-area` и `mui-pagination-item`. Она принимает адрес или команды роутера, как `routerLink` Angular, и те же параметры: `queryParams`, `fragment`, `replaceUrl`, `state` и `relativeTo`.
+Поставьте директиву на любую обёртку кнопочного компонента MUI: `mui-button`, `mui-icon-button`, `mui-fab`, `mui-link`, `mui-list-item-button`, `mui-menu-item`, `mui-tab`, `mui-bottom-navigation-action`, `mui-card-action-area` и `mui-pagination-item`. Она принимает адрес или команды роутера, как `routerLink` Angular, и те же параметры: `queryParams`, `queryParamsHandling`, `fragment`, `preserveFragment`, `relativeTo`, `replaceUrl`, `skipLocationChange`, `state`, `info` и `target`. Относительные команды и `queryParamsHandling` следуют за роутером: `href` обновляется после каждой навигации.
 
 {{ NgDocActions.demo('RouterLinksButtonsDemo') }}
 
@@ -23,7 +23,7 @@ import { MuiRouterLink, MuiRouterLinkActive } from 'ngx-mui-material/router';
 
 ## 2. Активная ссылка
 
-`muiRouterLinkActive` отмечает ссылку, цель которой совпала с текущим адресом: компонент получает `aria-current="page"`. Значение `selected` ещё и включает проп `selected`, который элементы списка, меню и вкладки показывают как подсвеченное состояние. По умолчанию ссылка активна на своём адресе и на всех адресах ниже; `[muiRouterLinkActiveOptions]="{ exact: true }"` ограничивает это тем же адресом.
+`muiRouterLinkActive` отмечает ссылку, цель которой совпала с текущим адресом: компонент получает `aria-current="page"`. `ariaCurrentWhenActive` меняет это значение (`false` убирает его), а `(isActiveChange)` сообщает о каждой смене. Значение `selected` ещё и включает проп `selected`, который элементы списка, меню и вкладки показывают как подсвеченное состояние. По умолчанию ссылка активна на своём адресе и на всех адресах ниже; `[muiRouterLinkActiveOptions]="{ exact: true }"` ограничивает это тем же адресом.
 
 {{ NgDocActions.demo('RouterLinksActiveDemo') }}
 

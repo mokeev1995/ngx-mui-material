@@ -1,6 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router, type CanActivateFn } from '@angular/router';
+import {
+  ActivatedRoute,
+  provideRouter,
+  Router,
+  type CanActivateFn,
+  type QueryParamsHandling,
+} from '@angular/router';
 import { MuiBottomNavigation } from 'ngx-mui-material/material';
 import { MuiBottomNavigationAction } from 'ngx-mui-material/material';
 import {
@@ -47,6 +53,32 @@ class ButtonHost {
   readonly fragment = signal<string | undefined>(undefined);
   readonly replace = signal(false);
   readonly state = signal<Record<string, unknown> | undefined>(undefined);
+}
+
+@Component({
+  imports: [MuiButton, MuiRouterLink],
+  template: `<mui-button
+    id="opts"
+    [muiRouterLink]="commands()"
+    [queryParams]="{ x: 1 }"
+    [queryParamsHandling]="handling()"
+    [preserveFragment]="preserve()"
+    [skipLocationChange]="skip()"
+    [info]="info()"
+    [target]="target()"
+    [relativeTo]="relativeTo()"
+    >Go</mui-button
+  >`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class OptionsHost {
+  readonly commands = signal<string | readonly unknown[]>('/a');
+  readonly handling = signal<QueryParamsHandling | null>(null);
+  readonly preserve = signal(false);
+  readonly skip = signal(false);
+  readonly info = signal<unknown>(undefined);
+  readonly target = signal<string | undefined>(undefined);
+  readonly relativeTo = signal<ActivatedRoute | null>(null);
 }
 
 @Component({
@@ -161,5 +193,80 @@ describe('MuiRouterLink', () => {
     const links = [...el.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links.filter((href) => href?.endsWith('/a')).length).toBe(2);
     expect(links.some((href) => href?.endsWith('/b'))).toBe(true);
+  });
+
+  describe('options of Angular routerLink', () => {
+    it('merges the current query parameters and follows later routings', async () => {
+      const { el, host } = await renderHost(OptionsHost, setup());
+      const router = TestBed.inject(Router);
+      await router.navigateByUrl('/b?keep=1');
+      host.handling.set('merge');
+      await settle();
+      expect(anchor(el, 'a').getAttribute('href')).toMatch(/\/a\?keep=1&x=1$/);
+      await router.navigateByUrl('/b?keep=2');
+      await settle();
+      expect(anchor(el, 'a').getAttribute('href')).toMatch(/\/a\?keep=2&x=1$/);
+    });
+
+    it('preserves the current query parameters with `preserve`', async () => {
+      const { el, host } = await renderHost(OptionsHost, setup());
+      await TestBed.inject(Router).navigateByUrl('/b?keep=1');
+      host.handling.set('preserve');
+      await settle();
+      expect(anchor(el, 'a').getAttribute('href')).toMatch(/\/a\?keep=1$/);
+    });
+
+    it('keeps the current fragment with preserveFragment', async () => {
+      const { el, host } = await renderHost(OptionsHost, setup());
+      await TestBed.inject(Router).navigateByUrl('/b#frag');
+      host.preserve.set(true);
+      await settle();
+      expect(anchor(el, 'a').getAttribute('href')).toMatch(/#frag$/);
+    });
+
+    it('resolves commands against relativeTo', async () => {
+      const { el, host } = await renderHost(OptionsHost, setup());
+      host.commands.set(['a', 1]);
+      host.relativeTo.set(TestBed.inject(ActivatedRoute));
+      await settle();
+      expect(anchor(el, 'a').getAttribute('href')).toMatch(/\/a\/1\?x=1$/);
+    });
+
+    it('passes skipLocationChange and info to the navigation', async () => {
+      const { el, host } = await renderHost(OptionsHost, setup());
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
+      host.skip.set(true);
+      host.info.set({ from: 'spec' });
+      await settle();
+      anchor(el, 'a').click();
+      await settle();
+      expect(navigate).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ skipLocationChange: true, info: { from: 'spec' } }),
+      );
+      expect(TestBed.inject(Router).url).toBe('/a?x=1');
+    });
+
+    it('leaves a modified click to the browser even with skipLocationChange', async () => {
+      const { el, host } = await renderHost(OptionsHost, setup());
+      host.skip.set(true);
+      await settle();
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true, metaKey: true });
+      anchor(el, 'a').dispatchEvent(event);
+      await settle();
+      expect(event.defaultPrevented).toBe(false);
+      expect(TestBed.inject(Router).url).not.toBe('/a?x=1');
+    });
+
+    it('sets the target and does not intercept a click on another one', async () => {
+      const { el, host } = await renderHost(OptionsHost, setup());
+      host.target.set('_blank');
+      await settle();
+      const link = anchor(el, 'a');
+      expect(link.getAttribute('target')).toBe('_blank');
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+      link.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(false);
+    });
   });
 });

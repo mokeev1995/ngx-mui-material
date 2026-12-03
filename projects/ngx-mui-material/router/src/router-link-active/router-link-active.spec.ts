@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { MuiListItemButton } from 'ngx-mui-material/material';
@@ -15,6 +15,25 @@ const routes = [
   { path: 'a/1', component: Page },
   { path: 'b', component: Page },
 ];
+
+@Component({
+  imports: [MuiListItemButton, MuiRouterLink, MuiRouterLinkActive],
+  template: `
+    <mui-list-item-button
+      id="current"
+      muiRouterLink="/a"
+      muiRouterLinkActive
+      [ariaCurrentWhenActive]="current()"
+      (isActiveChange)="changes.push($event)"
+      >A</mui-list-item-button
+    >
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class CurrentHost {
+  readonly current = signal<'page' | true | false>('page');
+  readonly changes: boolean[] = [];
+}
 
 @Component({
   imports: [MuiListItemButton, MuiRouterLink, MuiRouterLinkActive],
@@ -75,5 +94,28 @@ describe('MuiRouterLinkActive', () => {
     await settle();
     expect(root(el, 'plain').getAttribute('aria-current')).toBe('page');
     expect(root(el, 'plain').classList.contains('Mui-selected')).toBe(false);
+  });
+
+  it('uses the value of ariaCurrentWhenActive and can switch it off', async () => {
+    const { el, host } = await renderHost(CurrentHost, [provideRouter(routes)]);
+    await TestBed.inject(Router).navigateByUrl('/a');
+    await settle();
+    expect(root(el, 'current').getAttribute('aria-current')).toBe('page');
+    host.current.set(true);
+    await settle();
+    expect(root(el, 'current').getAttribute('aria-current')).toBe('true');
+    host.current.set(false);
+    await settle();
+    expect(root(el, 'current').hasAttribute('aria-current')).toBe(false);
+  });
+
+  it('emits isActiveChange when the state changes', async () => {
+    const { host } = await renderHost(CurrentHost, [provideRouter(routes)]);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/a');
+    await settle();
+    await router.navigateByUrl('/b');
+    await settle();
+    expect(host.changes).toEqual([true, false]);
   });
 });
