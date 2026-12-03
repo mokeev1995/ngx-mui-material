@@ -39,7 +39,7 @@
 | 24   | Страница Forms и полная демо-форма                     | ✅     | `ad8e640`    | `fix(forms): address stage 24 review`              | [stage-24](reviews/stage-24.md) |
 | 25   | Charts — типы графиков                                 | ✅     | `873ec94`    | `fix(charts): address stage 25 review`             | [stage-25](reviews/stage-25.md) |
 | 26   | Charts — композиция и функции                          | ✅     | `f5d2380`    | `fix(charts): address stage 26 review`             | [stage-26](reviews/stage-26.md) |
-| 27   | Tree View                                              | ⬜     |              |                                                    |                                 |
+| 27   | Tree View                                              | 🔄     |              |                                                    |                                 |
 | 28   | Scheduler (experimental)                               | ⬜     |              |                                                    |                                 |
 | 29   | Chat (experimental)                                    | ⬜     |              |                                                    |                                 |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ⬜     |              |                                                    |                                 |
@@ -648,12 +648,14 @@
 
 ### Этап 27 — Tree View (`ngx-mui-material/x-tree-view`)
 
-| Экспорт                | Страница           | Селектор               | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| ---------------------- | ------------------ | ---------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiSimpleTreeView      | `simple-tree-view` | `mui-simple-tree-view` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiTreeItem            | `simple-tree-view` | `mui-tree-item`        | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| MuiRichTreeView        | `rich-tree-view`   | `mui-rich-tree-view`   | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| injectTreeViewApiRef() | `rich-tree-view`   | ➖                     | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт                | Страница           | Селектор               | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos  | Preview | Статус  |
+| ---------------------- | ------------------ | ---------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------ | ------- | ------- |
+| MuiSimpleTreeView      | `simple-tree-view` | `mui-simple-tree-view` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5    | ✅      | ✅ done |
+| MuiTreeItem            | `simple-tree-view` | `mui-tree-item`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (page) | ➖      | ✅ done |
+| MuiRichTreeView        | `rich-tree-view`   | `mui-rich-tree-view`   | data     | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7    | ✅      | ✅ done |
+| injectTreeViewApiRef() | `rich-tree-view`   | ➖                     | ➖       | ✅   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page) | ➖      | ✅ done |
+
+Страницы: `tree-view-overview` (быстрый старт, выбор компонента, состояние), `simple-tree-view`, `rich-tree-view`, `tree-view-pro` (плашки Pro). Деревья обоих видов задают состояние как `input()` + `xChange` (D29). `MuiTreeItem` собирает вложенные элементы тем же сборщиком, что и `MuiSimpleTreeView`; вне дерева бросает ошибку (D31).
 
 ### Этап 28 — Scheduler (experimental) (`ngx-mui-material/x-scheduler`)
 
@@ -732,10 +734,10 @@
 
 ### Tree View (этап 27)
 
-- [ ] Overview · Quickstart
-- [ ] Simple Tree View: Items · Selection · Expansion · Customization · Focus
-- [ ] Rich Tree View: Items · Selection · Expansion · Customization · Focus · Label editing
-- [ ] Плашки Pro: Virtualization · Lazy loading · Ordering
+- [x] Overview · Quickstart (`tree-view-overview`)
+- [x] Simple Tree View: Items · Selection · Expansion · Customization · Focus
+- [x] Rich Tree View: Items · Selection · Expansion · Customization · Focus · Label editing (+ API object)
+- [x] Плашки Pro: Virtualization · Lazy loading · Ordering (`tree-view-pro`)
 - [ ] Accessibility · Item customization
 
 ### Scheduler (этап 28)
@@ -798,6 +800,7 @@
 | D28 | 2026-12-03 | Радиальные графики и `ChartsDataProvider` на этапе 25                                                                                                                  | `RadialBarChart`/`RadialLineChart` есть только в Premium (`@mui/x-charts-premium`), их обёртки — вместе с Premium после 1.0. Community даёт радиальные оси для композиции (`ChartsRadialDataProvider`, `ChartsRadiusAxis`, `Unstable_ChartsRotationAxis`, `ChartsRadialGrid`). Страница `radial` и `ChartsDataProvider` (без поверхности и плотов он бесполезен) переходят на этап 26 к композиции. `GaugeContainer` рисует части внутри `<svg>`: он собирает `MuiGaugeReferenceArc`, `MuiGaugeValueArc`, `MuiGaugeValueText` (ADR 0004, 0009), это первый сборщик SVG-детей. Отдельная страница Examples не делается: примеры — демо страниц графиков          |
 | D29 | 2026-12-03 | Состояние графиков — вход и событие, не `model()`                                                                                                                      | `hiddenItems`, `highlightedItem`, `highlightedAxis`, `tooltipItem`, `tooltipAxis` — `input()` плюс событие `xChange` (`highlightedItemChange` ← `onHighlightChange`), а не `model()` по R1: MUI X считает любое заданное значение, `null` тоже, управляемым, и `model()` без привязки передавал бы `undefined` → значение → обратно, и график переставал бы сам вести подсказку и подсветку. `[(x)]` работает как обычно                                                                                                                                                                                                                                        |
 | D30 | 2026-12-03 | Композиция графиков: общий сборщик SVG-частей, HTML-части сами                                                                                                         | `MuiChartsContainer` и `MuiChartsSurface` предоставляют один `CHARTS_SURFACE_COLLECTOR` и собирают графики, оси, сетку, опорные линии, подсветку, clip path и подсказку; `MuiChartsLegend` и `MuiChartsWrapper` — HTML, монтируются сами внутри `MuiChartsDataProvider` (контекст React доходит через scope). Подсказка собирается, но без сборщика монтируется сама (она рисуется порталом). Части SVG вне поверхности бросают понятную ошибку (`ɵrequireChartsSurface`). Контейнер в MUI X 9 называется `ChartsContainer`, поэтому `MuiChartsContainer`; `Unstable_`-имена радиальных компонентов не используются (есть стабильные экспорты из своих модулей) |
+| D31 | 2026-12-04 | Tree View: вложенные элементы собирает сам элемент                                                                                                                     | `MuiSimpleTreeView` и каждый `MuiTreeItem` предоставляют один `TREE_ITEMS_COLLECTOR`; элемент регистрируется у ближайшего предка (`skipSelf`), поэтому дерево рисуется как `ul > li > ul > li`, а не как вложенные хосты Angular. `MuiTreeItem` вне дерева бросает понятную ошибку (`ɵrequireTreeView`). `injectTreeViewApiRef()` возвращает `{ apiRef, ready }`, как `injectGridApiRef()`; типы MUI делают методы API необязательными                                                                                                                                                                                                                          |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 ## После 1.0 — Pro/Premium

@@ -50,6 +50,11 @@ const api: NgDocApi = {
       route: 'x-charts',
       include: 'projects/ngx-mui-material/x-charts/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/x-tree-view',
+      route: 'x-tree-view',
+      include: 'projects/ngx-mui-material/x-tree-view/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

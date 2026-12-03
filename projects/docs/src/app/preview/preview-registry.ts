@@ -148,6 +148,14 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/x/charts/charts-composition/demos/charts-composition-container-demo').then(
       (m) => m.ChartsCompositionContainerDemo,
     ),
+  'simple-tree-view': () =>
+    import('../pages/x/tree-view/simple-tree-view/demos/simple-tree-view-selection-demo').then(
+      (m) => m.SimpleTreeViewSelectionDemo,
+    ),
+  'rich-tree-view': () =>
+    import('../pages/x/tree-view/rich-tree-view/demos/rich-tree-view-items-demo').then(
+      (m) => m.RichTreeViewItemsDemo,
+    ),
   masonry: () =>
     import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
       (m) => m.MasonryBasicDemo,

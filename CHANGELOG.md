@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- `ngx-mui-material/x-tree-view` (`@mui/x-tree-view` Community): `mui-simple-tree-view` with `mui-tree-item` (items nested in the template), `mui-rich-tree-view` (items as data, label editing) and `injectTreeViewApiRef()`. `ng add --packages=x-tree-view`. Docs pages: Tree View overview, Simple Tree View, Rich Tree View and the Pro features note.
+
 ## [0.1.0-alpha.5] - 2026-12-03
 
 ### Added

@@ -87,6 +87,7 @@ export class App {
 | `ngx-mui-material/x-date-pickers` | Date and Time Pickers                              |
 | `ngx-mui-material/x-charts`       | Charts                                             |
 | `ngx-mui-material/x-tree-view`    | Tree View                                          |
+| `ngx-mui-material/x-tree-view`    | Tree View                                          |
 | `ngx-mui-material/x-scheduler`    | Scheduler (experimental)                           |
 | `ngx-mui-material/x-chat`         | Chat (experimental)                                |
 

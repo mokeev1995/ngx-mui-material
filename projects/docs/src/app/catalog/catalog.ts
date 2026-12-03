@@ -680,6 +680,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     'Simple Tree View',
     ['MuiSimpleTreeView', 'MuiTreeItem'],
     'react-tree-view/simple-tree-view/items/',
+    inProgress,
   ),
   x(
     'tree-view',
@@ -688,6 +689,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     'Rich Tree View',
     ['MuiRichTreeView', 'injectTreeViewApiRef'],
     'react-tree-view/rich-tree-view/items/',
+    inProgress,
   ),
   // Scheduler and Chat (pre-release upstream)
   x('scheduler', 28, 'event-calendar', 'Event Calendar', ['MuiEventCalendar'], 'react-scheduler/'),

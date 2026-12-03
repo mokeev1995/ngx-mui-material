@@ -13,7 +13,10 @@
     "packages": {
       "type": "array",
       "description": "MUI X packages to install (the others follow with their stages).",
-      "items": { "type": "string", "enum": ["x-data-grid", "x-date-pickers", "x-charts"] },
+      "items": {
+        "type": "string",
+        "enum": ["x-data-grid", "x-date-pickers", "x-charts", "x-tree-view"]
+      },
       "uniqueItems": true,
       "default": []
     },
