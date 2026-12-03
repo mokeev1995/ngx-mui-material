@@ -30,7 +30,7 @@ A metric is a name, or `{ name, min, max }` for its own range.
 
 ## Axis values
 
-Value labels along an axis come from the `RadarAxis` component of the chart composition (a later stage).
+Value labels along an axis come from MUI's `RadarAxis` component, which this library does not wrap yet.
 
 ## Highlight
 

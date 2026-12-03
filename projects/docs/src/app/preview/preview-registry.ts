@@ -142,6 +142,12 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/x/charts/gauge/demos/gauge-basic-demo').then((m) => m.GaugeBasicDemo),
   radar: () =>
     import('../pages/x/charts/radar/demos/radar-multi-demo').then((m) => m.RadarMultiDemo),
+  radial: () =>
+    import('../pages/x/charts/radial/demos/radial-basic-demo').then((m) => m.RadialBasicDemo),
+  'charts-composition': () =>
+    import('../pages/x/charts/charts-composition/demos/charts-composition-container-demo').then(
+      (m) => m.ChartsCompositionContainerDemo,
+    ),
   masonry: () =>
     import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
       (m) => m.MasonryBasicDemo,

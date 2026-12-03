@@ -635,8 +635,14 @@ export const CATALOG: readonly CatalogEntry[] = [
     26,
     'radial',
     'Radial Axes',
-    ['MuiChartsRadialDataProvider'],
+    [
+      'MuiChartsRadialDataProvider',
+      'MuiChartsRotationAxis',
+      'MuiChartsRadiusAxis',
+      'MuiChartsRadialGrid',
+    ],
     'react-charts/radial-axes/',
+    inProgress,
   ),
   x(
     'charts',
@@ -645,7 +651,8 @@ export const CATALOG: readonly CatalogEntry[] = [
     'Chart composition',
     [
       'MuiChartsDataProvider',
-      'MuiChartContainer',
+      'MuiChartsContainer',
+      'MuiChartsWrapper',
       'MuiChartsSurface',
       'MuiBarPlot',
       'MuiLinePlot',
@@ -663,6 +670,7 @@ export const CATALOG: readonly CatalogEntry[] = [
       'MuiChartsClipPath',
     ],
     'react-charts/composition/',
+    inProgress,
   ),
   // Tree View
   x(

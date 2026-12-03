@@ -41,7 +41,7 @@ A chart without `width` fills its parent and follows its size; give it a `height
 | `mui-gauge`, `mui-gauge-container` | [Gauge](/x/charts/gauge)           |
 | `mui-radar-chart`                  | [Radar Chart](/x/charts/radar)     |
 
-Heatmap, Funnel and Sankey charts are [Pro](/x/charts/charts-pro-premium); radial bar and line charts and Candlestick are Premium. The Community package has the radial axes, which come with the composition page.
+Heatmap, Funnel and Sankey charts are [Pro](/x/charts/charts-pro-premium); radial bar and line charts and Candlestick are Premium. The Community package has the radial axes: see [radial axes](/x/charts/radial).
 
 ## Examples
 

@@ -41,7 +41,7 @@ export class SalesChart {
 | `mui-gauge`, `mui-gauge-container` | [Шкала](/x/charts/gauge)                 |
 | `mui-radar-chart`                  | [Лепестковая диаграмма](/x/charts/radar) |
 
-Heatmap, Funnel и Sankey входят в [Pro](/x/charts/charts-pro-premium); радиальные столбцы и линии и Candlestick — в Premium. В Community-пакете есть радиальные оси, они появятся вместе со страницей композиции.
+Heatmap, Funnel и Sankey входят в [Pro](/x/charts/charts-pro-premium); радиальные столбцы и линии и Candlestick — в Premium. В Community-пакете есть радиальные оси: см. [радиальные оси](/x/charts/radial).
 
 ## Примеры
 

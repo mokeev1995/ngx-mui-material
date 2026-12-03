@@ -56,4 +56,4 @@ Arcs grow to new values; `[skipAnimation]="true"` turns it off.
 
 ## Composition
 
-Composition of plots, axes and legends in your own SVG is the subject of the [chart composition](https://mui.com/x/react-charts/composition/) page of a later stage of this library: a chart element accepts no SVG children for now.
+A chart element accepts no SVG children. To place plots, axes, a legend or reference lines yourself, build the chart from its parts: see [chart composition](/x/charts/charts-composition).
