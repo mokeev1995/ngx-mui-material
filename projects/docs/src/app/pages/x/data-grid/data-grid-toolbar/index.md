@@ -20,7 +20,7 @@ These components read the grid through React context, so they work only inside t
 
 ## Accessibility
 
-The toolbar has `role="toolbar"` and moves focus between its buttons with the arrow keys.
+The toolbar has `role="toolbar"` and moves focus between its buttons with the arrow keys. The quick filter trigger and clear button show only an icon, so give each an `aria-label`.
 
 ## API
 
