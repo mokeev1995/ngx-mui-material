@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [0.1.0-beta.2] - 2026-12-04
+
 ### Added
 
 - `mui-number-field` (new entry point `ngx-mui-material/number-field`, optional peer `@base-ui/react`): a number field on Base UI's `NumberField` in Material UI's look, a `number | null` form control with step buttons, arrow keys, wheel, `min`/`max`/`step`, `format` and `locale` (ADR 0012).
