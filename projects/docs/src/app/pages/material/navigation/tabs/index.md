@@ -30,6 +30,12 @@ MUI documentation: <https://mui.com/material-ui/react-tabs/>.
 
 {{ NgDocActions.demo('TabsVerticalDemo') }}
 
+## Wrapped labels
+
+`[wrapped]="true"` lets a long label break onto a second line instead of being cut off.
+
+{{ NgDocActions.demo('TabsWrappedDemo') }}
+
 ## Icons
 
 Give the icon as `<ng-template #icon>` inside the tab; `iconPosition` is `top`, `bottom`, `start` or `end`.
@@ -62,11 +68,12 @@ Nav tabs: each tab is a link, and `value` follows the current URL. `muiRouterLin
 - The tabs are collected by `mui-tabs` (ADR 0004): it gives each its `selected` state and the change handler, so put `mui-tab` directly in `mui-tabs`; `@for` and `@if` work. A `mui-tab` outside `mui-tabs` throws in React: MUI's tab needs its tabs.
 - A collected tab has no `reactSlot`: give the icon as `<ng-template #icon>` (or the `icon` input as a string).
 - `aria-label` and `aria-labelledby` of `mui-tabs` go to the tab list, as in MUI.
-- Not yet in the demos: nav tabs with router links (see the Router guide, stage 18) and the animated indicator of the experimental API.
 
 ## Accessibility
 
-MUI gives the list `role="tablist"` and the tabs `role="tab"` with `aria-selected`, and moves between tabs with the arrow keys. Name the tablist with `aria-label` and tie each panel to its tab with `aria-labelledby`.
+MUI gives the list `role="tablist"` and the tabs `role="tab"` with `aria-selected`, and moves between tabs with the arrow keys. Name the tablist with `aria-label` and tie each panel to its tab with `aria-labelledby`. Put `id` and `aria-controls` on each `mui-tab` as attributes (`[attr.id]`, `[attr.aria-controls]`).
+
+{{ NgDocActions.demo('TabsAccessibleDemo') }}
 
 ## API
 

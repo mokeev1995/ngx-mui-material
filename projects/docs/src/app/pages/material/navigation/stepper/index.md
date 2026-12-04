@@ -14,6 +14,24 @@ With `[nonLinear]` and a `mui-step-button` in each step the user may open any st
 
 {{ NgDocActions.demo('StepperNonLinearDemo') }}
 
+## Linear with optional steps
+
+A `mui-step-label` takes `optional` (a string) for a step that may be skipped. The stepper does not track skipped steps: you leave such a step without `[completed]`.
+
+{{ NgDocActions.demo('StepperLinearDemo') }}
+
+## Alternative label
+
+`[alternativeLabel]="true"` puts the labels under the step icons.
+
+{{ NgDocActions.demo('StepperAlternativeLabelDemo') }}
+
+## Error step
+
+`[error]="true"` on a `mui-step-label` marks the step; use `optional` for the message under it.
+
+{{ NgDocActions.demo('StepperErrorDemo') }}
+
 ## Vertical
 
 `orientation="vertical"` and a `mui-step-content` in each step: the content of the active step unfolds under its label.
@@ -35,7 +53,7 @@ With `[nonLinear]` and a `mui-step-button` in each step the user may open any st
 - The steps are collected by `mui-stepper`, and the label, button and content by their `mui-step` (ADR 0004): MUI passes each step its index, the active state and the connector. Put `mui-step` directly in `mui-stepper` and the parts directly in `mui-step`; `@for` and `@if` work. Anything else placed directly in them is not rendered.
 - A `mui-step-connector` in the stepper replaces the default connector.
 - A `mui-step-button` holds the step's text (and takes `icon` and `optional`); a `mui-step-label` inside it is not supported, use `mui-step-label` alone for steps that are not clickable.
-- Not yet in the demos: custom icons and connectors, error steps, alternative label and the optional step (all work through the inputs of the parts).
+- Not yet in the demos: custom icons, custom connectors and the progress variant of the customized stepper (they work through the inputs of the parts).
 
 ## Accessibility
 

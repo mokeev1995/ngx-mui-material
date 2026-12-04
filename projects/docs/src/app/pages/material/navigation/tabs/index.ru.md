@@ -30,6 +30,12 @@
 
 {{ NgDocActions.demo('TabsVerticalDemo') }}
 
+## Перенос длинных подписей
+
+`[wrapped]="true"` позволяет длинной подписи перенестись на вторую строку, а не обрезаться.
+
+{{ NgDocActions.demo('TabsWrappedDemo') }}
+
 ## Значки
 
 Значок передают как `<ng-template #icon>` внутри вкладки; `iconPosition` — `top`, `bottom`, `start` или `end`.
@@ -62,11 +68,12 @@
 - Вкладки собирает `mui-tabs` (ADR 0004): он задаёт каждой состояние `selected` и обработчик смены, поэтому кладите `mui-tab` прямо в `mui-tabs`; `@for` и `@if` работают. `mui-tab` вне `mui-tabs` вызовет ошибку в React: вкладке MUI нужны её вкладки.
 - У собираемой вкладки нет `reactSlot`: значок передают как `<ng-template #icon>` (или входом `icon` строкой).
 - `aria-label` и `aria-labelledby` у `mui-tabs` попадают на список вкладок, как в MUI.
-- В примерах пока нет: вкладок-навигации с router-ссылками (гайд по Router, этап 18) и анимированного индикатора экспериментального API.
 
 ## Доступность
 
-MUI даёт списку `role="tablist"`, а вкладкам `role="tab"` с `aria-selected` и переключает вкладки стрелками. Назовите список через `aria-label` и свяжите панели с вкладками через `aria-labelledby`.
+MUI даёт списку `role="tablist"`, а вкладкам `role="tab"` с `aria-selected` и переключает вкладки стрелками. Назовите список через `aria-label` и свяжите панели с вкладками через `aria-labelledby`. Задайте `id` и `aria-controls` у каждого `mui-tab` атрибутами (`[attr.id]`, `[attr.aria-controls]`).
+
+{{ NgDocActions.demo('TabsAccessibleDemo') }}
 
 ## API
 

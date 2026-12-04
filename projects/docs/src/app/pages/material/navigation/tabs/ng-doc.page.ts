@@ -9,6 +9,8 @@ import { TabsIconsDemo } from './demos/tabs-icons-demo';
 import { TabsScrollableDemo } from './demos/tabs-scrollable-demo';
 import { TabsVariantsDemo } from './demos/tabs-variants-demo';
 import { TabsVerticalDemo } from './demos/tabs-vertical-demo';
+import { TabsWrappedDemo } from './demos/tabs-wrapped-demo';
+import { TabsAccessibleDemo } from './demos/tabs-accessible-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -18,6 +20,8 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiTab],
   demos: {
+    TabsWrappedDemo,
+    TabsAccessibleDemo,
     TabsRouterDemo,
     TabsBasicDemo,
     TabsColoredDemo,

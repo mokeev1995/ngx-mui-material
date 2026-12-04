@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- Stepper demos Linear with optional steps, Alternative label and Error step; Tabs demos Wrapped labels and Accessibility panels.
+
 ## [1.0.0-beta.1] - 2026-12-04
 
 Versioning moves from `0.1.0-beta.N` to `1.0.0-beta.N`: the API is the one planned for `1.0.0`, and the pre-releases now count towards it.
