@@ -90,6 +90,10 @@ Output `click` нет: подпишитесь на нативное событи
 
 {{ NgDocActions.playground('IconButtonPlayground') }}
 
+## Сторонняя библиотека маршрутизации
+
+Кнопка, которая переходит по адресу, использует маршрутизатор Angular, а не React: добавьте `muiRouterLink`, и кнопка станет ссылкой с клиентской навигацией. См. [Router links](/integration/router-links).
+
 ## Особенности Angular
 
 - Каждый prop MUI — input с тем же именем и типом: `[variant]`, `[color]`, `[sx]`, `[slotProps]`… Булевы props задаются как свойства: `[disabled]="true"`.

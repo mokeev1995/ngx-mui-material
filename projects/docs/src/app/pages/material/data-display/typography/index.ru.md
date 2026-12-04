@@ -30,6 +30,10 @@ Typography выводит текст одним из стилей темы с п
 
 {{ NgDocActions.playground('TypographyPlayground') }}
 
+## Тема
+
+Варианты типографики (шрифты, размеры, начертания) берутся из темы: задайте их в `typography` темы, которую вы передаёте в `withMuiTheme`. См. [Theming](/customization/theming).
+
 ## Особенности Angular
 
 Заголовки на странице документа — это `mui-typography` с `component`, который соответствует структуре документа. Сами стили меняются темой (гайд Theming).

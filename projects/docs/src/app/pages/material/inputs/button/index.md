@@ -90,6 +90,10 @@ Navigation with the Angular router comes with the `muiRouterLink` directive (sta
 
 {{ NgDocActions.playground('IconButtonPlayground') }}
 
+## Third-party routing library
+
+A button that navigates uses the Angular router, not a React one: add `muiRouterLink` and the button renders as a link with client-side navigation. See [Router links](/integration/router-links).
+
 ## Angular specifics
 
 - Every MUI prop is an input with the same name and type: `[variant]`, `[color]`, `[sx]`, `[slotProps]`… Boolean props are bound as properties: `[disabled]="true"`.

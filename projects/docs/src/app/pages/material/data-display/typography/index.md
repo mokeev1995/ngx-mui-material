@@ -30,6 +30,10 @@ MUI documentation: <https://mui.com/material-ui/typography/>.
 
 {{ NgDocActions.playground('TypographyPlayground') }}
 
+## Theme
+
+The typography variants (fonts, sizes, weights) come from the theme: set them in `typography` of the theme you pass to `withMuiTheme`. See [Theming](/customization/theming).
+
 ## Angular specifics
 
 Headings in a page of documents use `mui-typography` with a `component` that matches the document outline. Changing the styles themselves is a theme matter (the Theming guide).
