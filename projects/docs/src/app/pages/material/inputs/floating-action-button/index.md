@@ -18,6 +18,12 @@ A circular FAB holds an icon and needs an `aria-label`; `variant="extended"` add
 
 Showing and hiding a FAB with the `Zoom` transition comes with the transitions (stage 17).
 
+## Animation
+
+Wrap a `mui-fab` in `mui-zoom` to animate it in and out; here a toggle swaps two buttons.
+
+{{ NgDocActions.demo('FloatingActionButtonAnimationDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('FabPlayground') }}

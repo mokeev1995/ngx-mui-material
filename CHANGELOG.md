@@ -9,6 +9,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 - Docs: the Menu page no longer renders a permanently open menu (a stray dropdown in the top-left corner that covered the page, locked scrolling and hid the page from assistive technology); the playground now uses the menu list.
 - Docs: the footer is limited to the content area and no longer runs under the sidebar on any screen width.
 
+### Added
+
+- Demos: Floating action button Animation, Button group Split button, Progress Interactive integration, Skeleton Facebook-style card, Card Complex interaction.
+
 ## [1.0.0-rc.2] - 2026-12-04
 
 ### Fixed

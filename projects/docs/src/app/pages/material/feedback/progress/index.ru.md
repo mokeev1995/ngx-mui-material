@@ -36,6 +36,12 @@
 
 {{ NgDocActions.demo('ProgressDelayDemo') }}
 
+## Прогресс в действии
+
+Кнопка, вокруг которой во время работы показывается индикатор.
+
+{{ NgDocActions.demo('ProgressInteractiveDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('ProgressPlayground') }}

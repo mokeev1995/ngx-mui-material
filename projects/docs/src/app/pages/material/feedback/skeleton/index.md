@@ -30,6 +30,12 @@ Several skeletons compose the placeholder of a card: a rectangle for the picture
 
 {{ NgDocActions.demo('SkeletonYoutubeDemo') }}
 
+## Facebook-style card
+
+A card with an avatar, a title and an image. A switch toggles between the skeleton and the loaded content.
+
+{{ NgDocActions.demo('SkeletonFacebookDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('SkeletonPlayground') }}

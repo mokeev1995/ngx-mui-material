@@ -38,6 +38,12 @@ A card with a media player layout: a content column, a cover on the side and tra
 
 {{ NgDocActions.demo('CardUiControlsDemo') }}
 
+## Complex interaction
+
+A card whose actions expand a `mui-collapse` with more content.
+
+{{ NgDocActions.demo('CardComplexInteractionDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('CardPlayground') }}

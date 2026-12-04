@@ -7,6 +7,7 @@ import { CardMediaDemo } from './demos/card-media-demo';
 import { CardHeaderDemo } from './demos/card-header-demo';
 import { CardActionAreaDemo } from './demos/card-action-area-demo';
 import { CardUiControlsDemo } from './demos/card-ui-controls-demo';
+import { CardComplexInteractionDemo } from './demos/card-complex-interaction-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -16,6 +17,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiCardContent],
   demos: {
+    CardComplexInteractionDemo,
     CardUiControlsDemo,
     CardBasicDemo,
     CardOutlinedDemo,

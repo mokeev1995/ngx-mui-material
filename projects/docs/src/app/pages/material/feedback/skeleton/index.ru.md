@@ -30,6 +30,12 @@ Skeleton — серая заглушка в форме содержимого, �
 
 {{ NgDocActions.demo('SkeletonYoutubeDemo') }}
 
+## Карточка в стиле соцсети
+
+Карточка с аватаром, заголовком и картинкой. Переключатель меняет скелетон и готовое содержимое.
+
+{{ NgDocActions.demo('SkeletonFacebookDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('SkeletonPlayground') }}

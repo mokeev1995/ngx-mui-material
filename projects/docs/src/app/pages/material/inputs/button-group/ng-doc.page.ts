@@ -7,6 +7,7 @@ import { ButtonGroupSizesColorsDemo } from './demos/button-group-sizes-colors-de
 import { ButtonGroupVerticalDemo } from './demos/button-group-vertical-demo';
 import { ButtonGroupDisableElevationDemo } from './demos/button-group-disable-elevation-demo';
 import { ButtonGroupLoadingDemo } from './demos/button-group-loading-demo';
+import { ButtonGroupSplitDemo } from './demos/button-group-split-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -17,6 +18,7 @@ const page: NgDocPage = {
   order: 2,
   imports: [MuiButton],
   demos: {
+    ButtonGroupSplitDemo,
     ButtonGroupBasicDemo,
     ButtonGroupVariantsDemo,
     ButtonGroupSizesColorsDemo,

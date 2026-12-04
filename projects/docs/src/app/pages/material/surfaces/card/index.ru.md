@@ -38,6 +38,12 @@ MUI документация: <https://mui.com/material-ui/react-card/>.
 
 {{ NgDocActions.demo('CardUiControlsDemo') }}
 
+## Раскрывающаяся карточка
+
+Карточка, в действиях которой раскрывается `mui-collapse` с дополнительным содержимым.
+
+{{ NgDocActions.demo('CardComplexInteractionDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('CardPlayground') }}

@@ -18,6 +18,12 @@
 
 Показ и скрытие FAB через переход `Zoom` появятся вместе с переходами (этап 17).
 
+## Анимация
+
+Оберните `mui-fab` в `mui-zoom`, чтобы он плавно появлялся и исчезал; здесь переключатель меняет две кнопки.
+
+{{ NgDocActions.demo('FloatingActionButtonAnimationDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('FabPlayground') }}

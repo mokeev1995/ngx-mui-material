@@ -40,6 +40,12 @@
 
 {{ NgDocActions.demo('ButtonGroupLoadingDemo') }}
 
+## Разделённая кнопка
+
+Группа кнопок с меню: основная кнопка выполняет действие, кнопка со стрелкой открывает `mui-menu` рядом с ней.
+
+{{ NgDocActions.demo('ButtonGroupSplitDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('ButtonGroupPlayground') }}

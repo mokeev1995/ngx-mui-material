@@ -6,6 +6,7 @@ import { ProgressDeterminateDemo } from './demos/progress-determinate-demo';
 import { ProgressLabelDemo } from './demos/progress-label-demo';
 import { ProgressLinearDemo } from './demos/progress-linear-demo';
 import { ProgressDelayDemo } from './demos/progress-delay-demo';
+import { ProgressInteractiveDemo } from './demos/progress-interactive-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -14,6 +15,7 @@ const page: NgDocPage = {
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
   demos: {
+    ProgressInteractiveDemo,
     ProgressDelayDemo,
     ProgressBasicDemo,
     ProgressDeterminateDemo,

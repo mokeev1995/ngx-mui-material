@@ -40,6 +40,12 @@ A button of the group can show `loading` like any button.
 
 {{ NgDocActions.demo('ButtonGroupLoadingDemo') }}
 
+## Split button
+
+A button group with a menu: the main button acts, the arrow button opens `mui-menu` anchored to it.
+
+{{ NgDocActions.demo('ButtonGroupSplitDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ButtonGroupPlayground') }}

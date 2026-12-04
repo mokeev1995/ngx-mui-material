@@ -36,6 +36,12 @@ Show a progress indicator only after a delay, so that fast operations do not fla
 
 {{ NgDocActions.demo('ProgressDelayDemo') }}
 
+## Interactive integration
+
+A button that shows a spinner around it while a task runs; the spinner is placed over the button.
+
+{{ NgDocActions.demo('ProgressInteractiveDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ProgressPlayground') }}
