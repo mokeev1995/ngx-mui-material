@@ -120,6 +120,16 @@ class Stepping {
   readonly committed: Value[] = [];
 }
 
+@Component({
+  imports: [MuiNumberField],
+  template: `<mui-number-field [(value)]="value" [format]="format" locale="de-DE" />`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class Formatted {
+  readonly value = signal<Value>(1234.5);
+  readonly format = { style: 'currency', currency: 'EUR' } as const;
+}
+
 const press = (el: HTMLElement, label: string) =>
   el.querySelector<HTMLElement>(`button[aria-label="${label}"]`)!;
 
@@ -180,8 +190,9 @@ describe('MuiNumberField', () => {
     expect(host.committed.at(-1)).toBe(8);
   });
 
-  it('formats with the locale', async () => {
-    const { el } = await renderHost(Plain);
-    expect(input(el).value).toBe('4');
+  it('shows the value formatted with the format and locale, the model stays a number', async () => {
+    const { el, host } = await renderHost(Formatted);
+    expect(input(el).value.replace(/\u00a0/g, ' ')).toBe('1.234,50 €');
+    expect(host.value()).toBe(1234.5);
   });
 });

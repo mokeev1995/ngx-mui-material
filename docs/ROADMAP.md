@@ -43,7 +43,7 @@
 | 28   | Scheduler (experimental)                               | ✅     | `f564a17`    | `fix(scheduler): address stage 28 review`          | [stage-28](reviews/stage-28.md) |
 | 29   | Chat (experimental)                                    | ✅     | `f8bebfd`    | `fix(chat): address stage 29 review`               | [stage-29](reviews/stage-29.md) |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`    | `docs(repo): record stage 30 review`               | [stage-30](reviews/stage-30.md) |
-| 31   | NumberField (Base UI, ADR 0012)                        | 🟡     |              |                                                    |                                 |
+| 31   | NumberField (Base UI, ADR 0012)                        | ✅     | `72a7da5`    | `fix(material): address stage 31 review`           | [stage-31](reviews/stage-31.md) |
 | 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | ⬜     |              |                                                    |                                 |
 | 33   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
 
@@ -189,7 +189,7 @@
 - [x] 31.1 Spec (контракт формы: `[(value)]`, Reactive Forms, `ngModel`, Signal Forms; `number | null`; min/max/step; ввод 20 символов подряд не теряется) → red
 - [x] 31.2 `internal/number-field-view.ts` (Base UI `NumberField` + `FormControl`/`OutlinedInput`/`InputLabel`/`FormHelperText`/кнопки ± MUI) и `MuiNumberField` в отдельной точке входа `ngx-mui-material/number-field` (иначе `material` требовал бы необязательный peer `@base-ui/react`)
 - [x] 31.3 Страница EN + RU, демо по разделам MUI, playground, превью, каталог, пример в Forms
-- [ ] 31.4 `check:props`, CHANGELOG, `verify`, ревью, релиз `0.1.0-beta.2`
+- [x] 31.4 `check:props`, CHANGELOG, `verify`, ревью, релиз `0.1.0-beta.2`
 
 ### Этап 32 — Хвосты до 1.0 (триаж от 2026-12-04)
 
