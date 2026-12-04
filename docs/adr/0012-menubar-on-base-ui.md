@@ -17,3 +17,7 @@ The Material UI page [Menubar](https://mui.com/material-ui/react-menubar/) is no
 
 - Theme changes reach the bar through the MUI theme; Base UI's own behavior (keyboard, roles) is untouched.
 - `@base-ui/react` is a dev dependency of the repository; `ng add` does not install it (docs say so).
+
+## Addendum (2026-12-04): NumberField
+
+`mui-number-field` follows the same rule. `@mui/material` 9.6 exports no `NumberField`; its page styles Base UI's `NumberField` with `FormControl`, `OutlinedInput` and `IconButton`. `internal/number-field-view.ts` does that, and `MuiNumberField` (its own entry point `ngx-mui-material/number-field`, so that `material` does not need the optional peer `@base-ui/react`) is a form control with a `number | null` value. Base UI keeps the typed text while the input has focus, so a programmatic change shows once the field is left.

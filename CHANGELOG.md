@@ -6,6 +6,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- `mui-number-field` (new entry point `ngx-mui-material/number-field`, optional peer `@base-ui/react`): a number field on Base UI's `NumberField` in Material UI's look, a `number | null` form control with step buttons, arrow keys, wheel, `min`/`max`/`step`, `format` and `locale` (ADR 0012).
 - `withMuiFormErrors()` accepts a function (run in an injection context, read on every message), so error messages follow a change of language at runtime.
 - Tests for changing the locale of the date pickers at runtime (month names, field format, texts, validation messages) without a reload.
 

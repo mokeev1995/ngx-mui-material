@@ -33,6 +33,7 @@ import {
   MuiToggleButton,
   MuiToggleButtonGroup,
 } from 'ngx-mui-material/material';
+import { MuiNumberField } from 'ngx-mui-material/number-field';
 import {
   MuiDateField,
   MuiDatePicker,
@@ -102,6 +103,7 @@ const FIELDS = [
     MuiNativeSelect,
     MuiRadio,
     MuiRadioGroup,
+    MuiNumberField,
     MuiRating,
     MuiSelect,
     MuiSlider,
@@ -259,6 +261,7 @@ const FIELDS = [
       /></mui-form-control-label>
       <mui-slider [aria-label]="l.budget" valueLabelDisplay="auto" formControlName="budget" />
       <mui-rating [aria-label]="l.experience" formControlName="experience" />
+      <mui-number-field [label]="l.guests" [min]="0" formControlName="guests" />
       <mui-date-picker [label]="l.birthday" formControlName="birthday" name="birthday" />
       <mui-date-field [label]="l.arrival" formControlName="arrival" />
       <mui-time-picker [label]="l.callTime" formControlName="callTime" name="callTime" />
@@ -400,6 +403,7 @@ export class RegistrationReactiveForms extends RegistrationBase {
     newsletter: new FormControl(true, { nonNullable: true }),
     budget: new FormControl<number[]>([20, 80], { nonNullable: true }),
     experience: new FormControl<number | null>(null),
+    guests: new FormControl<number | null>(null, [Validators.min(1), Validators.max(10)]),
     birthday: new FormControl<Dayjs | null>(null, [
       Validators.required,
       (c: AbstractControl<Dayjs | null>) => (isAdult(c.value, this.now()) ? null : { adult: true }),

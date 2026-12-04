@@ -86,6 +86,7 @@ Everything except Angular is an optional peer dependency: install only what the 
 | --------------------------------- | -------------------------------------------------- |
 | `ngx-mui-material`                | `provideMui`, theme, DOM attributes, forms helpers |
 | `ngx-mui-material/material`       | Material UI components                             |
+| `ngx-mui-material/number-field`   | Number field (needs `@base-ui/react`)              |
 | `ngx-mui-material/lab`            | Material UI Lab                                    |
 | `ngx-mui-material/menubar`        | Menubar                                            |
 | `ngx-mui-material/router`         | `muiRouterLink`                                    |

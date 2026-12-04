@@ -27,6 +27,7 @@ export function emptyRegistration(): Registration {
     newsletter: true,
     budget: [20, 80],
     experience: null,
+    guests: null,
     birthday: null,
     arrival: null,
     callTime: null,

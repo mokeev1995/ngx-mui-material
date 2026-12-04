@@ -67,6 +67,7 @@ export interface Registration {
   newsletter: boolean;
   budget: number[];
   experience: number | null;
+  guests: number | null;
   birthday: Dayjs | null;
   arrival: Dayjs | null;
   callTime: Dayjs | null;
@@ -139,6 +140,7 @@ export const LABELS = {
   newsletter: t({ en: 'Send me the newsletter', ru: 'Подписка на рассылку' }),
   budget: t({ en: 'Budget', ru: 'Бюджет' }),
   experience: t({ en: 'How experienced are you', ru: 'Насколько вы опытны' }),
+  guests: t({ en: 'Guests (1–10)', ru: 'Гости (1–10)' }),
   birthday: t({ en: 'Date of birth', ru: 'Дата рождения' }),
   callTime: t({ en: 'Best time to call', ru: 'Удобное время звонка' }),
   slot: t({ en: 'Event slot', ru: 'Слот мероприятия' }),

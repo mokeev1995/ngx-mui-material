@@ -37,6 +37,7 @@ import {
   MuiToggleButton,
   MuiToggleButtonGroup,
 } from 'ngx-mui-material/material';
+import { MuiNumberField } from 'ngx-mui-material/number-field';
 import { type Dayjs } from 'dayjs';
 import {
   MuiDateField,
@@ -108,6 +109,7 @@ const FIELDS = [
     MuiNativeSelect,
     MuiRadio,
     MuiRadioGroup,
+    MuiNumberField,
     MuiRating,
     MuiSelect,
     MuiSlider,
@@ -301,6 +303,7 @@ const FIELDS = [
         [(ngModel)]="model.budget"
       />
       <mui-rating [aria-label]="l.experience" name="experience" [(ngModel)]="model.experience" />
+      <mui-number-field [label]="l.guests" [min]="0" name="guests" [(ngModel)]="model.guests" />
       <mui-date-picker
         [label]="l.birthday"
         name="birthday"

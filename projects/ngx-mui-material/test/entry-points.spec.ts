@@ -18,6 +18,7 @@ const entryPointLoaders: Record<string, () => Promise<Record<string, unknown>>> 
   './x-tree-view': () => import('ngx-mui-material/x-tree-view'),
   './x-scheduler': () => import('ngx-mui-material/x-scheduler'),
   './x-chat': () => import('ngx-mui-material/x-chat'),
+  './number-field': () => import('ngx-mui-material/number-field'),
   // <entry-point-loaders>
 };
 

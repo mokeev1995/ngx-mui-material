@@ -219,6 +219,10 @@ export const CATALOG: readonly CatalogEntry[] = [
     ...control,
     status: 'stable',
   }),
+  material('inputs', 7, 'number-field', 'Number Field', ['MuiNumberField'], {
+    ...control,
+    status: 'stable',
+  }),
   material('inputs', 8, 'slider', 'Slider', ['MuiSlider'], { ...control, status: 'stable' }),
   material('inputs', 8, 'switch', 'Switch', ['MuiSwitch'], { ...control, status: 'stable' }),
   material(

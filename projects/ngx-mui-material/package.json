@@ -33,7 +33,7 @@
     "@angular/core": ">=22.0.0",
     "@angular/forms": ">=22.0.0",
     "@angular/router": ">=22.0.0",
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^9.0.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
@@ -110,6 +110,7 @@
     "./x-charts": "./x-charts/src/public-api.ts",
     "./x-tree-view": "./x-tree-view/src/public-api.ts",
     "./x-scheduler": "./x-scheduler/src/public-api.ts",
-    "./x-chat": "./x-chat/src/public-api.ts"
+    "./x-chat": "./x-chat/src/public-api.ts",
+    "./number-field": "./number-field/src/public-api.ts"
   }
 }

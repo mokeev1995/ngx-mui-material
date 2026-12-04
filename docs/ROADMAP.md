@@ -43,8 +43,9 @@
 | 28   | Scheduler (experimental)                               | ✅     | `f564a17`    | `fix(scheduler): address stage 28 review`          | [stage-28](reviews/stage-28.md) |
 | 29   | Chat (experimental)                                    | ✅     | `f8bebfd`    | `fix(chat): address stage 29 review`               | [stage-29](reviews/stage-29.md) |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`    | `docs(repo): record stage 30 review`               | [stage-30](reviews/stage-30.md) |
-| 31   | Хвосты до 1.0 (триаж незакрытых задач)                 | ⬜     |              |                                                    |                                 |
-| 32   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
+| 31   | NumberField (Base UI, ADR 0012)                        | 🟡     |              |                                                    |                                 |
+| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | ⬜     |              |                                                    |                                 |
+| 33   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
 
 ## Активные гейты `npm run verify`
 
@@ -59,7 +60,7 @@
 
 ### Публикация в npm (напоминание пользователю обязательно)
 
-- [ ] REL1 С этапа 23: после каждого этапа новая `0.1.0-alpha.N` (с этапа 30 — `0.1.0-beta.N`, на этапе 31 — `1.0.0-rc.1`) через тег `vX.Y.Z-alpha.N` (skill `release`); первый тег проверяет workflow, публикация с `--tag alpha`.
+- [ ] REL1 С этапа 23: после каждого этапа новая `0.1.0-alpha.N` (с этапа 30 — `0.1.0-beta.N`, на этапе 33 — `1.0.0-rc.1`) через тег `vX.Y.Z-alpha.N` (skill `release`); первый тег проверяет workflow, публикация с `--tag alpha`.
 - [x] NPM1 (2026-12-03: `0.1.0-alpha.1` опубликована вручную, Trusted Publishing настроен; осталось проверить workflow на `0.1.0-alpha.2` и «Require two-factor…») **Напомнить пользователю о первой публикации** сразу после первого этапа, после которого библиотеку полезно ставить (план — этап 5 или 6), и повторять в конце каждого следующего этапа до подтверждения. Шаги: `npm install -g npm@latest` → `npm run build` → `npm login` → `cd dist/ngx-mui-material && npm publish --access public` (или `npm stage publish` + 2FA) → trusted publisher на npmjs.com (GitHub Actions: `mokeev1995` / `ngx-mui-material` / `release.yml`) или `npm trust github ngx-mui-material --file release.yml --repo mokeev1995/ngx-mui-material --allow-publish` → первый релиз через workflow в течение 2 дней → «Require two-factor authentication and disallow tokens». Причина: npm привязывает Trusted Publishing только к существующему пакету (D10).
 - [x] NPM2 Тесты для `tools/semver-at-least.mjs` (`npm run test:tools`)
 
@@ -181,7 +182,16 @@
 - [x] 30.4 Compat-матрица, Supported platforms, `test:ng-add` на 22 и latest (матрица CI)
 - [x] 30.5 Гайды без заглушек, FAQ
 
-### Этап 31 — Хвосты до 1.0 (триаж от 2026-12-04)
+### Этап 31 — NumberField
+
+Решение пользователя (2026-12-04): `mui-number-field` делаем до релиза отдельным этапом. `@mui/material` 9.6 не экспортирует `NumberField`: страница MUI показывает рецепт на `@base-ui/react/number-field` со стилями MUI, поэтому, как Menubar (ADR 0012), React-часть — наши компоненты над Base UI.
+
+- [x] 31.1 Spec (контракт формы: `[(value)]`, Reactive Forms, `ngModel`, Signal Forms; `number | null`; min/max/step; ввод 20 символов подряд не теряется) → red
+- [x] 31.2 `internal/number-field-view.ts` (Base UI `NumberField` + `FormControl`/`OutlinedInput`/`InputLabel`/`FormHelperText`/кнопки ± MUI) и `MuiNumberField` в отдельной точке входа `ngx-mui-material/number-field` (иначе `material` требовал бы необязательный peer `@base-ui/react`)
+- [x] 31.3 Страница EN + RU, демо по разделам MUI, playground, превью, каталог, пример в Forms
+- [ ] 31.4 `check:props`, CHANGELOG, `verify`, ревью, релиз `0.1.0-beta.2`
+
+### Этап 32 — Хвосты до 1.0 (триаж от 2026-12-04)
 
 Решение пользователя (2026-12-04): всё, что упущено в реализации до `1.0.0`, нужно сделать. Разбор каждой незакрытой галочки (`[ ]`):
 
@@ -189,11 +199,11 @@
 
 **Делаем в этапе 31 (по подэтапам, после каждого — `beta.N`):**
 
-- [ ] 31.1 Корректность: Select — текст выбранного пункта при SSR/до гидратации (ревью этапа 9, №2); Divider с текстом — синхронное определение содержимого, расхождение при SSR (ревью этапа 11, №2); локализация текстов библиотеки (`aria-label` индикатора `pending`)
-- [ ] 31.2 Документация: текст «select придёт в этапе 9» на странице TextField устарел; демо Select у TextField; галерея `/components` на `mui-text-field` (4.5a)
-- [ ] 31.3 Отложенные демо Material, которые раньше ждали `Fade`/`Collapse`/`Menu`/`Drawer`/`Icon`/Router (строки «Отложено» этапов 9–17: Checkbox/Switch/Slider/Rating, Select/Autocomplete/Transfer List, Chip/Tooltip/Divider/Typography, List/Table, Dialog/Alert/Snackbar/Progress/Skeleton, Accordion/App Bar/Card/Paper, Drawer/Pagination/Breadcrumbs/Link/Bottom Navigation, Menu/Tabs/Stepper/Speed Dial, Grid/ImageList/Container, Popover/Modal/Popper/Transitions, Icons)
-- [ ] 31.4 Документация MUI X: Date Pickers (Pro-плашки, lifecycle, shortcuts, accessibility, UTC/timezones, calendar systems, custom layout/field/opening button), Charts (разделы MUI), Tree View (accessibility, item customization), Scheduler (overview, timezones, accessibility, диалог события, Premium-плашки), Chat (обзор, компоненты, backend, customization, hooks)
-- [ ] 31.5 Ограничения собираемых детей (только `click`): оставить как задокументированное (ADR 0004), проверить, что оно описано в гайде Content and slots
+- [ ] 32.1 Корректность: Select — текст выбранного пункта при SSR/до гидратации (ревью этапа 9, №2); Divider с текстом — синхронное определение содержимого, расхождение при SSR (ревью этапа 11, №2); локализация текстов библиотеки (`aria-label` индикатора `pending`)
+- [ ] 32.2 Документация: текст «select придёт в этапе 9» на странице TextField устарел; демо Select у TextField; галерея `/components` на `mui-text-field` (4.5a)
+- [ ] 32.3 Отложенные демо Material, которые раньше ждали `Fade`/`Collapse`/`Menu`/`Drawer`/`Icon`/Router (строки «Отложено» этапов 9–17: Checkbox/Switch/Slider/Rating, Select/Autocomplete/Transfer List, Chip/Tooltip/Divider/Typography, List/Table, Dialog/Alert/Snackbar/Progress/Skeleton, Accordion/App Bar/Card/Paper, Drawer/Pagination/Breadcrumbs/Link/Bottom Navigation, Menu/Tabs/Stepper/Speed Dial, Grid/ImageList/Container, Popover/Modal/Popper/Transitions, Icons)
+- [ ] 32.4 Документация MUI X: Date Pickers (Pro-плашки, lifecycle, shortcuts, accessibility, UTC/timezones, calendar systems, custom layout/field/opening button), Charts (разделы MUI), Tree View (accessibility, item customization), Scheduler (overview, timezones, accessibility, диалог события, Premium-плашки), Chat (обзор, компоненты, backend, customization, hooks)
+- [ ] 32.5 Transfer List: страница `transfer-list` (рецепт из `List`, `Checkbox`, `Button`; строка таблицы этапа 9 — ⬜ по всем колонкам, в Forms уже есть демо «свой контрол»); Ограничения собираемых детей (только `click`): оставить как задокументированное (ADR 0004), проверить, что оно описано в гайде Content and slots
 
 **Не делаем в 1.0 (с причиной):**
 
@@ -203,7 +213,7 @@
 
 **После `1.0.0`:** все работы идут в отдельных ветках с pull request в `main`, `main` защищается (required checks CI, PR-review, linear history; команда — в CONTRIBUTING). Защита включается сразу после стабильного релиза, не раньше: пока релизы пушатся в `main` напрямую.
 
-### Этап 32 — Релиз-кандидат `1.0.0-rc.1`
+### Этап 33 — Релиз-кандидат `1.0.0-rc.1`
 
 - [ ] verify · версия `1.0.0-rc.1` · CHANGELOG · `test:ng-add` + ручной smoke CSR/SSR · `chore(release): 1.0.0-rc.1`
 - [ ] tag `v1.0.0-rc.1` → push → publish с `--tag rc` → деплой docs (стабильная `1.0.0` — отдельным решением пользователя)
@@ -233,26 +243,26 @@
 
 ### Этап 7 — Material — Inputs: текстовые поля (`ngx-mui-material/material`)
 
-| Экспорт              | Страница            | Селектор                | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos                   | Preview | Статус  |
-| -------------------- | ------------------- | ----------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----------------------- | ------- | ------- |
-| MuiTextField         | `text-field`        | `mui-text-field`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 12/13 (Select — этап 9) | ✅      | ✅ done |
-| MuiFormControl       | `text-field`        | `mui-form-control`      | context  | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiFormHelperText    | `text-field`        | `mui-form-helper-text`  | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiInputLabel        | `text-field`        | `mui-input-label`       | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiInputAdornment    | `text-field`        | `mui-input-adornment`   | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiInputBase         | `text-field`        | `mui-input-base`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiInput             | `text-field`        | `mui-input`             | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiFilledInput       | `text-field`        | `mui-filled-input`      | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiOutlinedInput     | `text-field`        | `mui-outlined-input`    | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiTextareaAutosize  | `textarea-autosize` | `mui-textarea-autosize` | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 3/3                     | ✅      | ✅ done |
-| MuiNumberField (N/A) | —                   | —                       | ➖       | ➖   | ➖      | ➖    | ➖         | ➖      | ➖  | ➖  | —                       | ➖      | ➖ N/A  |
+| Экспорт             | Страница            | Селектор                | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos                   | Preview | Статус  |
+| ------------------- | ------------------- | ----------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----------------------- | ------- | ------- |
+| MuiTextField        | `text-field`        | `mui-text-field`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 12/13 (Select — этап 9) | ✅      | ✅ done |
+| MuiFormControl      | `text-field`        | `mui-form-control`      | context  | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiFormHelperText   | `text-field`        | `mui-form-helper-text`  | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInputLabel       | `text-field`        | `mui-input-label`       | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInputAdornment   | `text-field`        | `mui-input-adornment`   | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInputBase        | `text-field`        | `mui-input-base`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInput            | `text-field`        | `mui-input`             | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiFilledInput      | `text-field`        | `mui-filled-input`      | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiOutlinedInput    | `text-field`        | `mui-outlined-input`    | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiTextareaAutosize | `textarea-autosize` | `mui-textarea-autosize` | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 3/3                     | ✅      | ✅ done |
+| MuiNumberField      | `number-field`      | `mui-number-field`      | —        | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 5/5                     | ✅      | ✅ done |
 
 Задачи этапа 7:
 
 - [x] Аудит детей: `FormControl` — контекст для вложенных `InputLabel`/`FormHelperText`/`Input*`; `React.Children` читает только для начального `filled`/`adornedStart` в SSR. Остальные — без детей
 - [x] Контролы формы: `TextField`, `InputBase`, `Input`, `FilledInput`, `OutlinedInput`, `TextareaAutosize` (`value`, 9 сценариев контракта кроме «в Forms»). Явные `error`/`helperText` сильнее автоматических; `pending` — индикатор после end adornment; `readonly`; `id`/`aria-*` — на нативный `<input>` (D9)
 - [x] `startAdornment`/`endAdornment` у `TextField` — строка или `<ng-template reactSlot>`; у семейства `InputBase` — те же props MUI (D21)
-- [x] `MuiNumberField` → N/A: `@mui/material` 9.6 не экспортирует `NumberField`
+- [x] `MuiNumberField` (этап 31): в `@mui/material` 9.6 нет компонента (страница MUI — рецепт на Base UI); делается отдельным этапом 31 по образцу Menubar (ADR 0012)
 - [x] `MuiFormLabel` сделан здесь (этап 8: страница `radio-group`)
 - [x] Тест «быстрый ввод 20 символов не теряется»; контекст `FormControl`
 - [x] Гайд Forms v1: разделы 1–7 (`[(value)]`, Signal Forms, Reactive, template-driven, сообщения, `showWhen`, disabled/readonly) с живыми демо, EN/RU; docs-приложение подключает `withMuiFormErrors`

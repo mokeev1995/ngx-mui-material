@@ -65,6 +65,11 @@ const api: NgDocApi = {
       route: 'x-chat',
       include: 'projects/ngx-mui-material/x-chat/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/number-field',
+      route: 'number-field',
+      include: 'projects/ngx-mui-material/number-field/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

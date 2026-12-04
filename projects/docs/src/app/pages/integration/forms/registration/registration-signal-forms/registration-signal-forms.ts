@@ -12,7 +12,9 @@ import {
   disabled,
   email,
   form,
+  max,
   maxLength,
+  min,
   minLength,
   pattern,
   required,
@@ -42,6 +44,7 @@ import {
   MuiToggleButton,
   MuiToggleButtonGroup,
 } from 'ngx-mui-material/material';
+import { MuiNumberField } from 'ngx-mui-material/number-field';
 import {
   MuiDateField,
   MuiDatePicker,
@@ -110,6 +113,7 @@ const FIELDS = [
     MuiNativeSelect,
     MuiRadio,
     MuiRadioGroup,
+    MuiNumberField,
     MuiRating,
     MuiSelect,
     MuiSlider,
@@ -268,6 +272,7 @@ const FIELDS = [
         [formField]="$any(registration.budget)"
       />
       <mui-rating [aria-label]="l.experience" [formField]="registration.experience" />
+      <mui-number-field [label]="l.guests" [formField]="registration.guests" />
       <mui-date-picker [label]="l.birthday" [formField]="registration.birthday" />
       <mui-date-field [label]="l.arrival" [formField]="registration.arrival" />
       <mui-time-picker [label]="l.callTime" [formField]="registration.callTime" />
@@ -339,6 +344,8 @@ export class RegistrationSignalForms extends RegistrationBase {
 
   readonly registration = form(this.model, (path) => {
     required(path.name);
+    min(path.guests, 1);
+    max(path.guests, 10);
     minLength(path.name, 2);
     required(path.email);
     email(path.email);
