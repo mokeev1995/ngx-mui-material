@@ -18,6 +18,24 @@
 
 {{ NgDocActions.demo('GridAutoDemo') }}
 
+## Вложенные сетки
+
+`mui-grid` внутри другого начинает собственную сетку: внутренний контейнер делит ширину родительской ячейки.
+
+{{ NgDocActions.demo('GridNestedDemo') }}
+
+## Отступ
+
+`offset` сдвигает ячейку вправо на заданное число колонок; `'auto'` занимает всё свободное место перед ней.
+
+{{ NgDocActions.demo('GridOffsetDemo') }}
+
+## Колонки
+
+`columns` у контейнера меняет число колонок в строке (по умолчанию 12); `size` считается уже в этих колонках.
+
+{{ NgDocActions.demo('GridColumnsDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('GridPlayground') }}

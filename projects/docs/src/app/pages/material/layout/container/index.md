@@ -10,6 +10,12 @@ MUI documentation: <https://mui.com/material-ui/react-container/>.
 
 {{ NgDocActions.demo('ContainerFixedDemo') }}
 
+## Breakpoints
+
+`maxWidth` caps the width at a breakpoint: `xs`, `sm`, `md`, `lg`, `xl`.
+
+{{ NgDocActions.demo('ContainerBreakpointsDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ContainerPlayground') }}

@@ -484,15 +484,15 @@
 | Экспорт             | Страница     | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
 | ------------------- | ------------ | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
 | MuiBox              | `box`        | `mui-box`                 | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
-| MuiContainer        | `container`  | `mui-container`           | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
-| MuiGrid             | `grid`       | `mui-grid`                | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiContainer        | `container`  | `mui-container`           | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/3   | ✅      | ✅ done |
+| MuiGrid             | `grid`       | `mui-grid`                | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
 | MuiStack            | `stack`      | `mui-stack`               | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
 | MuiImageList        | `image-list` | `mui-image-list`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5   | ✅      | ✅ done |
 | MuiImageListItem    | `image-list` | `mui-image-list-item`     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5   | ✅      | ✅ done |
 | MuiImageListItemBar | `image-list` | `mui-image-list-item-bar` | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5   | ✅      | ✅ done |
 
 - Stack отдаёт содержимое как один проецируемый элемент, поэтому по умолчанию `useFlexGap = true` (margin-отступы MUI не достают до элементов), а проп `divider` исключён (`@muiExclude`): разделитель — `mui-divider` между элементами. `ImageList` собирает `mui-image-list-item` (`ul > li`); директива `muiImageListItemImg` добавляет `<img>` класс `MuiImageListItem-img` (MUI оформляет только прямой React-`img`). Демо не требуют сети: картинки — SVG data URI.
-- [ ] Отложено: Grid — Nested, Offset, Columns; ImageList — Custom, action icon; Container — Breakpoints.
+- [x] Grid — Nested, Offset, Columns и Container — Breakpoints сделаны на этапе 32 (ImageList — Custom, action icon остаются).
 
 ### Этап 17 — Material — Utils (`ngx-mui-material/material`)
 

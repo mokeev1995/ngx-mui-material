@@ -18,6 +18,24 @@ MUI documentation: <https://mui.com/material-ui/react-grid/>.
 
 {{ NgDocActions.demo('GridAutoDemo') }}
 
+## Nested
+
+A `mui-grid` inside another one starts its own grid: the inner container splits the width of its parent cell.
+
+{{ NgDocActions.demo('GridNestedDemo') }}
+
+## Offset
+
+`offset` pushes a cell to the right by the given number of columns; `'auto'` takes all the free space before it.
+
+{{ NgDocActions.demo('GridOffsetDemo') }}
+
+## Columns
+
+`columns` on a container changes how many columns a row has (12 by default); `size` is then counted in these columns.
+
+{{ NgDocActions.demo('GridColumnsDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('GridPlayground') }}

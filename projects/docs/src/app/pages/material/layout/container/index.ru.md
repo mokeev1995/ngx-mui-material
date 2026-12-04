@@ -10,6 +10,12 @@
 
 {{ NgDocActions.demo('ContainerFixedDemo') }}
 
+## Брейкпоинты
+
+`maxWidth` ограничивает ширину брейкпоинтом: `xs`, `sm`, `md`, `lg`, `xl`.
+
+{{ NgDocActions.demo('ContainerBreakpointsDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('ContainerPlayground') }}
