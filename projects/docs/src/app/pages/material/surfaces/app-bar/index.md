@@ -26,6 +26,18 @@ MUI documentation: <https://mui.com/material-ui/react-app-bar/>.
 
 {{ NgDocActions.demo('AppBarFixedDemo') }}
 
+## Hide on scroll
+
+The bar slides away while the content scrolls down and comes back on scrolling up: a scroll listener drives `mui-slide`.
+
+{{ NgDocActions.demo('AppBarHideOnScrollDemo') }}
+
+## Back to top
+
+A floating button appears after scrolling and returns to the top; `mui-zoom` animates it.
+
+{{ NgDocActions.demo('AppBarBackToTopDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('AppBarPlayground') }}

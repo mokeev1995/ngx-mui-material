@@ -26,6 +26,18 @@ MUI документация: <https://mui.com/material-ui/react-app-bar/>.
 
 {{ NgDocActions.demo('AppBarFixedDemo') }}
 
+## Скрытие при прокрутке
+
+Панель уезжает при прокрутке вниз и возвращается при прокрутке вверх: слушатель прокрутки управляет `mui-slide`.
+
+{{ NgDocActions.demo('AppBarHideOnScrollDemo') }}
+
+## Наверх
+
+Плавающая кнопка появляется после прокрутки и возвращает наверх; `mui-zoom` анимирует её.
+
+{{ NgDocActions.demo('AppBarBackToTopDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('AppBarPlayground') }}
