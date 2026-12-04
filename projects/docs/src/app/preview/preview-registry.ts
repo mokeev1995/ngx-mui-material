@@ -156,6 +156,10 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/x/tree-view/rich-tree-view/demos/rich-tree-view-items-demo').then(
       (m) => m.RichTreeViewItemsDemo,
     ),
+  'event-calendar': () =>
+    import('../pages/x/scheduler/event-calendar/demos/event-calendar-basic-demo').then(
+      (m) => m.EventCalendarBasicDemo,
+    ),
   masonry: () =>
     import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
       (m) => m.MasonryBasicDemo,

@@ -73,6 +73,7 @@
     "@mui/lab": "9.0.0-beta.11",
     "@mui/x-charts": "^9.19.0",
     "@mui/x-date-pickers": "^9.19.0",
+    "@mui/x-scheduler": "9.0.0-beta.17",
     "@mui/x-tree-view": "^9.19.0",
     "@orama/stemmers": "^2.1.1",
     "@playwright/test": "^1.65.1",

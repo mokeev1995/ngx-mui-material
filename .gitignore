@@ -64,3 +64,4 @@ Thumbs.db
 # Packaging
 *.tgz
 *.tsbuildinfo
+**/node_modules

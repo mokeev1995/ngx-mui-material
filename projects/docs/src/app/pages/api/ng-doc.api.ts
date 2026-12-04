@@ -55,6 +55,11 @@ const api: NgDocApi = {
       route: 'x-tree-view',
       include: 'projects/ngx-mui-material/x-tree-view/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/x-scheduler',
+      route: 'x-scheduler',
+      include: 'projects/ngx-mui-material/x-scheduler/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

@@ -59,7 +59,8 @@
               "branches": 90,
               "functions": 90,
               "lines": 90
-            }
+            },
+            "runnerConfig": "projects/ngx-mui-material/vitest.config.mts"
           },
           "configurations": {
             "browser": {

@@ -40,10 +40,10 @@
 | 25   | Charts — типы графиков                                 | ✅     | `873ec94`    | `fix(charts): address stage 25 review`             | [stage-25](reviews/stage-25.md) |
 | 26   | Charts — композиция и функции                          | ✅     | `f5d2380`    | `fix(charts): address stage 26 review`             | [stage-26](reviews/stage-26.md) |
 | 27   | Tree View                                              | ✅     | `9dc10cc`    | `fix(tree-view): address stage 27 review`          | [stage-27](reviews/stage-27.md) |
-| 28   | Scheduler (experimental)                               | ⬜     |              |                                                    |                                 |
+| 28   | Scheduler (experimental)                               | 🔄     |              |                                                    |                                 |
 | 29   | Chat (experimental)                                    | ⬜     |              |                                                    |                                 |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ⬜     |              |                                                    |                                 |
-| 31   | Релиз 1.0.0                                            | ⬜     |              |                                                    |                                 |
+| 31   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
 
 ## Активные гейты `npm run verify`
 
@@ -58,7 +58,7 @@
 
 ### Публикация в npm (напоминание пользователю обязательно)
 
-- [ ] REL1 С этапа 23: после каждого этапа новая `0.1.0-alpha.N` через тег `vX.Y.Z-alpha.N` (skill `release`); первый тег проверяет workflow, публикация с `--tag alpha`.
+- [ ] REL1 С этапа 23: после каждого этапа новая `0.1.0-alpha.N` (с этапа 30 — `0.1.0-beta.N`, на этапе 31 — `1.0.0-rc.1`) через тег `vX.Y.Z-alpha.N` (skill `release`); первый тег проверяет workflow, публикация с `--tag alpha`.
 - [x] NPM1 (2026-12-03: `0.1.0-alpha.1` опубликована вручную, Trusted Publishing настроен; осталось проверить workflow на `0.1.0-alpha.2` и «Require two-factor…») **Напомнить пользователю о первой публикации** сразу после первого этапа, после которого библиотеку полезно ставить (план — этап 5 или 6), и повторять в конце каждого следующего этапа до подтверждения. Шаги: `npm install -g npm@latest` → `npm run build` → `npm login` → `cd dist/ngx-mui-material && npm publish --access public` (или `npm stage publish` + 2FA) → trusted publisher на npmjs.com (GitHub Actions: `mokeev1995` / `ngx-mui-material` / `release.yml`) или `npm trust github ngx-mui-material --file release.yml --repo mokeev1995/ngx-mui-material --allow-publish` → первый релиз через workflow в течение 2 дней → «Require two-factor authentication and disallow tokens». Причина: npm привязывает Trusted Publishing только к существующему пакету (D10).
 - [x] NPM2 Тесты для `tools/semver-at-least.mjs` (`npm run test:tools`)
 
@@ -172,16 +172,18 @@
 
 ### Этап 30 — Сквозное качество
 
+Решение пользователя (2026-12-04): с этапа 30 релизы идут с тегом `beta` (`0.1.0-beta.1` после этапа 30), на этапе 31 (последнем) выходит `1.0.0-rc.1` с тегом `rc`. `release.yml` берёт dist-tag из суффикса версии, менять его не нужно.
+
 - [ ] 30.1 SSR (по ADR 0006), SSR формы
-- [ ] 30.2 a11y по всем страницам
+- [ ] 30.2 a11y по всем страницам (вернуть в проверку мини-календарь и all-day ячейки Event Calendar, исключённые на этапе 28: нарушения в `@mui/x-scheduler` 9 beta)
 - [ ] 30.3 Бандл и tree-shaking
 - [ ] 30.4 Compat-матрица, Supported platforms, `test:ng-add` на 22 и latest
 - [ ] 30.5 Гайды без заглушек, FAQ
 
-### Этап 31 — Релиз 1.0.0
+### Этап 31 — Релиз-кандидат `1.0.0-rc.1`
 
-- [ ] verify · версия · CHANGELOG · `test:ng-add` + ручной smoke CSR/SSR · `chore(release): 1.0.0`
-- [ ] Разрешение пользователя → tag `v1.0.0` → push → publish → деплой docs
+- [ ] verify · версия `1.0.0-rc.1` · CHANGELOG · `test:ng-add` + ручной smoke CSR/SSR · `chore(release): 1.0.0-rc.1`
+- [ ] tag `v1.0.0-rc.1` → push → publish с `--tag rc` → деплой docs (стабильная `1.0.0` — отдельным решением пользователя)
 
 ## Компоненты
 
@@ -659,10 +661,12 @@
 
 ### Этап 28 — Scheduler (experimental) (`ngx-mui-material/x-scheduler`)
 
-| Экспорт               | Страница         | Селектор             | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos | Preview | Статус  |
-| --------------------- | ---------------- | -------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiEventCalendar      | `event-calendar` | `mui-event-calendar` | ⬜       | ⬜   | ⬜      | ⬜    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
-| (+ по инвентаризации) | `event-calendar` | ➖                   | ➖       | ⬜   | ➖      | ➖    | ➖      | ➖      | ⬜  | ⬜  | 0/?   | ⬜      | ⬜ todo |
+| Экспорт                     | Страница         | Селектор             | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos  | Preview | Статус  |
+| --------------------------- | ---------------- | -------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------ | ------- | ------- |
+| MuiEventCalendar            | `event-calendar` | `mui-event-calendar` | ➖       | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7    | ✅      | ✅ done |
+| injectEventCalendarApiRef() | `event-calendar` | ➖                   | ➖       | ✅   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page) | ➖      | ✅ done |
+
+Пакет `@mui/x-scheduler` в бете (`9.0.0-beta.17`, dist-tag `latest`), поэтому peer — `>=9.0.0-beta.17`, а в корне зафиксирована точная версия. Остальной экспорт пакета (отдельные `*View`/`Standalone*View`, `StandaloneEvent`, части диалога события) — строительные блоки для своей сборки календаря; они отложены вместе с Premium (см. D32). Для jsdom-тестов нужен `projects/ngx-mui-material/vitest.config.mts` (`server.deps.inline` для `@mui/x-scheduler` и `@atlaskit/*`: иначе Node отвергает импорт каталога `@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter`).
 
 ### Этап 29 — Chat (experimental) (`ngx-mui-material/x-chat`)
 
@@ -743,7 +747,8 @@
 ### Scheduler (этап 28)
 
 - [ ] Overview · Quickstart · Timezones · Accessibility
-- [ ] Event Calendar: Events · Resources · Navigation · Drag interactions · Editing · Views · Responsiveness · Preferences · Localization
+- [x] Event Calendar: Events · Resources · Views · Read-only · Localization · API ref (одна страница `event-calendar`)
+- [ ] Event Calendar: Navigation · Drag interactions · Editing · Responsiveness · Preferences — отдельных демо нет
 - [ ] Event dialog
 - [ ] Плашки Premium: Recurring events · Lazy loading · Event Timeline
 
@@ -801,6 +806,7 @@
 | D29 | 2026-12-03 | Состояние графиков — вход и событие, не `model()`                                                                                                                      | `hiddenItems`, `highlightedItem`, `highlightedAxis`, `tooltipItem`, `tooltipAxis` — `input()` плюс событие `xChange` (`highlightedItemChange` ← `onHighlightChange`), а не `model()` по R1: MUI X считает любое заданное значение, `null` тоже, управляемым, и `model()` без привязки передавал бы `undefined` → значение → обратно, и график переставал бы сам вести подсказку и подсветку. `[(x)]` работает как обычно                                                                                                                                                                                                                                        |
 | D30 | 2026-12-03 | Композиция графиков: общий сборщик SVG-частей, HTML-части сами                                                                                                         | `MuiChartsContainer` и `MuiChartsSurface` предоставляют один `CHARTS_SURFACE_COLLECTOR` и собирают графики, оси, сетку, опорные линии, подсветку, clip path и подсказку; `MuiChartsLegend` и `MuiChartsWrapper` — HTML, монтируются сами внутри `MuiChartsDataProvider` (контекст React доходит через scope). Подсказка собирается, но без сборщика монтируется сама (она рисуется порталом). Части SVG вне поверхности бросают понятную ошибку (`ɵrequireChartsSurface`). Контейнер в MUI X 9 называется `ChartsContainer`, поэтому `MuiChartsContainer`; `Unstable_`-имена радиальных компонентов не используются (есть стабильные экспорты из своих модулей) |
 | D31 | 2026-12-04 | Tree View: вложенные элементы собирает сам элемент                                                                                                                     | `MuiSimpleTreeView` и каждый `MuiTreeItem` предоставляют один `TREE_ITEMS_COLLECTOR`; элемент регистрируется у ближайшего предка (`skipSelf`), поэтому дерево рисуется как `ul > li > ul > li`, а не как вложенные хосты Angular. `MuiTreeItem` вне дерева бросает понятную ошибку (`ɵrequireTreeView`). `injectTreeViewApiRef()` возвращает `{ apiRef, ready }`, как `injectGridApiRef()`; типы MUI делают методы API необязательными                                                                                                                                                                                                                          |
+| D32 | 2026-12-04 | Scheduler: на этапе 28 только `EventCalendar`                                                                                                                          | `@mui/x-scheduler` в бете. Обёртка — `MuiEventCalendar` (generic-пропсы `EventCalendarProps<object, object>`, состояние `input()` + `xChange` по D29) и `injectEventCalendarApiRef()`. Отдельные виды, `StandaloneEvent` и части диалога события — строительные блоки для сборки своего календаря, их обёртки откладываются (по запросу или после 1.0). Peer `>=9.0.0-beta.17` (диапазон `^9.0.0` не включает бета-версии)                                                                                                                                                                                                                                      |
 | D15 | 2026-11-29 | Типы outputs                                                                                                                                                           | Колбэк без параметров → `output()`; выпущенный аргумент угадывается по именам параметров (R5) — проверять при ревью обёртки                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 ## После 1.0 — Pro/Premium

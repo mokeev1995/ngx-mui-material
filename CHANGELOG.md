@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- `ngx-mui-material/x-scheduler` (`@mui/x-scheduler` 9 beta, experimental): `mui-event-calendar` and `injectEventCalendarApiRef()`. `ng add --packages=x-scheduler`. Docs page Event Calendar (views, events, resources, read-only, localization, API ref).
+
 ## [0.1.0-alpha.6] - 2026-12-04
 
 ### Added

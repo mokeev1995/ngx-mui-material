@@ -692,7 +692,15 @@ export const CATALOG: readonly CatalogEntry[] = [
     inProgress,
   ),
   // Scheduler and Chat (pre-release upstream)
-  x('scheduler', 28, 'event-calendar', 'Event Calendar', ['MuiEventCalendar'], 'react-scheduler/'),
+  x(
+    'scheduler',
+    28,
+    'event-calendar',
+    'Event Calendar',
+    ['MuiEventCalendar', 'injectEventCalendarApiRef'],
+    'react-scheduler/event-calendar/',
+    inProgress,
+  ),
   x('chat', 29, 'chat-box', 'Chat Box', ['MuiChatBox'], 'react-chat/'),
 ];
 

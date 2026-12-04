@@ -23,6 +23,11 @@ for (const path of PAGES) {
       .exclude('ng-doc-playground-properties')
       // MUI X labels the items of the time columns "6 hours" while they show "06" (label-content-name-mismatch).
       .exclude('.MuiMultiSectionDigitalClockSection-item')
+      // The Scheduler beta (9.0.0-beta.17): the mini calendar breaks aria-allowed-attr and aria-required-children, and
+      // the all-day and month cells break label-content-name-mismatch. Report upstream and re-check at stage 30.
+      .exclude('.MuiEventCalendar-miniCalendar')
+      .exclude('.MuiEventCalendar-dayTimeGridAllDayEventsCell')
+      .exclude('.MuiEventCalendar-monthViewCell')
       .analyze();
     const serious = violations
       .filter((v) => v.impact === 'critical' || v.impact === 'serious')
