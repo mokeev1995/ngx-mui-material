@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [0.1.0-beta.1] - 2026-12-04
+
 ### Added
 
 - Tests of server rendering of the docs (every guide, the registration form with and without JavaScript) and accessibility checks of every guide and the Russian build.
