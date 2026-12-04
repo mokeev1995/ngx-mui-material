@@ -174,11 +174,11 @@
 
 Решение пользователя (2026-12-04): с этапа 30 релизы идут с тегом `beta` (`0.1.0-beta.1` после этапа 30), на этапе 31 (последнем) выходит `1.0.0-rc.1` с тегом `rc`. `release.yml` берёт dist-tag из суффикса версии, менять его не нужно.
 
-- [ ] 30.1 SSR (по ADR 0006), SSR формы
-- [ ] 30.2 a11y по всем страницам (вернуть в проверку мини-календарь и all-day ячейки Event Calendar, исключённые на этапе 28: нарушения в `@mui/x-scheduler` 9 beta; и список бесед Chat, исключённый на этапе 29: `aria-input-field-name` в `@mui/x-chat` 9 alpha)
-- [ ] 30.3 Бандл и tree-shaking
-- [ ] 30.4 Compat-матрица, Supported platforms, `test:ng-add` на 22 и latest
-- [ ] 30.5 Гайды без заглушек, FAQ
+- [x] 30.1 SSR (по ADR 0006), SSR формы: `ssr.e2e.ts` (отдельный `ssr-app` не понадобился)
+- [x] 30.2 a11y по всем страницам; проверено 2026-12-04: нарушения остаются в тех же версиях (scheduler beta.17, chat alpha.23, latest на npm не новее), исключения сохранены (вернуть в проверку мини-календарь и all-day ячейки Event Calendar, исключённые на этапе 28: нарушения в `@mui/x-scheduler` 9 beta; и список бесед Chat, исключённый на этапе 29: `aria-input-field-name` в `@mui/x-chat` 9 alpha)
+- [x] 30.3 Бандл и tree-shaking: `tools/bundle-report.mjs`, проверка в `test:ng-add` (бюджет 220 КБ gzip, одна кнопка ≈ 190 КБ)
+- [x] 30.4 Compat-матрица, Supported platforms, `test:ng-add` на 22 и latest (матрица CI)
+- [x] 30.5 Гайды без заглушек, FAQ
 
 ### Этап 31 — Релиз-кандидат `1.0.0-rc.1`
 

@@ -87,9 +87,14 @@ jobs:
           path: dist/ngx-mui-material/
 
   ng-add:
-    name: ng add in a fresh application
+    name: ng add in a fresh application (Angular ${{ matrix.angular }})
     runs-on: ubuntu-latest
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        # The supported major and whatever `latest` is (the next major shows up here first).
+        angular: ['22', 'latest']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -99,7 +104,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npm run test:ng-add
+      - run: npm run test:ng-add -- --angular=${{ matrix.angular }}
 
   docs:
     name: Docs site (EN + RU) and e2e

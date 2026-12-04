@@ -4,6 +4,12 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- Tests of server rendering of the docs (every guide, the registration form with and without JavaScript) and accessibility checks of every guide and the Russian build.
+- Compatibility matrix and bundle notes in _Supported platforms_, longer FAQ, _sx and className_ and _Server rendering_ guides (EN + RU).
+- `ng add` smoke test runs on Angular 22 and `latest` in CI (`--angular=`), checks the bundle size (about 190 kB gzipped for one button) and that unused entry points are tree-shaken out.
+
 ## [0.1.0-alpha.8] - 2026-12-04
 
 ### Added

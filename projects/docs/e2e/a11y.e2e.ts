@@ -1,17 +1,20 @@
 import AxeBuilder from '@axe-core/playwright';
 import { CATALOG, routeOf } from '../src/app/catalog/catalog';
 import { expect, open, test } from './fixtures';
+import { guidePages } from './routes';
 
-const PAGES = [
+const PAGES = new Set([
   './',
   'components',
-  'getting-started/installation',
-  'customization/theming',
   'api',
+  // Every guide, and the Russian build of the landing page and of two guides.
+  ...guidePages,
   'ru/',
+  'ru/getting-started/installation',
+  'ru/integration/forms',
   // Component pages: their live demos are checked too.
   ...CATALOG.filter((entry) => entry.status !== 'planned').map(routeOf),
-];
+]);
 
 for (const path of PAGES) {
   test(`${path} has no serious accessibility violations`, async ({ page }) => {

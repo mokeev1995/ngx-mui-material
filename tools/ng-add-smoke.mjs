@@ -1,6 +1,8 @@
 // Smoke test of `ng add`: packs the built library, installs it into a fresh Angular application
 // with `ng add`, builds the app and checks in Chromium that a MuiButton is rendered with the theme.
-// Needs `npm run build` first and network access (npm registry). Usage: node tools/ng-add-smoke.mjs
+// Then checks the size of the build and that unused entry points (Data Grid, Charts, …) are tree-shaken out.
+// Needs `npm run build` first and network access (npm registry).
+// Usage: node tools/ng-add-smoke.mjs [--angular=22|latest|<version>]
 import { execFileSync } from 'node:child_process';
 import {
   createReadStream,
@@ -15,6 +17,20 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertBundle, measureBundle } from './bundle-report.mjs';
+
+const angular = process.argv.find((arg) => arg.startsWith('--angular='))?.slice(10) ?? '22';
+/** Gzipped JavaScript budget of an app that uses one button (themed, with the React runtime). */
+const BUDGET = { maxGzipBytes: 220_000 };
+/** Markers of entry points the smoke app does not import. */
+const UNUSED = [
+  'MuiDataGrid-',
+  'MuiChartsSurface',
+  'MuiSimpleTreeView',
+  'MuiDateCalendar',
+  'MuiEventCalendar',
+  'MuiChatBox',
+];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist/ngx-mui-material');
@@ -43,7 +59,7 @@ const tarball = join(work, packed);
 // 2. A fresh application, 3. ng add from the tarball.
 run(
   'npx',
-  ['-y', '@angular/cli@22', 'new', 'smoke', '--defaults', '--skip-git', '--ssr=false'],
+  ['-y', `@angular/cli@${angular}`, 'new', 'smoke', '--defaults', '--skip-git', '--ssr=false'],
   work,
 );
 run('npx', ['ng', 'add', tarball, '--defaults', '--skip-confirmation'], app);
@@ -61,6 +77,12 @@ writeFileSync(
 
 // 5. Build.
 run('npx', ['ng', 'build'], app);
+
+const report = measureBundle(join(app, 'dist/smoke/browser'), { forbidden: UNUSED });
+console.log(
+  `\nBundle: ${report.bytes} bytes, ${report.gzipBytes} gzipped, in ${report.files.length} files.`,
+);
+assertBundle(report, BUDGET);
 
 // 6. Serve the output and look at it in Chromium.
 const site = join(app, 'dist/smoke/browser');

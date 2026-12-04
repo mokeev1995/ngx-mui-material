@@ -1,13 +1,6 @@
-import { globSync } from 'node:fs';
 import { CATALOG, routeOf } from '../src/app/catalog/catalog';
 import { expect, open, test } from './fixtures';
-
-/** Routes of the docs pages, from their folders (`pages/<route>/ng-doc.page.ts`). */
-const guides = globSync('projects/docs/src/app/pages/**/ng-doc.page.ts', {
-  cwd: new URL('../../../', import.meta.url).pathname,
-}).map((file) =>
-  file.replace(/^projects\/docs\/src\/app\/pages\//, '').replace(/\/ng-doc\.page\.ts$/, ''),
-);
+import { guides } from './routes';
 
 test('the landing page leads to the guides and the gallery', async ({ page }) => {
   await open(page, './');
