@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [1.0.0-beta.1] - 2026-12-04
+
+Versioning moves from `0.1.0-beta.N` to `1.0.0-beta.N`: the API is the one planned for `1.0.0`, and the pre-releases now count towards it.
+
 ### Added
 
 - Transfer List page: a recipe from `List`, `Checkbox` and `Button` (MUI has no such component), EN and RU, with a demo and previews.
