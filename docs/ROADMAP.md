@@ -332,7 +332,7 @@
 | MuiIcon                  | `icons`          | `mui-icon`         | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5      | ✅      | ✅ done |
 | MuiSvgIcon               | `icons`          | `mui-svg-icon`     | data (`path`)                          | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (icons)  | ✅      | ✅ done |
 | MuiIcon (Material Icons) | `material-icons` | ➖                 | ➖                                     | ➖   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | 1/1      | ✅      | ✅ done |
-| MuiTooltip               | `tooltip`        | `mui-tooltip`      | свой якорь `<span>`                    | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 8/12     | ✅      | ✅ done |
+| MuiTooltip               | `tooltip`        | `mui-tooltip`      | свой якорь `<span>`                    | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 12/12    | ✅      | ✅ done |
 | MuiTypography            | `typography`     | `mui-typography`   | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4      | ✅      | ✅ done |
 
 Задачи этапа 10:
@@ -346,7 +346,7 @@
 - [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь), раздел Customization; Chip — «Multiline chip»
 - [x] Divider — «List dividers» выполнен на этапе 11 (`mui-divider` внутри `mui-list`)
 - [ ] Отложено: Divider — готово на этапе 32; Typography — «Theme» и «Variant mapping» (в гайде Theming)
-- [ ] Отложено: Tooltip — Transitions, Triggers, Distance/Offset, Customization (нужны `Fade`/`Zoom` этапа 17 и `slotProps`-демо)
+- [x] Tooltip — демо Transitions, Triggers, Distance и Customization сделаны на этапе 32
 - [ ] Отложено: Material Icons — полный поиск по каталогу (в демо подборка из 40 иконок), Icons — Font Awesome, Create SvgIcon
 
 ### Этап 11 — Material — Data display II (`ngx-mui-material/material`)

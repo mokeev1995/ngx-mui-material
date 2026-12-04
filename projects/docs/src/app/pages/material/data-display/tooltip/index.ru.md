@@ -50,6 +50,30 @@
 
 {{ NgDocActions.demo('TooltipDisabledDemo') }}
 
+## Переходы
+
+`slotProps.transition` передаёт props переходу, например `timeout`. Другой компонент перехода — React-компонент, его задают в `slots.transition`.
+
+{{ NgDocActions.demo('TooltipTransitionsDemo') }}
+
+## Триггеры
+
+По умолчанию подсказка открывается по наведению и фокусу. `disableHoverListener`, `disableFocusListener` и `disableTouchListener` отключают триггеры; для клика привяжите `open` сами.
+
+{{ NgDocActions.demo('TooltipTriggersDemo') }}
+
+## Расстояние до якоря
+
+Модификатор offset у popper сдвигает подсказку: первое число — вдоль края, второе меняет расстояние.
+
+{{ NgDocActions.demo('TooltipDistanceDemo') }}
+
+## Кастомизация
+
+`slotProps.tooltip` и `slotProps.arrow` принимают `sx`, так что вид подсказки задаётся без переопределения темы.
+
+{{ NgDocActions.demo('TooltipCustomizationDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('TooltipPlayground') }}

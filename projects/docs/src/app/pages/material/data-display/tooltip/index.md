@@ -50,6 +50,30 @@ A disabled control emits no events, so the tooltip would never open. The anchor 
 
 {{ NgDocActions.demo('TooltipDisabledDemo') }}
 
+## Transitions
+
+`slotProps.transition` passes props to the transition, e.g. `timeout`. A replacement transition component is a React component and goes in `slots.transition`.
+
+{{ NgDocActions.demo('TooltipTransitionsDemo') }}
+
+## Triggers
+
+By default a tooltip opens on hover and focus. `disableHoverListener`, `disableFocusListener` and `disableTouchListener` turn triggers off; for a click bind `open` yourself.
+
+{{ NgDocActions.demo('TooltipTriggersDemo') }}
+
+## Distance from anchor
+
+The offset modifier of the popper moves the tooltip: the first number slides it along the edge, the second changes the distance.
+
+{{ NgDocActions.demo('TooltipDistanceDemo') }}
+
+## Customization
+
+`slotProps.tooltip` and `slotProps.arrow` take `sx`, so the look of a tooltip is set without a theme override.
+
+{{ NgDocActions.demo('TooltipCustomizationDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('TooltipPlayground') }}

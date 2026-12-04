@@ -9,6 +9,10 @@ import { TooltipVariableWidthDemo } from './demos/tooltip-variable-width-demo';
 import { TooltipFollowCursorDemo } from './demos/tooltip-follow-cursor-demo';
 import { TooltipDelayDemo } from './demos/tooltip-delay-demo';
 import { TooltipDisabledDemo } from './demos/tooltip-disabled-demo';
+import { TooltipTransitionsDemo } from './demos/tooltip-transitions-demo';
+import { TooltipTriggersDemo } from './demos/tooltip-triggers-demo';
+import { TooltipDistanceDemo } from './demos/tooltip-distance-demo';
+import { TooltipCustomizationDemo } from './demos/tooltip-customization-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -25,6 +29,10 @@ const page: NgDocPage = {
     TooltipFollowCursorDemo,
     TooltipDelayDemo,
     TooltipDisabledDemo,
+    TooltipTransitionsDemo,
+    TooltipTriggersDemo,
+    TooltipDistanceDemo,
+    TooltipCustomizationDemo,
   },
   playgrounds: {
     TooltipPlayground: {

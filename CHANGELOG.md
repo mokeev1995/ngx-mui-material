@@ -7,6 +7,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 ### Added
 
 - Transfer List page: a recipe from `List`, `Checkbox` and `Button` (MUI has no such component), EN and RU, with a demo and previews.
+- Tooltip demos Transitions, Triggers, Distance and Customization.
 - Slider demos With an input field, Minimum distance and Non-linear scale; Divider demo Subheader dividers.
 - Grid demos Nested, Offset and Columns, Container demo Breakpoints.
 - The guide Content and slots describes the limits of collected children (only `click` reaches a binding on them).
