@@ -11,6 +11,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Docs: Event Calendar sections Overview, Navigation, Drag and resize, Editing and the event dialog, Responsiveness, Preferences and Accessibility.
 - Docs: Tree View section Item customization.
 - Docs: Date Pickers sections Lifecycle, Accessibility, Calendar systems, Custom layout and field, and Range pickers.
 - Docs: Chart guides page with live examples of the legend, tooltip, axes, dataset, highlighting, toolbar and localization, plus notes on accessibility, brush, performance, CSP and Data Grid integration.
