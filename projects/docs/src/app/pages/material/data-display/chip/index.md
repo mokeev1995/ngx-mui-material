@@ -44,6 +44,18 @@ Render a list of chips with `@for` and remove one in `(delete)`.
 
 {{ NgDocActions.demo('ChipArrayDemo') }}
 
+## Multiline chip
+
+By default the label is one line. For a long label let it wrap: `height: 'auto'` on the chip and `whiteSpace: 'normal'` on `.MuiChip-label` through `sx`.
+
+{{ NgDocActions.demo('ChipMultilineDemo') }}
+
+## Customization
+
+Colors, borders and weights go through `sx`; for the parts use the MUI class names (`.MuiChip-label`, `.MuiChip-deleteIcon`).
+
+{{ NgDocActions.demo('ChipCustomizationDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ChipPlayground') }}

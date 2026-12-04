@@ -14,6 +14,12 @@ MUI documentation: <https://mui.com/material-ui/typography/>.
 
 {{ NgDocActions.demo('TypographyComponentDemo') }}
 
+## Variant mapping
+
+`variantMapping` says which HTML element each variant renders; the default maps `h1`–`h6` to headings and `body1` to `p`. Use `component` to override one element only.
+
+{{ NgDocActions.demo('TypographyVariantMappingDemo') }}
+
 ## Alignment and wrapping
 
 `align`, `gutterBottom`, `noWrap`, `color` and `sx` for the usual adjustments.

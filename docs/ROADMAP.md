@@ -327,13 +327,13 @@
 | MuiAvatar                | `avatar`         | `mui-avatar`       | collect (в `avatar-group`)             | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 8/8      | ✅      | ✅ done |
 | MuiAvatarGroup           | `avatar`         | `mui-avatar-group` | collect (`mui-avatar`)                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (avatar) | ✅      | ✅ done |
 | MuiBadge                 | `badge`          | `mui-badge`        | context (один элемент)                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7      | ✅      | ✅ done |
-| MuiChip                  | `chip`           | `mui-chip`         | slots (`avatar`, `icon`, `deleteIcon`) | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/8      | ✅      | ✅ done |
+| MuiChip                  | `chip`           | `mui-chip`         | slots (`avatar`, `icon`, `deleteIcon`) | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 9/9      | ✅      | ✅ done |
 | MuiDivider               | `divider`        | `mui-divider`      | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4      | ✅      | ✅ done |
 | MuiIcon                  | `icons`          | `mui-icon`         | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5      | ✅      | ✅ done |
 | MuiSvgIcon               | `icons`          | `mui-svg-icon`     | data (`path`)                          | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (icons)  | ✅      | ✅ done |
 | MuiIcon (Material Icons) | `material-icons` | ➖                 | ➖                                     | ➖   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | 1/1      | ✅      | ✅ done |
 | MuiTooltip               | `tooltip`        | `mui-tooltip`      | свой якорь `<span>`                    | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 12/12    | ✅      | ✅ done |
-| MuiTypography            | `typography`     | `mui-typography`   | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4      | ✅      | ✅ done |
+| MuiTypography            | `typography`     | `mui-typography`   | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/5      | ✅      | ✅ done |
 
 Задачи этапа 10:
 
@@ -343,9 +343,9 @@
 - [x] `Tooltip`: атрибуты `id`/`aria-*` идут на якорь (`MUI_MANUAL_DOM_ATTRIBUTES`), `title` — текст подсказки (строка или `reactSlot="title"`)
 - [x] Шрифт Material Icons для документации — `@fontsource/material-icons` (devDependency) и класс `.material-icons` в `styles.scss`
 - [x] Avatar — запасные варианты MUI (первая буква `alt`, иконка человека) работают: `ɵcollectableChild` один раз после первого рендера (после каждого — с `[watchContent]="true"`, по умолчанию выключено ради производительности) проверяет, даёт ли шаблон содержимое, и без него не передаёт `children` (ревью этапа 10, №1; PR в `ngx-react-interop` не нужен: комментарии-якоря там намеренно считаются содержимым ради позднего `@if`; здесь содержимое — элементы и непустой текст)
-- [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь), раздел Customization; Chip — «Multiline chip»
+- [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь); Multiline chip и Customization сделаны на этапе 32
 - [x] Divider — «List dividers» выполнен на этапе 11 (`mui-divider` внутри `mui-list`)
-- [ ] Отложено: Divider — готово на этапе 32; Typography — «Theme» и «Variant mapping» (в гайде Theming)
+- [ ] Отложено: Divider — готово на этапе 32; Typography — «Theme» (в гайде Theming; «Variant mapping» сделан на этапе 32)
 - [x] Tooltip — демо Transitions, Triggers, Distance и Customization сделаны на этапе 32
 - [ ] Отложено: Material Icons — полный поиск по каталогу (в демо подборка из 40 иконок), Icons — Font Awesome, Create SvgIcon
 

@@ -14,6 +14,12 @@ Typography выводит текст одним из стилей темы с п
 
 {{ NgDocActions.demo('TypographyComponentDemo') }}
 
+## Сопоставление вариантов
+
+`variantMapping` задаёт, каким HTML-элементом рисуется каждый вариант; по умолчанию `h1`–`h6` — заголовки, `body1` — `p`. Чтобы изменить один элемент, используйте `component`.
+
+{{ NgDocActions.demo('TypographyVariantMappingDemo') }}
+
 ## Выравнивание и перенос
 
 `align`, `gutterBottom`, `noWrap`, `color` и `sx` для обычных настроек.

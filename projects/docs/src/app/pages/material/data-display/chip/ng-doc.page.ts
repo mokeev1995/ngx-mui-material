@@ -8,6 +8,8 @@ import { ChipLinkDemo } from './demos/chip-link-demo';
 import { ChipAdornmentsDemo } from './demos/chip-adornments-demo';
 import { ChipSizesColorsDemo } from './demos/chip-sizes-colors-demo';
 import { ChipArrayDemo } from './demos/chip-array-demo';
+import { ChipMultilineDemo } from './demos/chip-multiline-demo';
+import { ChipCustomizationDemo } from './demos/chip-customization-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -16,6 +18,8 @@ const page: NgDocPage = {
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
   demos: {
+    ChipMultilineDemo,
+    ChipCustomizationDemo,
     ChipBasicDemo,
     ChipActionsDemo,
     ChipCustomDeleteIconDemo,

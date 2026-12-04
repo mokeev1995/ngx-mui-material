@@ -44,6 +44,18 @@
 
 {{ NgDocActions.demo('ChipArrayDemo') }}
 
+## Чип в несколько строк
+
+По умолчанию подпись в одну строку. Длинную подпись можно перенести: `height: 'auto'` у чипа и `whiteSpace: 'normal'` у `.MuiChip-label` через `sx`.
+
+{{ NgDocActions.demo('ChipMultilineDemo') }}
+
+## Оформление
+
+Цвета, рамки и начертание задают через `sx`; для частей используйте классы MUI (`.MuiChip-label`, `.MuiChip-deleteIcon`).
+
+{{ NgDocActions.demo('ChipCustomizationDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('ChipPlayground') }}
