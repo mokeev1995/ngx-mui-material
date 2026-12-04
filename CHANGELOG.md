@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [1.0.0-rc.3] - 2026-12-05
+
 ### Fixed
 
 - Docs: the Menu page no longer renders a permanently open menu (a stray dropdown in the top-left corner that covered the page, locked scrolling and hid the page from assistive technology); the playground now uses the menu list.
