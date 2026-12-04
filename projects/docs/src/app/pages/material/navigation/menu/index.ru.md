@@ -26,6 +26,30 @@
 
 {{ NgDocActions.demo('MenuMaxHeightDemo') }}
 
+## Меню рядом с кнопкой
+
+`anchorOrigin` — точка кнопки, от которой открывается меню, `transformOrigin` — точка меню, которая встаёт туда.
+
+{{ NgDocActions.demo('MenuPositionedDemo') }}
+
+## Плотное меню
+
+`dense` у пунктов делает их ниже.
+
+{{ NgDocActions.demo('MenuDenseDemo') }}
+
+## Смена перехода
+
+`transitionDuration` задаёт, сколько меню открывается и закрывается, в миллисекундах.
+
+{{ NgDocActions.demo('MenuTransitionDemo') }}
+
+## Контекстное меню
+
+С `anchorReference="anchorPosition"` меню открывается по координатам, здесь — у указателя.
+
+{{ NgDocActions.demo('MenuContextMenuDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('MenuPlayground') }}

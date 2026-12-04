@@ -5,6 +5,10 @@ import { MenuBasicDemo } from './demos/menu-basic-demo';
 import { MenuListDemo } from './demos/menu-list-demo';
 import { MenuMaxHeightDemo } from './demos/menu-max-height-demo';
 import { MenuSelectedDemo } from './demos/menu-selected-demo';
+import { MenuPositionedDemo } from './demos/menu-positioned-demo';
+import { MenuDenseDemo } from './demos/menu-dense-demo';
+import { MenuTransitionDemo } from './demos/menu-transition-demo';
+import { MenuContextMenuDemo } from './demos/menu-context-menu-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -13,7 +17,16 @@ const page: NgDocPage = {
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
   imports: [MuiMenuItem],
-  demos: { MenuBasicDemo, MenuListDemo, MenuSelectedDemo, MenuMaxHeightDemo },
+  demos: {
+    MenuBasicDemo,
+    MenuListDemo,
+    MenuSelectedDemo,
+    MenuMaxHeightDemo,
+    MenuPositionedDemo,
+    MenuDenseDemo,
+    MenuTransitionDemo,
+    MenuContextMenuDemo,
+  },
   playgrounds: {
     MenuPlayground: {
       target: MuiMenu,

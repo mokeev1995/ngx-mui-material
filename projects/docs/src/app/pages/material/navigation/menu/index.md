@@ -26,6 +26,30 @@ Limit the height through the paper slot; the list scrolls inside it.
 
 {{ NgDocActions.demo('MenuMaxHeightDemo') }}
 
+## Positioned menu
+
+`anchorOrigin` is the point of the button the menu starts from, `transformOrigin` the point of the menu placed there.
+
+{{ NgDocActions.demo('MenuPositionedDemo') }}
+
+## Dense menu
+
+`dense` on the items makes them lower.
+
+{{ NgDocActions.demo('MenuDenseDemo') }}
+
+## Change transition
+
+`transitionDuration` sets how long the menu takes to open and close, in milliseconds.
+
+{{ NgDocActions.demo('MenuTransitionDemo') }}
+
+## Context menu
+
+With `anchorReference="anchorPosition"` the menu opens at coordinates, here at the pointer.
+
+{{ NgDocActions.demo('MenuContextMenuDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('MenuPlayground') }}
