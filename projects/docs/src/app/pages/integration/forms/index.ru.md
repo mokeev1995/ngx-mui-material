@@ -57,6 +57,8 @@ withMuiFormErrors({ showWhen: ({ touched, submitted }) => touched || submitted }
 
 {{ NgDocActions.demo('FormsShowWhenDemo') }}
 
+`pendingLabel` — доступное имя индикатора, который поле показывает, пока работает асинхронный валидатор (по умолчанию `'Validating'`): `withMuiFormErrors({ pendingLabel: 'Проверка…' })`.
+
 ## 7. Disabled и readonly
 
 Форма блокирует контрол (`control.disable()`, правило `disabled()`), и контрол следует за ней. В Signal Forms правило `readonly()` делает текст доступным для чтения и выделения, но не для правки.

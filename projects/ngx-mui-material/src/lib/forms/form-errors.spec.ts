@@ -9,7 +9,11 @@ import {
   type MuiFormErrors,
 } from './form-errors';
 
-const config: MuiFormErrors = { messages: MUI_DEFAULT_ERROR_MESSAGES, showWhen: 'touched' };
+const config: MuiFormErrors = {
+  messages: MUI_DEFAULT_ERROR_MESSAGES,
+  showWhen: 'touched',
+  pendingLabel: 'Validating',
+};
 
 describe('default error messages', () => {
   it.each([

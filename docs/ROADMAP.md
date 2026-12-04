@@ -6,7 +6,7 @@
 
 - Списки задач: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` won't do (с причиной) · `⏸` blocked (с причиной).
 - Таблицы компонентов: ⬜ todo · 🔄 in progress · ✅ done · ➖ не применимо · ⛔ won't do (с причиной). `?` — существование компонента в установленной версии MUI проверяется на этапе.
-- Колонки таблиц: _Children_ — результат аудита (`context` / `collect` / `data` / `—`, PLAN §1.5); _Props_ — `check:props` без пропусков; _Контрол_ — `value`/`checked` + `describeFormControlContract` зелёный (PLAN §1.6); _В Forms_ — контрол есть в главном демо страницы Forms; _Demos_ — сделано/всего разделов MUI.
+- Колонки таблиц: _Children_ — результат аудита (`context` / `collect` / `data` / `—`, PLAN §1.5); _Props_ — `check:props` без пропусков; _Контрол_ — `value`/`checked` + `describeFormControlContract` зелёный (PLAN §1.6); _В Forms_ — контрол есть в главном демо страницы Forms (➖ — вариант с тем же контрактом, что у представителя в демо: `MuiInput*` рядом с `MuiTextField`, Desktop/Mobile/Static, поля и часы рядом с `MuiDatePicker`, `MuiTimePicker`, `MuiDateTimePicker`); _Demos_ — сделано/всего разделов MUI.
 
 ## Сводка этапов
 
@@ -134,7 +134,7 @@
 - [x] 4.3 Shell: навбар (поиск, компоненты, язык, тема, GitHub), `ColorScheme` (тема NG-DOC → `withMuiTheme`), футер
 - [x] 4.4 `catalog.ts` со всеми записями (83 страницы, 14 секций) + тест
 - [x] 4.5 Лендинг и галерея `/components` (фильтр, превью light/dark, плашки Planned/Experimental)
-- [ ] 4.5a Галерея на `mui-text-field` (фильтр) — этап 7
+- [x] 4.5a Галерея на `mui-text-field` (фильтр) — этап 7
 - [x] 4.5b Карточки галереи на `mui-card`
 - [x] 4.6 `/preview/:id` (маршрут на каждую запись каталога) + `docs-previews.mjs`, заглушки `planned-{light,dark}.png`
 - [x] 4.7 Гайды EN+RU: написаны Installation, Supported platforms, Theming, Dark mode, sx и className, Styled engine и CSP, Passing any prop, Server rendering, Testing, FAQ, Roadmap, Changelog; заглушки с номером этапа — Usage (5), Events (5), Content and slots (5), Forms (7), Router links (18). Гайд Customization → Icons не нужен: его заменяет страница Icons (этап 10)
@@ -199,8 +199,8 @@
 
 **Делаем в этапе 31 (по подэтапам, после каждого — `beta.N`):**
 
-- [ ] 32.1 Корректность: Select — текст выбранного пункта при SSR/до гидратации (ревью этапа 9, №2); Divider с текстом — синхронное определение содержимого, расхождение при SSR (ревью этапа 11, №2); локализация текстов библиотеки (`aria-label` индикатора `pending`)
-- [ ] 32.2 Документация: текст «select придёт в этапе 9» на странице TextField устарел; демо Select у TextField; галерея `/components` на `mui-text-field` (4.5a)
+- [x] 32.1 Корректность: Select — текст выбранного пункта при SSR/до гидратации (ревью этапа 9, №2); Divider с текстом — синхронное определение содержимого, расхождение при SSR (ревью этапа 11, №2); локализация текстов библиотеки (`aria-label` индикатора `pending`)
+- [x] 32.2 Документация: текст «select придёт в этапе 9» на странице TextField устарел; демо Select у TextField; галерея `/components` на `mui-text-field` (4.5a)
 - [ ] 32.3 Отложенные демо Material, которые раньше ждали `Fade`/`Collapse`/`Menu`/`Drawer`/`Icon`/Router (строки «Отложено» этапов 9–17: Checkbox/Switch/Slider/Rating, Select/Autocomplete/Transfer List, Chip/Tooltip/Divider/Typography, List/Table, Dialog/Alert/Snackbar/Progress/Skeleton, Accordion/App Bar/Card/Paper, Drawer/Pagination/Breadcrumbs/Link/Bottom Navigation, Menu/Tabs/Stepper/Speed Dial, Grid/ImageList/Container, Popover/Modal/Popper/Transitions, Icons)
 - [ ] 32.4 Документация MUI X: Date Pickers (Pro-плашки, lifecycle, shortcuts, accessibility, UTC/timezones, calendar systems, custom layout/field/opening button), Charts (разделы MUI), Tree View (accessibility, item customization), Scheduler (overview, timezones, accessibility, диалог события, Premium-плашки), Chat (обзор, компоненты, backend, customization, hooks)
 - [ ] 32.5 Transfer List: страница `transfer-list` (рецепт из `List`, `Checkbox`, `Button`; строка таблицы этапа 9 — ⬜ по всем колонкам, в Forms уже есть демо «свой контрол»); Ограничения собираемых детей (только `click`): оставить как задокументированное (ADR 0004), проверить, что оно описано в гайде Content and slots
@@ -245,16 +245,16 @@
 
 | Экспорт             | Страница            | Селектор                | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos                   | Preview | Статус  |
 | ------------------- | ------------------- | ----------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----------------------- | ------- | ------- |
-| MuiTextField        | `text-field`        | `mui-text-field`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 12/13 (Select — этап 9) | ✅      | ✅ done |
+| MuiTextField        | `text-field`        | `mui-text-field`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 12/13 (Select — этап 9) | ✅      | ✅ done |
 | MuiFormControl      | `text-field`        | `mui-form-control`      | context  | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
 | MuiFormHelperText   | `text-field`        | `mui-form-helper-text`  | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
 | MuiInputLabel       | `text-field`        | `mui-input-label`       | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
 | MuiInputAdornment   | `text-field`        | `mui-input-adornment`   | —        | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiInputBase        | `text-field`        | `mui-input-base`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiInput            | `text-field`        | `mui-input`             | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiFilledInput      | `text-field`        | `mui-filled-input`      | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiOutlinedInput    | `text-field`        | `mui-outlined-input`    | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
-| MuiTextareaAutosize | `textarea-autosize` | `mui-textarea-autosize` | —        | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 3/3                     | ✅      | ✅ done |
+| MuiInputBase        | `text-field`        | `mui-input-base`        | —        | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiInput            | `text-field`        | `mui-input`             | —        | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiFilledInput      | `text-field`        | `mui-filled-input`      | —        | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiOutlinedInput    | `text-field`        | `mui-outlined-input`    | —        | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | (text-field)            | ✅      | ✅ done |
+| MuiTextareaAutosize | `textarea-autosize` | `mui-textarea-autosize` | —        | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 3/3                     | ✅      | ✅ done |
 | MuiNumberField      | `number-field`      | `mui-number-field`      | —        | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 5/5                     | ✅      | ✅ done |
 
 Задачи этапа 7:
@@ -274,15 +274,15 @@
 
 | Экспорт             | Страница      | Селектор                 | Children                                           | Spec | Wrapper | Props | Контрол      | В Forms | EN  | RU  | Demos         | Preview | Статус  |
 | ------------------- | ------------- | ------------------------ | -------------------------------------------------- | ---- | ------- | ----- | ------------ | ------- | --- | --- | ------------- | ------- | ------- |
-| MuiCheckbox         | `checkbox`    | `mui-checkbox`           | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ⬜      | ✅  | ✅  | 9/11          | ✅      | ✅ done |
+| MuiCheckbox         | `checkbox`    | `mui-checkbox`           | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ✅      | ✅  | ✅  | 9/11          | ✅      | ✅ done |
 | MuiFormControlLabel | `checkbox`    | `mui-form-control-label` | collect                                            | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (checkbox)    | ✅      | ✅ done |
 | MuiFormGroup        | `checkbox`    | `mui-form-group`         | —                                                  | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (checkbox)    | ✅      | ✅ done |
 | MuiRadio            | `radio-group` | `mui-radio`              | collect (в `form-control-label`) + контекст группы | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (radio-group) | ✅      | ✅ done |
-| MuiRadioGroup       | `radio-group` | `mui-radio-group`        | context                                            | ✅   | ✅      | ✅    | `value` ✅   | ⬜      | ✅  | ✅  | 8/10          | ✅      | ✅ done |
+| MuiRadioGroup       | `radio-group` | `mui-radio-group`        | context                                            | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 8/10          | ✅      | ✅ done |
 | MuiFormLabel        | `radio-group` | `mui-form-label`         | —                                                  | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (radio-group) | ✅      | ✅ done |
-| MuiSwitch           | `switch`      | `mui-switch`             | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ⬜      | ✅  | ✅  | 8/9           | ✅      | ✅ done |
-| MuiSlider           | `slider`      | `mui-slider`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ⬜      | ✅  | ✅  | 9/15          | ✅      | ✅ done |
-| MuiRating           | `rating`      | `mui-rating`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ⬜      | ✅  | ✅  | 6/7           | ✅      | ✅ done |
+| MuiSwitch           | `switch`      | `mui-switch`             | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ✅      | ✅  | ✅  | 8/9           | ✅      | ✅ done |
+| MuiSlider           | `slider`      | `mui-slider`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 9/15          | ✅      | ✅ done |
+| MuiRating           | `rating`      | `mui-rating`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 6/7           | ✅      | ✅ done |
 
 Задачи этапа 8:
 
@@ -298,10 +298,10 @@
 
 | Экспорт                                | Страница        | Селектор            | Children                           | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos          | Preview | Статус                           |
 | -------------------------------------- | --------------- | ------------------- | ---------------------------------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | -------------- | ------- | -------------------------------- |
-| MuiSelect                              | `select`        | `mui-select`        | collect (`mui-menu-item`)          | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 10/10          | ✅      | ✅ done                          |
-| MuiNativeSelect                        | `select`        | `mui-native-select` | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | (select)       | ✅      | ✅ done                          |
+| MuiSelect                              | `select`        | `mui-select`        | collect (`mui-menu-item`)          | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 10/10          | ✅      | ✅ done                          |
+| MuiNativeSelect                        | `select`        | `mui-native-select` | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | (select)       | ✅      | ✅ done                          |
 | MuiMenuItem                            | `select`        | `mui-menu-item`     | collect (в `select`, `text-field`) | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (select)       | ✅      | ✅ done                          |
-| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 11/13          | ✅      | ✅ done                          |
+| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 11/13          | ✅      | ✅ done                          |
 | createFilterOptions (re-export)        | `autocomplete`  | ➖                  | ➖                                 | ➖   | ➖      | ➖    | ➖         | ➖      | ✅  | ✅  | (autocomplete) | ➖      | ✅ done                          |
 | Transfer List (рецепт своего контрола) | `transfer-list` | ➖                  | ➖                                 | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/1            | ⬜      | ⬜ после этапа 11 (нужен `List`) |
 
@@ -317,7 +317,7 @@
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для `select` и `autocomplete`
 - [ ] Отложено: Select — Grouping (`ListSubheader`) и Customization (этапы 11, 13); Autocomplete — Fixed options, Checkboxes, Search as you type с подсветкой, Virtualization, Country select, Custom filter, Hint
 - [ ] Отложено: Transfer List — после `List` (этап 11)
-- [ ] Отложено: текст выбранного пункта читается один раз после первого рендера в браузере: динамический текст — через `renderValue`, а при SSR поле Select до гидратации показывает пустой текст (ревью этапа 9, №2)
+- [x] Текст выбранного пункта читается синхронно, один раз: при SSR он есть в разметке (этап 32); динамический текст — через `renderValue`
 - [x] Контролы в главном демо Forms (этап 24)
 
 ### Этап 10 — Material — Data display I (`ngx-mui-material/material`)
@@ -378,7 +378,7 @@
 - [x] `mui-list-item`: действие в конце — `<ng-template #secondaryAction>` (у собираемого ребёнка нет `reactSlot`)
 - [x] `mui-table-cell`: входы `colSpan` и `rowSpan`
 - [x] Демо List: Basic, Nested, Folder, Selected, Checkbox, Sticky subheader, Dividers; Table: Basic, Dense, Sorting, Pagination, Sticky header, Spanning
-- [ ] Отложено: `mui-divider` проверяет содержимое после первого рендера, поэтому разделитель с текстом сначала рисуется без него, а при SSR расходится с клиентом (ревью этапа 11, №2); нужен синхронный способ узнать, проецирует ли шаблон содержимое
+- [x] `mui-divider` и `mui-avatar` проверяют содержимое шаблона и на сервере (синхронно, один раз; этап 32)
 - [ ] Отложено: List — Switch list, Align items, Gutters, Interactive (Grid), Virtualized (нужен `react-window`), Customization; Table — Collapsible row (нужен `Collapse`, этап 17), Column grouping, Virtualized, Customization, Sorting & selecting (выбор строк флажками), Data table
 - [ ] Отложено: на собираемых детях работает только `click` (остальные нативные события не передаются); в родителе-коллекторе рисуются только собираемые дети (например, `Collapse` между строками списка не будет показан)
 - [ ] Отложено: Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`); Transfer List (этап 9) — теперь можно собрать из `List` и `Checkbox`
@@ -595,33 +595,33 @@
 | ----------------------- | ------------------------- | --------------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
 | withDatePickers()       | `date-pickers-quickstart` | ➖                          | ➖       | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
 | MuiLocalizationProvider | `date-pickers-quickstart` | `mui-localization-provider` | context  | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
-| MuiDatePicker           | `date-components`         | `mui-date-picker`           | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
-| MuiDesktopDatePicker    | `date-components`         | `mui-desktop-date-picker`   | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
-| MuiMobileDatePicker     | `date-components`         | `mui-mobile-date-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
-| MuiStaticDatePicker     | `date-components`         | `mui-static-date-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
-| MuiDateCalendar         | `date-components`         | `mui-date-calendar`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
-| MuiMonthCalendar        | `date-components`         | `mui-month-calendar`        | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
-| MuiYearCalendar         | `date-components`         | `mui-year-calendar`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiDatePicker           | `date-components`         | `mui-date-picker`           | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiDesktopDatePicker    | `date-components`         | `mui-desktop-date-picker`   | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiMobileDatePicker     | `date-components`         | `mui-mobile-date-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiStaticDatePicker     | `date-components`         | `mui-static-date-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiDateCalendar         | `date-components`         | `mui-date-calendar`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiMonthCalendar        | `date-components`         | `mui-month-calendar`        | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
+| MuiYearCalendar         | `date-components`         | `mui-year-calendar`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
 | MuiPickerDay            | `date-components`         | `mui-picker-day`            | ➖       | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | 7/7   | ✅      | ✅ done |
-| MuiDateField            | `date-fields`             | `mui-date-field`            | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 3/3   | ✅      | ✅ done |
+| MuiDateField            | `date-fields`             | `mui-date-field`            | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 3/3   | ✅      | ✅ done |
 
 ### Этап 23 — Date and Time Pickers — время и дата-время (`ngx-mui-material/x-date-pickers`)
 
 | Экспорт                     | Страница               | Селектор                          | Children | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos | Preview | Статус  |
 | --------------------------- | ---------------------- | --------------------------------- | -------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | ----- | ------- | ------- |
-| MuiTimePicker               | `time-components`      | `mui-time-picker`                 | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
-| MuiDesktopTimePicker        | `time-components`      | `mui-desktop-time-picker`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
-| MuiMobileTimePicker         | `time-components`      | `mui-mobile-time-picker`          | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
-| MuiStaticTimePicker         | `time-components`      | `mui-static-time-picker`          | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
-| MuiTimeClock                | `time-components`      | `mui-time-clock`                  | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
-| MuiDigitalClock             | `time-components`      | `mui-digital-clock`               | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
-| MuiMultiSectionDigitalClock | `time-components`      | `mui-multi-section-digital-clock` | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
-| MuiDateTimePicker           | `date-time-components` | `mui-date-time-picker`            | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
-| MuiDesktopDateTimePicker    | `date-time-components` | `mui-desktop-date-time-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
-| MuiMobileDateTimePicker     | `date-time-components` | `mui-mobile-date-time-picker`     | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
-| MuiStaticDateTimePicker     | `date-time-components` | `mui-static-date-time-picker`     | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
-| MuiTimeField                | `date-fields`          | `mui-time-field`                  | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
-| MuiDateTimeField            | `date-fields`          | `mui-date-time-field`             | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ⬜      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiTimePicker               | `time-components`      | `mui-time-picker`                 | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiDesktopTimePicker        | `time-components`      | `mui-desktop-time-picker`         | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiMobileTimePicker         | `time-components`      | `mui-mobile-time-picker`          | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiStaticTimePicker         | `time-components`      | `mui-static-time-picker`          | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiTimeClock                | `time-components`      | `mui-time-clock`                  | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiDigitalClock             | `time-components`      | `mui-digital-clock`               | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiMultiSectionDigitalClock | `time-components`      | `mui-multi-section-digital-clock` | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 6/6   | ✅      | ✅ done |
+| MuiDateTimePicker           | `date-time-components` | `mui-date-time-picker`            | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiDesktopDateTimePicker    | `date-time-components` | `mui-desktop-date-time-picker`    | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiMobileDateTimePicker     | `date-time-components` | `mui-mobile-date-time-picker`     | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiStaticDateTimePicker     | `date-time-components` | `mui-static-date-time-picker`     | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiTimeField                | `date-fields`          | `mui-time-field`                  | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
+| MuiDateTimeField            | `date-fields`          | `mui-date-time-field`             | ➖       | ✅   | ✅      | ✅    | `value` ✅ | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
 
 ### Этап 25 — Charts — типы графиков (`ngx-mui-material/x-charts`)
 
@@ -703,10 +703,10 @@
 
 ### Этап 29 — Chat (experimental) (`ngx-mui-material/x-chat`)
 
-| Экспорт                 | Страница   | Селектор       | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos  | Preview | Статус |
-| ----------------------- | ---------- | -------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------ | ------- | ------ |
-| MuiChatBox              | `chat-box` | `mui-chat-box` | ➖       | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7    | ⬜      | 🟡 wip |
-| ChatBox building blocks | `chat-box` | ➖             | ➖       | ➖   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page) | ➖      | ⏸ D33  |
+| Экспорт                 | Страница   | Селектор       | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos  | Preview | Статус  |
+| ----------------------- | ---------- | -------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------ | ------- | ------- |
+| MuiChatBox              | `chat-box` | `mui-chat-box` | ➖       | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7    | ✅      | ✅ done |
+| ChatBox building blocks | `chat-box` | ➖             | ➖       | ➖   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | (page) | ➖      | ⏸ D33   |
 
 `@mui/x-chat` в альфе (`9.0.0-alpha.23`, dist-tag `latest`; peer `^9.0.0-alpha.23`) и тянет `@mui/x-chat-headless`. Обёртка — `MuiChatBox` (параметр `adapter` обязателен; состояние `messages`, `conversations`, `activeConversationId`, `composerValue` — `input()` + `xChange` по D29; события `finish`, `errored`, `toolCall`, `data`). Остальной экспорт (`ChatMessageList`, `ChatComposer`, части сообщения и беседы, хуки и селекторы headless) — строительные блоки для своей сборки чата и отложен (D33). Для демо без сервера адаптер собран в `projects/docs/src/app/pages/x/chat/sample.ts`.
 

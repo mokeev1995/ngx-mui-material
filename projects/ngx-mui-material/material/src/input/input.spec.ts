@@ -6,6 +6,7 @@ import { flush } from '../../../test/act';
 import { describeWrapperContract } from '../../../test/contract';
 import { describeFormControlContract } from '../../../test/forms-contract';
 import { renderHost } from '../../../test/render';
+import { withMuiFormErrors } from 'ngx-mui-material';
 import { MuiInputAdornment } from '../input-adornment/input-adornment';
 import { MuiInput } from './input';
 
@@ -105,6 +106,29 @@ describe('MuiInput', () => {
     fixture.detectChanges();
     await flush();
     expect(el.querySelector('.MuiCircularProgress-root')).not.toBeNull();
+  });
+
+  const label = (el: HTMLElement) =>
+    el.querySelector('.MuiCircularProgress-root')?.getAttribute('aria-label');
+
+  it('names the pending indicator in English by default', async () => {
+    const { el, host, fixture } = await renderHost(Pending);
+    host.pending.set(true);
+    fixture.detectChanges();
+    await flush();
+    expect(label(el)).toBe('Validating');
+  });
+
+  it('names the pending indicator as withMuiFormErrors({ pendingLabel }) says', async () => {
+    const { el, host, fixture } = await renderHost(
+      Pending,
+      [],
+      [withMuiFormErrors({ pendingLabel: 'Проверка' })],
+    );
+    host.pending.set(true);
+    fixture.detectChanges();
+    await flush();
+    expect(label(el)).toBe('Проверка');
   });
 
   it('moves id and aria-label of the host to the native input', async () => {

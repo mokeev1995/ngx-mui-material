@@ -28,7 +28,9 @@ Set `error` and `helperText` yourself, or leave them out when the field is bound
 
 ## Select
 
-`select` turns the field into a dropdown of `mui-menu-item`s. It arrives with `mui-select` in stage 9 of the roadmap; until then use `mui-native-select` there or build the choice from your own component.
+`select` turns the field into a dropdown of `mui-menu-item`s, the same list `mui-select` takes. The `variant`, `label` and `helperText` of the field apply as usual. For a native `<select>` use `mui-native-select`.
+
+{{ NgDocActions.demo('TextFieldSelectDemo') }}
 
 ## Input adornments
 

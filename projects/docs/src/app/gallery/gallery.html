@@ -1,14 +1,16 @@
 <div class="docs-gallery">
   <h1>{{ texts.title }}</h1>
   <p class="docs-gallery__lead">{{ texts.lead }}</p>
-  <input
-    class="docs-gallery__filter"
-    type="search"
-    [attr.aria-label]="texts.filter"
-    [placeholder]="texts.filter"
-    [value]="filter()"
-    (input)="onFilter($event)"
-  />
+  <div class="docs-gallery__filter">
+    <mui-text-field
+      type="search"
+      size="small"
+      [fullWidth]="true"
+      [aria-label]="texts.filter"
+      [placeholder]="texts.filter"
+      [(value)]="filter"
+    />
+  </div>
 
   @for (group of groups(); track group.id) {
     <section class="docs-gallery__section" [attr.aria-labelledby]="'gallery-' + group.id">

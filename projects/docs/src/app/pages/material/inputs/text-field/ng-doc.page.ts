@@ -13,6 +13,7 @@ import { TextFieldControlledDemo } from './demos/text-field-controlled-demo';
 import { TextFieldComponentsDemo } from './demos/text-field-components-demo';
 import { TextFieldColorDemo } from './demos/text-field-color-demo';
 import { TextFieldCustomizationDemo } from './demos/text-field-customization-demo';
+import { TextFieldSelectDemo } from './demos/text-field-select-demo';
 import { TextFieldFormsDemo } from './demos/text-field-forms-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
@@ -35,6 +36,7 @@ const page: NgDocPage = {
     TextFieldComponentsDemo,
     TextFieldColorDemo,
     TextFieldCustomizationDemo,
+    TextFieldSelectDemo,
     TextFieldFormsDemo,
   },
   playgrounds: {

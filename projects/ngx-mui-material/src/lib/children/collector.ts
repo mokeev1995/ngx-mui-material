@@ -127,8 +127,10 @@ export function ɵcollectableChild<C extends AnyComponent>(
   // Whether the template projects anything. A template is a black box: an empty one is rendered to
   // see what it projects (its nodes are free then); a filled one is mounted by React, so its nodes
   // are read in place. Once after the first render, and after every render with `watch`. The server
-  // renders no hooks: it assumes content.
-  const hasContent = signal(!probe || !isPlatformBrowser(inject(PLATFORM_ID)));
+  // runs no render hooks: it looks once, when the content is first needed.
+  const browser = isPlatformBrowser(inject(PLATFORM_ID));
+  const hasContent = signal(!probe || !browser);
+  let serverFound: boolean | undefined;
   let nodes: readonly Node[] = [];
   let checked = false;
   afterEveryRender(() => {
@@ -160,7 +162,21 @@ export function ɵcollectableChild<C extends AnyComponent>(
           () => ({ onClick: forwardClick, ...own() }) as unknown as Partial<ComponentProps<C>>,
         )
       : own,
-    content: template ? computed(() => (hasContent() ? template() : undefined)) : undefined,
+    content: template
+      ? computed(() => {
+          const current = template();
+          if (probe && !browser && current) {
+            if (serverFound === undefined) {
+              const view = current.createEmbeddedView({});
+              view.detectChanges();
+              serverFound = view.rootNodes.some(isContent);
+              view.destroy();
+            }
+            return serverFound ? current : undefined;
+          }
+          return hasContent() ? current : undefined;
+        })
+      : undefined,
     collected: collector !== null,
   };
   if (collector) {

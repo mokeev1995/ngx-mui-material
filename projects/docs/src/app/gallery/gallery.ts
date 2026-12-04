@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { MuiCard } from 'ngx-mui-material/material';
+import { MuiCard, MuiTextField } from 'ngx-mui-material/material';
 import { RouterLink } from '@angular/router';
 import {
   CATALOG,
@@ -34,7 +34,7 @@ export function matchesFilter(entry: CatalogEntry, text: string): boolean {
 /** All components, grouped by section, with previews (like mui.com's "All components"). */
 @Component({
   selector: 'docs-gallery',
-  imports: [RouterLink, NgTemplateOutlet, MuiCard],
+  imports: [RouterLink, NgTemplateOutlet, MuiCard, MuiTextField],
   templateUrl: './gallery.html',
   styleUrl: './gallery.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,8 +76,4 @@ export class Gallery {
       })),
     })).filter((group) => group.cards.length > 0);
   });
-
-  protected onFilter(event: Event): void {
-    this.filter.set((event.target as HTMLInputElement).value);
-  }
 }

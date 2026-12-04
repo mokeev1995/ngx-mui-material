@@ -29,6 +29,8 @@ export interface MuiFieldState {
   readonly readonly: Signal<boolean>;
   readonly required: Signal<boolean>;
   readonly pending: Signal<boolean>;
+  /** Accessible name of the `pending` indicator (`withMuiFormErrors({ pendingLabel })`). */
+  readonly pendingLabel: Signal<string>;
   /** Whether to show the control as invalid now (per `withMuiFormErrors({ showWhen })`). */
   readonly error: Signal<boolean>;
   /** The first error message, while the control shows an error. */
@@ -92,6 +94,7 @@ export function injectMuiFieldState(host: MuiFieldHost): MuiFieldState {
     readonly: computed(() => !!host.readonly?.()),
     required: computed(() => !!host.required?.() || !!status()?.required),
     pending: computed(() => !!host.pending?.() || !!status()?.pending),
+    pendingLabel: computed(() => config().pendingLabel),
     error,
     message,
     helperText: computed(() => host.helperText?.() ?? message()),

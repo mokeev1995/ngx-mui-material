@@ -3,11 +3,10 @@ import {
   Component,
   DestroyRef,
   TemplateRef,
-  afterNextRender,
+  computed,
   inject,
   input,
   output,
-  signal,
   viewChild,
 } from '@angular/core';
 import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem';
@@ -82,9 +81,23 @@ export class MuiMenuItem {
 
   private readonly content = viewChild<TemplateRef<unknown>>('content');
 
-  /** The text of the content, read once: the select shows it as its value. */
-  private readonly label = signal('');
   private readonly destroyRef = inject(DestroyRef);
+  /**
+   * The text of the content, read once the template exists: the select shows it as its value. Read
+   * synchronously (not after the first render), so the server renders the selected text too.
+   * Projected content moves to the last view made from the template: the text is read from a view
+   * made before the menu makes its own (this one then keeps no nodes).
+   */
+  private readonly label = computed(() => {
+    const view = this.content()?.createEmbeddedView({});
+    if (!view) return '';
+    view.detectChanges();
+    this.destroyRef.onDestroy(() => view.destroy());
+    return view.rootNodes
+      .map((node: Node) => node.textContent ?? '')
+      .join('')
+      .trim();
+  });
 
   readonly child = ɵcollectableChild(SELECT_COLLECTOR, MenuItem, {
     props: () => ({
@@ -94,21 +107,4 @@ export class MuiMenuItem {
       }),
     }),
   });
-
-  constructor() {
-    // Projected content moves to the last view made from the template: read the text from a view
-    // made before the menu makes its own (this one then keeps no nodes).
-    afterNextRender(() => {
-      const view = this.content()?.createEmbeddedView({});
-      if (!view) return;
-      view.detectChanges();
-      this.label.set(
-        view.rootNodes
-          .map((node: Node) => node.textContent ?? '')
-          .join('')
-          .trim(),
-      );
-      this.destroyRef.onDestroy(() => view.destroy());
-    });
-  }
 }

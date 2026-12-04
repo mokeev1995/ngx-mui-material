@@ -28,7 +28,9 @@
 
 ## Выбор из списка
 
-`select` делает поле выпадающим списком из `mui-menu-item`. Он появится вместе с `mui-select` на этапе 9 дорожной карты; до тех пор берите `mui-native-select` или соберите выбор из своего компонента.
+`select` делает поле выпадающим списком из `mui-menu-item`, как у `mui-select`. `variant`, `label` и `helperText` поля работают как обычно. Для нативного `<select>` возьмите `mui-native-select`.
+
+{{ NgDocActions.demo('TextFieldSelectDemo') }}
 
 ## Декоративные элементы поля
 

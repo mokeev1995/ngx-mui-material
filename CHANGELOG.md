@@ -4,6 +4,18 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- `withMuiFormErrors({ pendingLabel })`: the accessible name of the `pending` progress indicator of text fields can be translated.
+
+### Fixed
+
+- The text of the selected item of `mui-select` and the text of `mui-divider` are known when the page is rendered on the server (before: an empty select and a divider rendered as if it had no text until hydration).
+
+### Changed
+
+- The Text Field page: the stale note about `select` is replaced by a demo; the gallery filter is a `mui-text-field`.
+
 ## [0.1.0-beta.2] - 2026-12-04
 
 ### Added

@@ -15,9 +15,14 @@ import { inSelect, withItemsInMenu } from './select-items';
  *
  * @param adornment - the adornment the user set, if any.
  * @param pending - whether to add the indicator.
+ * @param label - the accessible name of the indicator.
  * @returns what to pass as `endAdornment`; `adornment` unchanged when not pending.
  */
-function withPendingAdornment(adornment: ReactNode, pending: boolean): ReactNode {
+function withPendingAdornment(
+  adornment: ReactNode,
+  pending: boolean,
+  label = 'Validating',
+): ReactNode {
   if (!pending) return adornment;
   return createElement(
     Fragment,
@@ -26,7 +31,7 @@ function withPendingAdornment(adornment: ReactNode, pending: boolean): ReactNode
     createElement(
       InputAdornment,
       { position: 'end' },
-      createElement(CircularProgress, { size: 20, 'aria-label': 'Validating' }),
+      createElement(CircularProgress, { size: 20, 'aria-label': label }),
     ),
   );
 }
@@ -50,7 +55,7 @@ export function splitInputAttributes(attributes: MuiDomAttributeProps): {
 }
 
 /** Props that a form control adds to a MUI component: the `pending` indicator. */
-export type WithPending<P> = P & { pending?: boolean };
+export type WithPending<P> = P & { pending?: boolean; pendingLabel?: string };
 
 /**
  * The same component with a `pending` prop: while true, a progress indicator follows the
@@ -59,10 +64,10 @@ export type WithPending<P> = P & { pending?: boolean };
 function withPendingIndicator<P extends { endAdornment?: ReactNode }>(
   Component: ComponentType<P>,
 ): ComponentType<WithPending<P>> {
-  const WithPendingIndicator = ({ pending, endAdornment, ...rest }: WithPending<P>) =>
+  const WithPendingIndicator = ({ pending, pendingLabel, endAdornment, ...rest }: WithPending<P>) =>
     createElement(Component, {
       ...rest,
-      endAdornment: withPendingAdornment(endAdornment, !!pending),
+      endAdornment: withPendingAdornment(endAdornment, !!pending, pendingLabel),
     } as unknown as P);
   return WithPendingIndicator as ComponentType<WithPending<P>>;
 }
@@ -91,6 +96,7 @@ export function TextFieldWithAdornments({
   startAdornment,
   endAdornment,
   pending,
+  pendingLabel,
   slotProps,
   ...rest
 }: TextFieldWithAdornmentsProps): ReactNode {
@@ -105,7 +111,11 @@ export function TextFieldWithAdornments({
       input: {
         ...input,
         startAdornment: startAdornment ?? input.startAdornment,
-        endAdornment: withPendingAdornment(endAdornment ?? input.endAdornment, !!pending),
+        endAdornment: withPendingAdornment(
+          endAdornment ?? input.endAdornment,
+          !!pending,
+          pendingLabel,
+        ),
       },
       // The select slot may also be a function of the owner state: such a slot is left as it is.
       ...(rest.select && typeof slotProps?.select !== 'function'
@@ -149,6 +159,7 @@ export function inputFieldProps(
     error: own.error ?? (field.error() || undefined),
     readOnly: own.readOnly || field.readonly() || undefined,
     pending: field.pending() || undefined,
+    pendingLabel: field.pendingLabel(),
     inputProps: { ...own.inputProps, ...native },
   };
 }

@@ -163,6 +163,7 @@ export class MuiTextField implements FormValueControl<string> {
         error: this.field.error(),
         helperText: this.field.helperText(),
         pending: this.field.pending() || undefined,
+        pendingLabel: this.field.pendingLabel(),
         slotProps: {
           ...slotProps,
           input: {

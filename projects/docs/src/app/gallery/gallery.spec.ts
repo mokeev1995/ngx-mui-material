@@ -77,15 +77,18 @@ describe('Gallery', () => {
   it('filters the cards', async () => {
     const { fixture, element } = await render();
     const input = element.querySelector('input') as HTMLInputElement;
-    input.value = 'slider';
-    input.dispatchEvent(new Event('input'));
-    await fixture.whenStable();
+    // React tracks the value of a controlled input: set it through the prototype's setter.
+    const type = async (text: string) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, text);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      for (let i = 0; i < 4; i++) await flushReact();
+      await fixture.whenStable();
+    };
+    await type('slider');
     expect(
       [...element.querySelectorAll('.docs-gallery__card')].map((c) => c.getAttribute('data-entry')),
     ).toEqual(['slider']);
-    input.value = 'no such component';
-    input.dispatchEvent(new Event('input'));
-    await fixture.whenStable();
+    await type('no such component');
     expect(element.textContent).toContain('No components match the filter.');
   });
 });

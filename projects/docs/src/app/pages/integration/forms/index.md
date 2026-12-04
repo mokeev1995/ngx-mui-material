@@ -57,6 +57,8 @@ withMuiFormErrors({ showWhen: ({ touched, submitted }) => touched || submitted }
 
 {{ NgDocActions.demo('FormsShowWhenDemo') }}
 
+`pendingLabel` is the accessible name of the progress indicator that a field shows while an asynchronous validator runs (`'Validating'` by default): `withMuiFormErrors({ pendingLabel: 'Checking…' })`.
+
 ## 7. Disabled and read-only
 
 A form disables a control (`control.disable()`, a `disabled()` rule), and the control follows. In Signal Forms a `readonly()` rule makes the text readable and selectable but not editable.

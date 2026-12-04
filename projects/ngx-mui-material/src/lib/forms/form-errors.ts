@@ -28,12 +28,15 @@ export interface MuiFormErrorsConfig {
   readonly messages?: Readonly<Record<string, MuiErrorMessage>>;
   /** When to show errors. Default `'touched'`. */
   readonly showWhen?: MuiShowErrorsWhen;
+  /** Accessible name of the progress indicator shown while an async validator runs. Default `'Validating'`. */
+  readonly pendingLabel?: string;
 }
 
 /** Resolved configuration. @internal */
 export interface MuiFormErrors {
   readonly messages: Readonly<Record<string, MuiErrorMessage>>;
   readonly showWhen: MuiShowErrorsWhen;
+  readonly pendingLabel: string;
 }
 
 const length = (error: Readonly<Record<string, unknown>>, ...keys: string[]) =>
@@ -64,12 +67,17 @@ export const MUI_DEFAULT_ERROR_MESSAGES: Readonly<Record<string, MuiErrorMessage
 
 /** Form error configuration. @internal */
 const MUI_FORM_ERRORS = new InjectionToken<() => MuiFormErrors>('MUI_FORM_ERRORS', {
-  factory: () => () => ({ messages: MUI_DEFAULT_ERROR_MESSAGES, showWhen: 'touched' }),
+  factory: () => () => ({
+    messages: MUI_DEFAULT_ERROR_MESSAGES,
+    showWhen: 'touched',
+    pendingLabel: 'Validating',
+  }),
 });
 
 const resolve = (config: MuiFormErrorsConfig): MuiFormErrors => ({
   messages: { ...MUI_DEFAULT_ERROR_MESSAGES, ...config.messages },
   showWhen: config.showWhen ?? 'touched',
+  pendingLabel: config.pendingLabel ?? 'Validating',
 });
 
 /**
