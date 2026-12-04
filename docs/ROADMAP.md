@@ -274,13 +274,13 @@
 
 | Экспорт             | Страница      | Селектор                 | Children                                           | Spec | Wrapper | Props | Контрол      | В Forms | EN  | RU  | Demos         | Preview | Статус  |
 | ------------------- | ------------- | ------------------------ | -------------------------------------------------- | ---- | ------- | ----- | ------------ | ------- | --- | --- | ------------- | ------- | ------- |
-| MuiCheckbox         | `checkbox`    | `mui-checkbox`           | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ✅      | ✅  | ✅  | 9/11          | ✅      | ✅ done |
+| MuiCheckbox         | `checkbox`    | `mui-checkbox`           | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ✅      | ✅  | ✅  | 11/11         | ✅      | ✅ done |
 | MuiFormControlLabel | `checkbox`    | `mui-form-control-label` | collect                                            | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (checkbox)    | ✅      | ✅ done |
 | MuiFormGroup        | `checkbox`    | `mui-form-group`         | —                                                  | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (checkbox)    | ✅      | ✅ done |
 | MuiRadio            | `radio-group` | `mui-radio`              | collect (в `form-control-label`) + контекст группы | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (radio-group) | ✅      | ✅ done |
 | MuiRadioGroup       | `radio-group` | `mui-radio-group`        | context                                            | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 8/10          | ✅      | ✅ done |
 | MuiFormLabel        | `radio-group` | `mui-form-label`         | —                                                  | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (radio-group) | ✅      | ✅ done |
-| MuiSwitch           | `switch`      | `mui-switch`             | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ✅      | ✅  | ✅  | 8/9           | ✅      | ✅ done |
+| MuiSwitch           | `switch`      | `mui-switch`             | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ✅      | ✅  | ✅  | 9/9           | ✅      | ✅ done |
 | MuiSlider           | `slider`      | `mui-slider`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 12/15         | ✅      | ✅ done |
 | MuiRating           | `rating`      | `mui-rating`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 6/7           | ✅      | ✅ done |
 
@@ -291,7 +291,7 @@
 - [x] `id` → на нативный `<input>`, `aria-*`/`title`/`tabindex` → в `slotProps.input` (D9, D22)
 - [x] `disabled` формы доходит до радио группы (`RadioGroup` в MUI не имеет `disabled`): React-контекст в `internal/toggle-input.ts` (D22)
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для 5 страниц
-- [ ] Отложено: Checkbox/Switch — разделы Customization и значки (`icon`/`checkedIcon`, этап 10 с `mui-icon`); Slider — готово на этапе 32; Rating — «Radio group» (свой `IconContainer`)
+- [ ] Отложено: Checkbox/Switch — готово на этапе 32; Slider — готово на этапе 32; Rating — «Radio group» (свой `IconContainer`)
 - [x] Контролы в главном демо Forms (этап 24)
 
 ### Этап 9 — Material — Inputs: Select и Autocomplete (`ngx-mui-material/material`)

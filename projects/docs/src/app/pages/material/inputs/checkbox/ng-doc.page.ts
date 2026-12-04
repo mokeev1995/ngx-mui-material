@@ -10,6 +10,8 @@ import { CheckboxIndeterminateDemo } from './demos/checkbox-indeterminate-demo';
 import { CheckboxFormGroupDemo } from './demos/checkbox-form-group-demo';
 import { CheckboxLabelPlacementDemo } from './demos/checkbox-label-placement-demo';
 import { CheckboxFormsDemo } from './demos/checkbox-forms-demo';
+import { CheckboxIconDemo } from './demos/checkbox-icon-demo';
+import { CheckboxCustomizationDemo } from './demos/checkbox-customization-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -28,6 +30,8 @@ const page: NgDocPage = {
     CheckboxFormGroupDemo,
     CheckboxLabelPlacementDemo,
     CheckboxFormsDemo,
+    CheckboxIconDemo,
+    CheckboxCustomizationDemo,
   },
   playgrounds: {
     CheckboxPlayground: {

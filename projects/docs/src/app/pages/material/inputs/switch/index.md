@@ -44,6 +44,12 @@ MUI documentation: <https://mui.com/material-ui/react-switch/>.
 
 {{ NgDocActions.demo('SwitchLabelPlacementDemo') }}
 
+## Customization
+
+Colors through `sx` and the MUI class names (`Mui-checked`, `MuiSwitch-track`); `icon` and `checkedIcon` replace the thumb's content.
+
+{{ NgDocActions.demo('SwitchCustomizationDemo') }}
+
 ## In forms
 
 `mui-switch` is a form control: put `formControlName`, `ngModel` or `[formField]` on it, also inside `mui-form-control-label`. The value is a boolean.

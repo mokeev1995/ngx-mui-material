@@ -6,6 +6,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Checkbox demos Icon and Customization; Switch demo Customization.
 - Speed Dial demos Persistent tooltips and Custom open icon.
 - Stepper demos Linear with optional steps, Alternative label and Error step; Tabs demos Wrapped labels and Accessibility panels.
 

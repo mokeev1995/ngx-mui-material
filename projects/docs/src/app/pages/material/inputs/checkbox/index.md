@@ -50,6 +50,18 @@ A parent checkbox shows `indeterminate` when only some of its children are chose
 
 {{ NgDocActions.demo('CheckboxLabelPlacementDemo') }}
 
+## Icon
+
+`icon`, `checkedIcon` and `indeterminateIcon` replace the default icons; give each as `<ng-template reactSlot="icon">` with an icon element inside (a plain string would break MUI, which clones the icon).
+
+{{ NgDocActions.demo('CheckboxIconDemo') }}
+
+## Customization
+
+Colors and sizes through `sx` and the MUI class names (`Mui-checked`, `MuiSvgIcon-root`).
+
+{{ NgDocActions.demo('CheckboxCustomizationDemo') }}
+
 ## In forms
 
 `mui-checkbox` is a form control: put `formControlName`, `ngModel` or `[formField]` on it, also inside `mui-form-control-label`. The value is a boolean.

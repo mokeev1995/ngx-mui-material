@@ -128,6 +128,7 @@ Found by the stage 1 spikes (details in the ADRs):
 - Docs: NG-DOC's search tokenizer is English and drops Cyrillic words (ROADMAP 4.14).
 - A collected child (ADR 0004) has no host element in the DOM: only `click` is passed on to `(click)` on it (`ɵcollectableChild`); other native events never fire. A collecting parent renders only its collected children: anything else placed directly in it is dropped. Parents that only count their children (button groups) do not collect; they give each child its position class (ADR 0004 addendum).
 - A `model()` takes MUI's new value at once, even with a one-way `[value]`: to refuse a change, set the model back (`group.value.set(…)`), as the toggle button "enforce value set" demo does.
+- MUI `Checkbox` (and `Radio`) clone their `icon`/`checkedIcon`: a string icon throws (`reading 'fontSize'`); give an element (`<ng-template reactSlot="icon"><mui-svg-icon …/></ng-template>`).
 - Boolean inputs are bound as properties (`[disabled]="true"`); a bare attribute (`disabled`) is a type error (ROADMAP Q11).
 - Docs Markdown is a Nunjucks template: wrap code samples that contain `{{ … }}` in `{% raw %}…{% endraw %}`.
 - Gallery images are copied at build time: after `npm run docs:previews`, run `npm run build:docs` again before `test:e2e`.

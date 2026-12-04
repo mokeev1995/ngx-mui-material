@@ -44,6 +44,12 @@
 
 {{ NgDocActions.demo('SwitchLabelPlacementDemo') }}
 
+## Оформление
+
+Цвета задают через `sx` и классы MUI (`Mui-checked`, `MuiSwitch-track`); `icon` и `checkedIcon` заменяют содержимое бегунка.
+
+{{ NgDocActions.demo('SwitchCustomizationDemo') }}
+
 ## В формах
 
 `mui-switch` — контрол формы: ставьте на него `formControlName`, `ngModel` или `[formField]`, в том числе внутри `mui-form-control-label`. Значение — boolean.

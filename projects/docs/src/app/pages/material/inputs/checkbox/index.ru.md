@@ -50,6 +50,18 @@
 
 {{ NgDocActions.demo('CheckboxLabelPlacementDemo') }}
 
+## Значки
+
+`icon`, `checkedIcon` и `indeterminateIcon` передавайте как `<ng-template reactSlot="icon">` с элементом-иконкой внутри (строка сломает MUI: он клонирует значок).
+
+{{ NgDocActions.demo('CheckboxIconDemo') }}
+
+## Оформление
+
+Цвета и размеры задают через `sx` и классы MUI (`Mui-checked`, `MuiSvgIcon-root`).
+
+{{ NgDocActions.demo('CheckboxCustomizationDemo') }}
+
 ## В формах
 
 `mui-checkbox` — контрол формы: ставьте на него `formControlName`, `ngModel` или `[formField]`, в том числе внутри `mui-form-control-label`. Значение — boolean.
