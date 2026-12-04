@@ -56,6 +56,12 @@ Select даёт выбрать один или несколько пунктов
 
 {{ NgDocActions.demo('SelectTextFieldSelectDemo') }}
 
+## Оформление
+
+Рамку и значок оформляют через `sx` и классы MUI.
+
+{{ NgDocActions.demo('SelectCustomizationDemo') }}
+
 ## В формах
 
 `mui-select`, `mui-native-select` и `mui-text-field` — контролы формы: ставьте на них `formControlName`, `ngModel` или `[formField]`. Они считаются затронутыми, когда фокус уходит, и показывают ошибку формы.

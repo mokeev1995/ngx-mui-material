@@ -11,6 +11,7 @@ import { SelectMultipleDemo } from './demos/select-multiple-demo';
 import { SelectNativeSelectDemo } from './demos/select-native-select-demo';
 import { SelectTextFieldSelectDemo } from './demos/select-text-field-select-demo';
 import { SelectFormsDemo } from './demos/select-forms-demo';
+import { SelectCustomizationDemo } from './demos/select-customization-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -20,6 +21,7 @@ const page: NgDocPage = {
   category: Category,
   order: 12,
   demos: {
+    SelectCustomizationDemo,
     SelectBasicDemo,
     SelectVariantsDemo,
     SelectLabelsAndHelperTextDemo,

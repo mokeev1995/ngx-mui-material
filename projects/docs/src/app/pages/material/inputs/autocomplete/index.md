@@ -62,6 +62,30 @@ Load options as the user types: keep the text from `(inputChange)` in a signal, 
 
 {{ NgDocActions.demo('AutocompleteAsynchronousRequestsDemo') }}
 
+## Fixed options
+
+Some chosen values cannot be removed: put them back in `(valueChange)`.
+
+{{ NgDocActions.demo('AutocompleteFixedOptionsDemo') }}
+
+## Custom filter
+
+`filterOptions` replaces the default filter: here an option must start with the typed text.
+
+{{ NgDocActions.demo('AutocompleteCustomFilterDemo') }}
+
+## Search as you type
+
+`(inputChange)` gives the typed text; the `option` template bolds the matching part of each option.
+
+{{ NgDocActions.demo('AutocompleteHighlightsDemo') }}
+
+## Checkboxes
+
+A `mui-checkbox` in the `option` template shows what is chosen; `disableCloseOnSelect` keeps the list open.
+
+{{ NgDocActions.demo('AutocompleteCheckboxesDemo') }}
+
 ## In forms
 
 `mui-autocomplete` is a form control: put `formControlName`, `ngModel` or `[formField]` on it. It is touched on blur and shows the form's error and its message.

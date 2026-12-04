@@ -62,6 +62,30 @@ Autocomplete — текстовое поле со списком подсказ�
 
 {{ NgDocActions.demo('AutocompleteAsynchronousRequestsDemo') }}
 
+## Зафиксированные значения
+
+Часть выбранных значений нельзя удалить: возвращайте их в `(valueChange)`.
+
+{{ NgDocActions.demo('AutocompleteFixedOptionsDemo') }}
+
+## Свой фильтр
+
+`filterOptions` заменяет фильтр по умолчанию: здесь вариант должен начинаться с введённого текста.
+
+{{ NgDocActions.demo('AutocompleteCustomFilterDemo') }}
+
+## Подсветка при вводе
+
+`(inputChange)` отдаёт введённый текст; шаблон `option` выделяет совпадающую часть варианта.
+
+{{ NgDocActions.demo('AutocompleteHighlightsDemo') }}
+
+## Флажки в списке
+
+`mui-checkbox` в шаблоне `option` показывает выбранное; `disableCloseOnSelect` не закрывает список.
+
+{{ NgDocActions.demo('AutocompleteCheckboxesDemo') }}
+
 ## В формах
 
 `mui-autocomplete` — контрол формы: ставьте на него `formControlName`, `ngModel` или `[formField]`. Он считается затронутым при потере фокуса и показывает ошибку формы и её сообщение.

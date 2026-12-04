@@ -50,6 +50,30 @@
 
 {{ NgDocActions.demo('ListRouterDemo') }}
 
+## Список с переключателями
+
+`mui-switch` в шаблоне `secondaryAction` пункта превращает список в панель настроек.
+
+{{ NgDocActions.demo('ListSwitchDemo') }}
+
+## Выравнивание содержимого
+
+`alignItems="flex-start"` прижимает аватар к верху многострочного пункта.
+
+{{ NgDocActions.demo('ListAlignItemsDemo') }}
+
+## Отступы по бокам
+
+`disableGutters` убирает горизонтальные отступы пункта; в первом списке они сохранены.
+
+{{ NgDocActions.demo('ListGuttersDemo') }}
+
+## Оформление
+
+Части оформляют через `sx` и классы MUI (`.MuiListItemButton-root`, `.Mui-selected`).
+
+{{ NgDocActions.demo('ListCustomizationDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('ListPlayground') }}

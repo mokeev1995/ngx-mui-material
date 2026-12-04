@@ -56,6 +56,12 @@ With `multiple` the value is an array and the menu stays open while the user pic
 
 {{ NgDocActions.demo('SelectTextFieldSelectDemo') }}
 
+## Customization
+
+Style the outline and the icon through `sx` and the MUI class names.
+
+{{ NgDocActions.demo('SelectCustomizationDemo') }}
+
 ## In forms
 
 `mui-select`, `mui-native-select` and `mui-text-field` are form controls: put `formControlName`, `ngModel` or `[formField]` on them. They are touched when focus leaves, and show the form's error.

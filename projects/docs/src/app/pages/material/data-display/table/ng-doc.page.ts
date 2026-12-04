@@ -7,6 +7,9 @@ import { TableSortingDemo } from './demos/table-sorting-demo';
 import { TablePaginationDemo } from './demos/table-pagination-demo';
 import { TableStickyDemo } from './demos/table-sticky-demo';
 import { TableSpanningDemo } from './demos/table-spanning-demo';
+import { TableColumnGroupingDemo } from './demos/table-column-grouping-demo';
+import { TableSelectingDemo } from './demos/table-selecting-demo';
+import { TableCustomizationDemo } from './demos/table-customization-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -16,6 +19,9 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiTableBody, MuiTableRow, MuiTableCell],
   demos: {
+    TableColumnGroupingDemo,
+    TableSelectingDemo,
+    TableCustomizationDemo,
     TableBasicDemo,
     TableDenseDemo,
     TableSortingDemo,

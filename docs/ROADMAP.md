@@ -301,7 +301,7 @@
 | MuiSelect                              | `select`        | `mui-select`        | collect (`mui-menu-item`)          | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 10/10          | ✅      | ✅ done |
 | MuiNativeSelect                        | `select`        | `mui-native-select` | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | (select)       | ✅      | ✅ done |
 | MuiMenuItem                            | `select`        | `mui-menu-item`     | collect (в `select`, `text-field`) | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (select)       | ✅      | ✅ done |
-| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 11/13          | ✅      | ✅ done |
+| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 15/17          | ✅      | ✅ done |
 | createFilterOptions (re-export)        | `autocomplete`  | ➖                  | ➖                                 | ➖   | ➖      | ➖    | ➖         | ➖      | ✅  | ✅  | (autocomplete) | ➖      | ✅ done |
 | Transfer List (рецепт своего контрола) | `transfer-list` | ➖                  | ➖                                 | ➖   | ➖      | ➖    | ➖         | ➖      | ✅  | ✅  | (page)         | ✅      | ✅ done |
 
@@ -315,7 +315,7 @@
 - [x] `Autocomplete`: `renderInput` по умолчанию — `TextField` (`label`, `placeholder`, `helperText`, `error`, `variant`); `renderOption` через `<ng-template #option>`; `(inputChange)` вместо `inputValue`-model (смена uncontrolled→controlled)
 - [x] `createFilterOptions` реэкспортирован
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для `select` и `autocomplete`
-- [ ] Отложено: Select — Grouping (`ListSubheader`) и Customization (этапы 11, 13); Autocomplete — Fixed options, Checkboxes, Search as you type с подсветкой, Virtualization, Country select, Custom filter, Hint
+- [ ] Отложено: Select — Grouping (`ListSubheader`; нужен коллектор у `mui-select`, не делаем в 1.0); Autocomplete — Virtualization (нужен `react-window`, не делаем в 1.0), Hint (Fixed options, Checkboxes, Search as you type, Custom filter, Country select и Select Customization сделаны на этапе 32)
 - [x] Transfer List — страница-рецепт из `List`, `Checkbox`, `Button` (этап 32)
 - [x] Текст выбранного пункта читается синхронно, один раз: при SSR он есть в разметке (этап 32); динамический текст — через `renderValue`
 - [x] Контролы в главном демо Forms (этап 24)
@@ -353,14 +353,14 @@
 
 | Экспорт            | Страница | Селектор               | Children                                                               | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos   | Preview | Статус  |
 | ------------------ | -------- | ---------------------- | ---------------------------------------------------------------------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------- | ------- | ------- |
-| MuiList            | `list`   | `mui-list`             | collect (`mui-list-item`, `-item-button`, `-subheader`, `mui-divider`) | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/12    | ✅      | ✅ done |
+| MuiList            | `list`   | `mui-list`             | collect (`mui-list-item`, `-item-button`, `-subheader`, `mui-divider`) | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 11/14   | ✅      | ✅ done |
 | MuiListItem        | `list`   | `mui-list-item`        | collect (в `mui-list`) + граница; `#secondaryAction`                   | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
 | MuiListItemButton  | `list`   | `mui-list-item-button` | collect (в `mui-list`) + граница                                       | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
 | MuiListItemIcon    | `list`   | `mui-list-item-icon`   | context                                                                | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
 | MuiListItemAvatar  | `list`   | `mui-list-item-avatar` | context                                                                | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
 | MuiListItemText    | `list`   | `mui-list-item-text`   | context                                                                | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
 | MuiListSubheader   | `list`   | `mui-list-subheader`   | collect (в `mui-list`)                                                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (list)  | (page)  | ✅ done |
-| MuiTable           | `table`  | `mui-table`            | collect (head/body/footer)                                             | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/12    | ✅      | ✅ done |
+| MuiTable           | `table`  | `mui-table`            | collect (head/body/footer)                                             | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 9/14    | ✅      | ✅ done |
 | MuiTableContainer  | `table`  | `mui-table-container`  | —                                                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
 | MuiTableHead       | `table`  | `mui-table-head`       | collect (в table) + collect (rows)                                     | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
 | MuiTableBody       | `table`  | `mui-table-body`       | collect (в table) + collect (rows)                                     | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (table) | (page)  | ✅ done |
@@ -379,7 +379,7 @@
 - [x] `mui-table-cell`: входы `colSpan` и `rowSpan`
 - [x] Демо List: Basic, Nested, Folder, Selected, Checkbox, Sticky subheader, Dividers; Table: Basic, Dense, Sorting, Pagination, Sticky header, Spanning
 - [x] `mui-divider` и `mui-avatar` проверяют содержимое шаблона и на сервере (синхронно, один раз; этап 32)
-- [ ] Отложено: List — Switch list, Align items, Gutters, Interactive (Grid), Virtualized (нужен `react-window`), Customization; Table — Collapsible row (нужен `Collapse`, этап 17), Column grouping, Virtualized, Customization, Sorting & selecting (выбор строк флажками), Data table
+- [ ] Отложено: List — Interactive (Grid), Virtualized (нужен `react-window`, не делаем в 1.0); Table — Collapsible row (`Collapse` внутри строки не рисуется коллектором, не делаем в 1.0), Virtualized, Data table (Switch list, Align items, Gutters, Customization, Column grouping, Selecting и Customization сделаны на этапе 32)
 - [ ] Отложено: на собираемых детях работает только `click` (остальные нативные события не передаются); в родителе-коллекторе рисуются только собираемые дети (например, `Collapse` между строками списка не будет показан)
 - [ ] Отложено: Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`); Transfer List сделан на этапе 32
 

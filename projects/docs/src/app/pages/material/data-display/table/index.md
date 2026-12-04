@@ -38,6 +38,24 @@ Rows come from `@for`. A header cell inside the body (`component="th"` with `sco
 
 {{ NgDocActions.demo('TableSpanningDemo') }}
 
+## Column grouping
+
+A header row with `colSpan` groups the columns under one title.
+
+{{ NgDocActions.demo('TableColumnGroupingDemo') }}
+
+## Selecting rows
+
+A `mui-checkbox` in the first cell of each row selects it; the header checkbox is indeterminate while only some rows are selected.
+
+{{ NgDocActions.demo('TableSelectingDemo') }}
+
+## Customization
+
+Colors, stripes and borders go through `sx` on the table and the MUI class names.
+
+{{ NgDocActions.demo('TableCustomizationDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('TablePlayground') }}

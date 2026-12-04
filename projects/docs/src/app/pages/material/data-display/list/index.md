@@ -50,6 +50,30 @@ A list item button becomes a link; `muiRouterLinkActive="selected"` highlights t
 
 {{ NgDocActions.demo('ListRouterDemo') }}
 
+## Switch list
+
+A `mui-switch` in the `secondaryAction` template of an item turns a list into a settings panel.
+
+{{ NgDocActions.demo('ListSwitchDemo') }}
+
+## Align items
+
+`alignItems="flex-start"` aligns the avatar to the top of a multi-line item.
+
+{{ NgDocActions.demo('ListAlignItemsDemo') }}
+
+## Gutters
+
+`disableGutters` removes the horizontal padding of an item; the first list keeps it.
+
+{{ NgDocActions.demo('ListGuttersDemo') }}
+
+## Customization
+
+Style the parts through `sx` and the class names of MUI (`.MuiListItemButton-root`, `.Mui-selected`).
+
+{{ NgDocActions.demo('ListCustomizationDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ListPlayground') }}

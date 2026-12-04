@@ -38,6 +38,24 @@
 
 {{ NgDocActions.demo('TableSpanningDemo') }}
 
+## Группировка столбцов
+
+Строка заголовка с `colSpan` объединяет столбцы под одним названием.
+
+{{ NgDocActions.demo('TableColumnGroupingDemo') }}
+
+## Выбор строк
+
+`mui-checkbox` в первой ячейке строки выбирает её; флажок в заголовке «неопределённый», пока выбраны не все строки.
+
+{{ NgDocActions.demo('TableSelectingDemo') }}
+
+## Оформление
+
+Цвета, зебра и рамки задаются через `sx` у таблицы и классы MUI.
+
+{{ NgDocActions.demo('TableCustomizationDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('TablePlayground') }}

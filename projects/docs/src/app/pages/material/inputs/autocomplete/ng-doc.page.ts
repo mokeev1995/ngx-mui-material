@@ -12,6 +12,10 @@ import { AutocompleteSizesDemo } from './demos/autocomplete-sizes-demo';
 import { AutocompleteCustomOptionDemo } from './demos/autocomplete-custom-option-demo';
 import { AutocompleteAsynchronousRequestsDemo } from './demos/autocomplete-asynchronous-requests-demo';
 import { AutocompleteFormsDemo } from './demos/autocomplete-forms-demo';
+import { AutocompleteFixedOptionsDemo } from './demos/autocomplete-fixed-options-demo';
+import { AutocompleteCustomFilterDemo } from './demos/autocomplete-custom-filter-demo';
+import { AutocompleteHighlightsDemo } from './demos/autocomplete-highlights-demo';
+import { AutocompleteCheckboxesDemo } from './demos/autocomplete-checkboxes-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -21,6 +25,10 @@ const page: NgDocPage = {
   category: Category,
   order: 13,
   demos: {
+    AutocompleteFixedOptionsDemo,
+    AutocompleteCustomFilterDemo,
+    AutocompleteHighlightsDemo,
+    AutocompleteCheckboxesDemo,
     AutocompleteBasicDemo,
     AutocompleteOptionsDemo,
     AutocompleteControllableStatesDemo,
