@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- `ngx-mui-material/x-chat` (`@mui/x-chat` 9 alpha, experimental): `mui-chat-box` with `[(messages)]`, `[(conversations)]`, `[(activeConversationId)]`, `[(composerValue)]` and the `finish`, `errored`, `toolCall`, `data` events. `ng add --packages=x-chat`. Docs page Chat Box (basic, conversations, controlled state, appearance, suggestions, localization, events).
+
 ## [0.1.0-alpha.7] - 2026-12-04
 
 ### Added
