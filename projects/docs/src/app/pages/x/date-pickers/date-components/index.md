@@ -62,6 +62,26 @@ Pass `PickersShortcuts` as the `shortcuts` slot and list the items in `slotProps
 
 {{ NgDocActions.demo('DateComponentsOpenButtonDemo') }}
 
+## Lifecycle
+
+A picker opens, the user changes the value, and the change is either committed or dropped. `(opened)` and `(closed)` follow the popover, `(accept)` fires when a value is committed (on mobile after OK, on desktop on selection), and the value itself changes through `[(value)]` at every step. Use `closeOnSelect` to keep the popover open after a day is picked.
+
+## Accessibility
+
+The field is a group of editable sections: each section is announced with its name and value, arrow keys change it, and typing digits moves on to the next section. The calendar is a grid with `aria-selected` on the chosen day; arrow keys move between days, `PageUp` and `PageDown` change the month. The opening button has a localized `aria-label` (`localeText.openDatePickerDialogue`). Give the field a `label` so it has an accessible name.
+
+## Calendar systems
+
+The calendar system comes from the date adapter. `withDatePickers` takes any MUI X adapter (Day.js, date-fns, Luxon, Moment); for other systems, such as Hijri or Jalali, use the adapter that MUI X publishes for them and pass it as `dateAdapter`. The pickers do not change otherwise.
+
+## Custom layout and field
+
+`slots.layout` replaces the layout of the popover (the calendar, the toolbar, the actions) and `slots.field` the text field. Both take React components, so they are written once as ordinary React and passed to the input. The simpler tools are `slotProps.textField`, `slotProps.openPickerButton` and `slotProps.actionBar`, which cover most cases without a custom component.
+
+## Range pickers
+
+Date range, time range and date time range pickers are part of MUI X Pro. They are not in ngx-mui-material yet; see the Date Pickers entry in the Pro plans.
+
 ## Outputs
 
 `(accept)` fires when the user commits a value, `(opened)` and `(closed)` follow the popover, `(monthChange)` and `(yearChange)` follow the calendar, and `[(view)]` is the current view. The static picker and the calendars have no popover: their touched state follows `focusout`.
