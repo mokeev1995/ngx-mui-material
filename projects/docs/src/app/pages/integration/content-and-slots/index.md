@@ -38,3 +38,10 @@ For a prop that is a function (`renderValue(value)`), name its arguments with `r
 ## Children that MUI counts or clones
 
 Some MUI components look at their children: they count them (button groups), clone them with extra props (tabs, steppers) or need them as direct DOM children (lists, tables, SVG charts). Their wrappers handle this, so you nest components as in React. Each component page explains what applies to it.
+
+### Limits of collected children
+
+A parent that collects its children (a list, a table, a select, tabs) renders them itself, so a collected child has no element of its own in the DOM. Two things follow:
+
+- Only `click` reaches an event binding on a collected child (`(click)="…"` on `mui-list-item-button`); other native events such as `keydown` or `focus` are not passed on. Listen to them through the MUI event outputs of the component, or put your own element inside the child.
+- Such a parent shows only its collected children: anything else you place directly in it (a `div`, a text) is not rendered. Wrap extra content in a component the parent knows (`mui-list-item`, `mui-menu-item`).

@@ -236,6 +236,10 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/material/inputs/rating/demos/rating-basic-demo').then(
       (m) => m.RatingBasicDemo,
     ),
+  'transfer-list': () =>
+    import('../pages/material/inputs/transfer-list/demos/transfer-list-basic-demo').then(
+      (m) => m.TransferListBasicDemo,
+    ),
   'number-field': () =>
     import('../pages/material/inputs/number-field/demos/number-field-basic-demo').then(
       (m) => m.NumberFieldBasicDemo,

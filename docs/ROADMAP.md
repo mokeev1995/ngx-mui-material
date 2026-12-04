@@ -44,7 +44,7 @@
 | 29   | Chat (experimental)                                    | ✅     | `f8bebfd`    | `fix(chat): address stage 29 review`               | [stage-29](reviews/stage-29.md) |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`    | `docs(repo): record stage 30 review`               | [stage-30](reviews/stage-30.md) |
 | 31   | NumberField (Base UI, ADR 0012)                        | ✅     | `72a7da5`    | `fix(material): address stage 31 review`           | [stage-31](reviews/stage-31.md) |
-| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | 🔄     | `ab366d4`    | 32.1–32.2 готовы, дальше 32.3–32.5                 |                                 |
+| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | 🔄     | `ab366d4`    | 32.1, 32.2, 32.5 готовы, дальше 32.3–32.4          |                                 |
 | 33   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
 
 ## Активные гейты `npm run verify`
@@ -203,7 +203,7 @@
 - [x] 32.2 Документация: текст «select придёт в этапе 9» на странице TextField устарел; демо Select у TextField; галерея `/components` на `mui-text-field` (4.5a)
 - [ ] 32.3 Отложенные демо Material, которые раньше ждали `Fade`/`Collapse`/`Menu`/`Drawer`/`Icon`/Router (строки «Отложено» этапов 9–17: Checkbox/Switch/Slider/Rating, Select/Autocomplete/Transfer List, Chip/Tooltip/Divider/Typography, List/Table, Dialog/Alert/Snackbar/Progress/Skeleton, Accordion/App Bar/Card/Paper, Drawer/Pagination/Breadcrumbs/Link/Bottom Navigation, Menu/Tabs/Stepper/Speed Dial, Grid/ImageList/Container, Popover/Modal/Popper/Transitions, Icons)
 - [ ] 32.4 Документация MUI X: Date Pickers (Pro-плашки, lifecycle, shortcuts, accessibility, UTC/timezones, calendar systems, custom layout/field/opening button), Charts (разделы MUI), Tree View (accessibility, item customization), Scheduler (overview, timezones, accessibility, диалог события, Premium-плашки), Chat (обзор, компоненты, backend, customization, hooks)
-- [ ] 32.5 Transfer List: страница `transfer-list` (рецепт из `List`, `Checkbox`, `Button`; строка таблицы этапа 9 — ⬜ по всем колонкам, в Forms уже есть демо «свой контрол»); Ограничения собираемых детей (только `click`): оставить как задокументированное (ADR 0004), проверить, что оно описано в гайде Content and slots
+- [x] 32.5 Transfer List: страница `transfer-list` (рецепт из `List`, `Checkbox`, `Button`; строка таблицы этапа 9 — ⬜ по всем колонкам, в Forms уже есть демо «свой контрол»); Ограничения собираемых детей (только `click`): оставить как задокументированное (ADR 0004), проверить, что оно описано в гайде Content and slots
 
 **Не делаем в 1.0 (с причиной):**
 
@@ -296,14 +296,14 @@
 
 ### Этап 9 — Material — Inputs: Select и Autocomplete (`ngx-mui-material/material`)
 
-| Экспорт                                | Страница        | Селектор            | Children                           | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos          | Preview | Статус                           |
-| -------------------------------------- | --------------- | ------------------- | ---------------------------------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | -------------- | ------- | -------------------------------- |
-| MuiSelect                              | `select`        | `mui-select`        | collect (`mui-menu-item`)          | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 10/10          | ✅      | ✅ done                          |
-| MuiNativeSelect                        | `select`        | `mui-native-select` | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | (select)       | ✅      | ✅ done                          |
-| MuiMenuItem                            | `select`        | `mui-menu-item`     | collect (в `select`, `text-field`) | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (select)       | ✅      | ✅ done                          |
-| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 11/13          | ✅      | ✅ done                          |
-| createFilterOptions (re-export)        | `autocomplete`  | ➖                  | ➖                                 | ➖   | ➖      | ➖    | ➖         | ➖      | ✅  | ✅  | (autocomplete) | ➖      | ✅ done                          |
-| Transfer List (рецепт своего контрола) | `transfer-list` | ➖                  | ➖                                 | ⬜   | ➖      | ➖    | ➖         | ➖      | ⬜  | ⬜  | 0/1            | ⬜      | ⬜ после этапа 11 (нужен `List`) |
+| Экспорт                                | Страница        | Селектор            | Children                           | Spec | Wrapper | Props | Контрол    | В Forms | EN  | RU  | Demos          | Preview | Статус  |
+| -------------------------------------- | --------------- | ------------------- | ---------------------------------- | ---- | ------- | ----- | ---------- | ------- | --- | --- | -------------- | ------- | ------- |
+| MuiSelect                              | `select`        | `mui-select`        | collect (`mui-menu-item`)          | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 10/10          | ✅      | ✅ done |
+| MuiNativeSelect                        | `select`        | `mui-native-select` | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | (select)       | ✅      | ✅ done |
+| MuiMenuItem                            | `select`        | `mui-menu-item`     | collect (в `select`, `text-field`) | ✅   | ✅      | ✅    | ➖         | ➖      | ✅  | ✅  | (select)       | ✅      | ✅ done |
+| MuiAutocomplete                        | `autocomplete`  | `mui-autocomplete`  | data (`options`)                   | ✅   | ✅      | ✅    | `value` ✅ | ✅      | ✅  | ✅  | 11/13          | ✅      | ✅ done |
+| createFilterOptions (re-export)        | `autocomplete`  | ➖                  | ➖                                 | ➖   | ➖      | ➖    | ➖         | ➖      | ✅  | ✅  | (autocomplete) | ➖      | ✅ done |
+| Transfer List (рецепт своего контрола) | `transfer-list` | ➖                  | ➖                                 | ➖   | ➖      | ➖    | ➖         | ➖      | ✅  | ✅  | (page)         | ✅      | ✅ done |
 
 Задачи этапа 9:
 
@@ -316,7 +316,7 @@
 - [x] `createFilterOptions` реэкспортирован
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для `select` и `autocomplete`
 - [ ] Отложено: Select — Grouping (`ListSubheader`) и Customization (этапы 11, 13); Autocomplete — Fixed options, Checkboxes, Search as you type с подсветкой, Virtualization, Country select, Custom filter, Hint
-- [ ] Отложено: Transfer List — после `List` (этап 11)
+- [x] Transfer List — страница-рецепт из `List`, `Checkbox`, `Button` (этап 32)
 - [x] Текст выбранного пункта читается синхронно, один раз: при SSR он есть в разметке (этап 32); динамический текст — через `renderValue`
 - [x] Контролы в главном демо Forms (этап 24)
 
@@ -381,7 +381,7 @@
 - [x] `mui-divider` и `mui-avatar` проверяют содержимое шаблона и на сервере (синхронно, один раз; этап 32)
 - [ ] Отложено: List — Switch list, Align items, Gutters, Interactive (Grid), Virtualized (нужен `react-window`), Customization; Table — Collapsible row (нужен `Collapse`, этап 17), Column grouping, Virtualized, Customization, Sorting & selecting (выбор строк флажками), Data table
 - [ ] Отложено: на собираемых детях работает только `click` (остальные нативные события не передаются); в родителе-коллекторе рисуются только собираемые дети (например, `Collapse` между строками списка не будет показан)
-- [ ] Отложено: Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`); Transfer List (этап 9) — теперь можно собрать из `List` и `Checkbox`
+- [ ] Отложено: Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`); Transfer List сделан на этапе 32
 
 ### Этап 12 — Material — Feedback (`ngx-mui-material/material`)
 

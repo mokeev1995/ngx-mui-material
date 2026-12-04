@@ -4,6 +4,11 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- Transfer List page: a recipe from `List`, `Checkbox` and `Button` (MUI has no such component), EN and RU, with a demo and previews.
+- The guide Content and slots describes the limits of collected children (only `click` reaches a binding on them).
+
 ## [0.1.0-beta.3] - 2026-12-04
 
 ### Added

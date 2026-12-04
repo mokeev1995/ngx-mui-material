@@ -255,7 +255,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     ['MuiToggleButton', 'MuiToggleButtonGroup'],
     { ...control, status: 'stable' },
   ),
-  material('inputs', 9, 'transfer-list', 'Transfer List', []),
+  material('inputs', 9, 'transfer-list', 'Transfer List', [], { status: 'stable' }),
   // Data display
   material('data-display', 10, 'avatar', 'Avatar', ['MuiAvatar', 'MuiAvatarGroup'], {
     status: 'stable',
