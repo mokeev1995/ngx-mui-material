@@ -1,5 +1,5 @@
 import type { NgDocPage } from '@ng-doc/core';
-import { MuiMenu, MuiMenuItem } from 'ngx-mui-material/material';
+import { MuiMenuItem, MuiMenuList } from 'ngx-mui-material/material';
 import Category from '../ng-doc.category';
 import { MenuBasicDemo } from './demos/menu-basic-demo';
 import { MenuListDemo } from './demos/menu-list-demo';
@@ -33,8 +33,8 @@ const page: NgDocPage = {
   },
   playgrounds: {
     MenuPlayground: {
-      target: MuiMenu,
-      template: `<ng-doc-selector [open]="true" [disablePortal]="true" [hideBackdrop]="true" [disableScrollLock]="true" [disableEnforceFocus]="true" [disableAutoFocus]="true" [anchorEl]="null" anchorReference="anchorPosition" [anchorPosition]="{ top: 40, left: 40 }"><mui-menu-item>One</mui-menu-item><mui-menu-item>Two</mui-menu-item></ng-doc-selector>`,
+      target: MuiMenuList,
+      template: `<ng-doc-selector><mui-menu-item>One</mui-menu-item><mui-menu-item>Two</mui-menu-item></ng-doc-selector>`,
     },
   },
 };
