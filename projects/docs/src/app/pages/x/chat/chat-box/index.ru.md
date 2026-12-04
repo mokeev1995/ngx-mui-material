@@ -44,6 +44,10 @@
 
 `mui-chat-box` объединяет части чата: список бесед, список сообщений, поле ввода с вложениями и подсказки. `features`, `variant`, `density` и `layoutMode` выбирают, какие части показывать и как их раскладывать; отдельные части — это API строительных блоков, который ngx-mui-material пока не оборачивает.
 
+## Состав пакета
+
+`@mui/x-chat` экспортирует `ChatBox` (обёрнут как `mui-chat-box`) и строительные блоки: `ChatConversation`, `ChatConversationList`, `ChatMessageList`, `ChatMessage`, `ChatMessageError`, `ChatMessageSkeleton`, `ChatMessageSources`, `ChatComposer`, `ChatSuggestions`, `ChatConfirmation`, `ChatCodeBlock` и `ChatIndicators`. Пока обёрнут только `ChatBox`; остальное, как и headless-хуки и селекторы, нужно для сборки собственного чата и пока недоступно как компоненты Angular.
+
 ## Доступность
 
 Список сообщений — живая область, поэтому новые ответы озвучиваются; поле ввода подписано, кнопка отправки доступна с клавиатуры. Переведите подписи через `localeText`, чтобы доступные имена совпадали с языком страницы.

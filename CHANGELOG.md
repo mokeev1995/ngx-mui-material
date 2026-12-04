@@ -11,6 +11,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Docs: Chat Box package inventory.
 - Docs: Button Third-party routing library and Typography Theme sections.
 - Docs: Icons sections Third-party icon fonts and Creating an SVG icon.
 - Demos: List Interactive.

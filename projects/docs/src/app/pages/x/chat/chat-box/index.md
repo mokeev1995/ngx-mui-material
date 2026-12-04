@@ -44,6 +44,10 @@ MUI documentation: <https://mui.com/x/react-chat/>.
 
 `mui-chat-box` bundles the pieces of a chat: the conversation list, the message list, the composer with attachments and the suggestions. `features`, `variant`, `density` and `layoutMode` choose which pieces appear and how they are laid out; the individual pieces are a building-blocks API that ngx-mui-material does not wrap yet.
 
+## Package inventory
+
+`@mui/x-chat` exports `ChatBox` (wrapped as `mui-chat-box`) and its building blocks: `ChatConversation`, `ChatConversationList`, `ChatMessageList`, `ChatMessage`, `ChatMessageError`, `ChatMessageSkeleton`, `ChatMessageSources`, `ChatComposer`, `ChatSuggestions`, `ChatConfirmation`, `ChatCodeBlock` and `ChatIndicators`. Only `ChatBox` is wrapped so far; the rest, with the headless hooks and selectors, are for building your own chat and are not available as Angular components yet.
+
 ## Accessibility
 
 The message list is a live region, so new replies are announced; the composer is a labelled text field with a send button reachable by keyboard. Translate the labels through `localeText` so the accessible names follow the page language.
