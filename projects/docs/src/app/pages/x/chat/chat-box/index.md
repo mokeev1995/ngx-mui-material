@@ -40,6 +40,26 @@ MUI documentation: <https://mui.com/x/react-chat/>.
 
 {{ NgDocActions.demo('ChatBoxLocalizationDemo') }}
 
+## Overview and components
+
+`mui-chat-box` bundles the pieces of a chat: the conversation list, the message list, the composer with attachments and the suggestions. `features`, `variant`, `density` and `layoutMode` choose which pieces appear and how they are laid out; the individual pieces are a building-blocks API that ngx-mui-material does not wrap yet.
+
+## Accessibility
+
+The message list is a live region, so new replies are announced; the composer is a labelled text field with a send button reachable by keyboard. Translate the labels through `localeText` so the accessible names follow the page language.
+
+## Error handling
+
+If the adapter fails, the failed message shows an error state with a retry action and `(errored)` fires with the error. A stopped reply still fires `(finish)`, so one handler can reset the interface for both cases.
+
+## Customization
+
+`variant` and `density` change the look, `sx` and `slotProps` style the parts, and `slots` swaps the components that draw them. `getMessageAuthorDisplayName`, `getMessageAuthorAvatarUrl` and `roleDisplayNames` decide how authors are named and pictured.
+
+## Advanced
+
+Behavior is tuned through `features` and `streamFlushInterval`; `initialConversations`, `initialMessages` and the controlled models support several conversations; `storeClass` replaces the state store. The hooks and selectors of the headless package are building blocks that are not wrapped.
+
 ## Events
 
 `(finish)` fires when a reply ends (also when it was stopped or failed), `(errored)` on an error, `(toolCall)` when the assistant calls a tool and `(data)` for data parts. `(messagesChange)`, `(conversationsChange)`, `(composerValueChange)` and `(activeConversationIdChange)` report state changes.
