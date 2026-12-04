@@ -14,6 +14,18 @@ The dial opens on hover or focus. `ariaLabel` is required. The action's tooltip 
 
 {{ NgDocActions.demo('SpeedDialControlledDemo') }}
 
+## Persistent tooltips
+
+Give an action `[slotProps]="{ tooltip: { open: true } }"` to keep its tooltip visible while the dial is open.
+
+{{ NgDocActions.demo('SpeedDialTooltipOpenDemo') }}
+
+## Custom open icon
+
+`mui-speed-dial-icon` takes `icon` and `openIcon`: the first is shown when the dial is closed, the second when it is open.
+
+{{ NgDocActions.demo('SpeedDialOpenIconDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('SpeedDialPlayground') }}
@@ -23,7 +35,7 @@ The dial opens on hover or focus. `ariaLabel` is required. The action's tooltip 
 - The actions are collected by `mui-speed-dial` (ADR 0004): it gives each its `open` state, its delay and the position of its tooltip. Put `mui-speed-dial-action` directly in the dial; `@for` and `@if` work, and `(click)` fires.
 - A `mui-speed-dial-icon` in the dial is its `icon`: MUI hands it the open state so it can turn into the `openIcon`. Without it use the `icon` input of the dial.
 - The tooltip text of an action is the DOM attribute `title` (`MUI_DOM_ATTRIBUTES`), as MUI's `title`; a collected action has no `reactSlot`, so give its icon as `<ng-template #icon>` or the `icon` input as a string.
-- Not yet in the demos: always visible tooltips, the SpeedDial with a backdrop and the custom `openIcon`.
+- Not yet in the demos: the SpeedDial with a backdrop.
 
 ## Accessibility
 

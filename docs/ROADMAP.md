@@ -471,13 +471,13 @@
 | MuiStepConnector       | `stepper`    | `mui-step-connector`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
 | MuiStepIcon            | `stepper`    | `mui-step-icon`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
 | MuiMobileStepper       | `stepper`    | `mui-mobile-stepper`        | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiSpeedDial           | `speed-dial` | `mui-speed-dial`            | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2          | ✅      | ✅ done |
+| MuiSpeedDial           | `speed-dial` | `mui-speed-dial`            | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/5          | ✅      | ✅ done |
 | MuiSpeedDialAction     | `speed-dial` | `mui-speed-dial-action`     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
 | MuiSpeedDialIcon       | `speed-dial` | `mui-speed-dial-icon`       | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
 
 - Menubar в MUI — не экспорт `@mui/material`, а рецепт на Base UI (`@base-ui/react`): обёртки живут в отдельной точке входа `ngx-mui-material/menubar` с необязательным peer `@base-ui/react` (ADR 0012); React-часть — свои компоненты со стилями темы MUI. Пункты `mui-menu-item` собирают `mui-menu` и `mui-menu-list` (общий коллектор со списком: пункты, разделители, подзаголовки) и `mui-select`. Степпер собирает шаги, шаг — свои части (`label`/`button`/`content`), соединитель и значок `speed-dial` — отдельные коллекторы (`mui-step-connector` → `connector`, `mui-speed-dial-icon` → `icon`).
 - `mui-tab` без `mui-tabs` не рендерится (нужен контекст roving tab index): контракт-тест заменён тестом внутри `mui-tabs`; `ariaLabelTarget` и `skipDomAttributes` в `describeWrapperContract`.
-- [ ] Отложено: Menu — Account, Customization (остальное сделано на этапе 32: Positioned, Dense, Change transition, Context menu); Stepper — Customized, Progress (остальное, а также Tabs, сделано на этапе 32); Speed Dial — Tooltip always visible, Custom openIcon, Playground с направлением и backdrop.
+- [ ] Отложено: Menu — Account, Customization (остальное сделано на этапе 32: Positioned, Dense, Change transition, Context menu); Stepper — Customized, Progress (остальное, а также Tabs, сделано на этапе 32); Speed Dial — Playground с направлением и backdrop (Persistent tooltips и Custom open icon сделаны на этапе 32).
 
 ### Этап 16 — Material — Layout (`ngx-mui-material/material`)
 

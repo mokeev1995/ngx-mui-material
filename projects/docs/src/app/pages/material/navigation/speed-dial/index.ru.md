@@ -14,6 +14,18 @@ Speed dial — плавающая кнопка действия, которая 
 
 {{ NgDocActions.demo('SpeedDialControlledDemo') }}
 
+## Постоянные подсказки
+
+`[slotProps]="{ tooltip: { open: true } }"` у действия оставляет его подсказку видимой, пока меню открыто.
+
+{{ NgDocActions.demo('SpeedDialTooltipOpenDemo') }}
+
+## Свой значок открытого состояния
+
+`mui-speed-dial-icon` принимает `icon` и `openIcon`: первый виден при закрытом меню, второй при открытом.
+
+{{ NgDocActions.demo('SpeedDialOpenIconDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('SpeedDialPlayground') }}
@@ -23,7 +35,7 @@ Speed dial — плавающая кнопка действия, которая 
 - Действия собирает `mui-speed-dial` (ADR 0004): он задаёт каждому состояние `open`, задержку и положение подсказки. Кладите `mui-speed-dial-action` прямо в панель; `@for` и `@if` работают, `(click)` срабатывает.
 - `mui-speed-dial-icon` в панели — её `icon`: MUI передаёт ему состояние открытия, и он превращается в `openIcon`. Без него используйте вход `icon` панели.
 - Текст подсказки действия — DOM-атрибут `title` (`MUI_DOM_ATTRIBUTES`), как `title` в MUI; у собираемого действия нет `reactSlot`, поэтому значок передают как `<ng-template #icon>` или входом `icon` строкой.
-- В примерах пока нет: всегда видимых подсказок, SpeedDial с подложкой и своего `openIcon`.
+- В примерах пока нет: SpeedDial с подложкой.
 
 ## Доступность
 

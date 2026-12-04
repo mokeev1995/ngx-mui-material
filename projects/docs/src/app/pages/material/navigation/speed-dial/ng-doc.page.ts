@@ -3,6 +3,8 @@ import { MuiSpeedDial, MuiSpeedDialAction, MuiSpeedDialIcon } from 'ngx-mui-mate
 import Category from '../ng-doc.category';
 import { SpeedDialBasicDemo } from './demos/speed-dial-basic-demo';
 import { SpeedDialControlledDemo } from './demos/speed-dial-controlled-demo';
+import { SpeedDialTooltipOpenDemo } from './demos/speed-dial-tooltip-open-demo';
+import { SpeedDialOpenIconDemo } from './demos/speed-dial-open-icon-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -11,7 +13,12 @@ const page: NgDocPage = {
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
   imports: [MuiSpeedDialAction, MuiSpeedDialIcon],
-  demos: { SpeedDialBasicDemo, SpeedDialControlledDemo },
+  demos: {
+    SpeedDialBasicDemo,
+    SpeedDialControlledDemo,
+    SpeedDialTooltipOpenDemo,
+    SpeedDialOpenIconDemo,
+  },
   playgrounds: {
     SpeedDialPlayground: {
       target: MuiSpeedDial,
