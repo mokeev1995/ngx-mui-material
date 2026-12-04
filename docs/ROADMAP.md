@@ -40,7 +40,7 @@
 | 25   | Charts — типы графиков                                 | ✅     | `873ec94`    | `fix(charts): address stage 25 review`             | [stage-25](reviews/stage-25.md) |
 | 26   | Charts — композиция и функции                          | ✅     | `f5d2380`    | `fix(charts): address stage 26 review`             | [stage-26](reviews/stage-26.md) |
 | 27   | Tree View                                              | ✅     | `9dc10cc`    | `fix(tree-view): address stage 27 review`          | [stage-27](reviews/stage-27.md) |
-| 28   | Scheduler (experimental)                               | 🔄     |              |                                                    |                                 |
+| 28   | Scheduler (experimental)                               | ✅     | `f564a17`    | `fix(scheduler): address stage 28 review`          | [stage-28](reviews/stage-28.md) |
 | 29   | Chat (experimental)                                    | ⬜     |              |                                                    |                                 |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ⬜     |              |                                                    |                                 |
 | 31   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
