@@ -60,6 +60,11 @@ const api: NgDocApi = {
       route: 'x-scheduler',
       include: 'projects/ngx-mui-material/x-scheduler/src/public-api.ts',
     },
+    {
+      name: 'ngx-mui-material/x-chat',
+      route: 'x-chat',
+      include: 'projects/ngx-mui-material/x-chat/src/public-api.ts',
+    },
     // <api-scopes>
   ],
 };

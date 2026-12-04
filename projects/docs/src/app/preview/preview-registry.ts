@@ -160,6 +160,8 @@ export const PREVIEWS: Readonly<Record<string, () => Promise<Type<unknown>>>> = 
     import('../pages/x/scheduler/event-calendar/demos/event-calendar-basic-demo').then(
       (m) => m.EventCalendarBasicDemo,
     ),
+  'chat-box': () =>
+    import('../pages/x/chat/chat-box/demos/chat-box-basic-demo').then((m) => m.ChatBoxBasicDemo),
   masonry: () =>
     import('../pages/material/lab/masonry/demos/masonry-basic-demo').then(
       (m) => m.MasonryBasicDemo,

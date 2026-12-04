@@ -701,7 +701,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     'react-scheduler/event-calendar/',
     inProgress,
   ),
-  x('chat', 29, 'chat-box', 'Chat Box', ['MuiChatBox'], 'react-chat/'),
+  x('chat', 29, 'chat-box', 'Chat Box', ['MuiChatBox'], 'react-chat/', inProgress),
 ];
 
 /** The section of an entry. */

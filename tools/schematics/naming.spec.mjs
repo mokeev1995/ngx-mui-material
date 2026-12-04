@@ -180,6 +180,28 @@ describe('classifyProps', () => {
     expect(find(autocomplete.models, 'value')).toMatchObject({ callback: 'onChange' });
   });
 
+  it('R1: Chat active conversation (activeConversationId/onActiveConversationChange)', () => {
+    const result = classifyProps([
+      {
+        name: 'activeConversationId',
+        type: 'string',
+        callback: null,
+        domHandler: false,
+        optional: true,
+      },
+      {
+        name: 'onActiveConversationChange',
+        type: '(id: string | undefined) => void',
+        callback: { params: ['conversationId'] },
+        domHandler: false,
+        optional: true,
+      },
+    ]);
+    expect(find(result.models, 'activeConversationId')).toMatchObject({
+      callback: 'onActiveConversationChange',
+    });
+  });
+
   it('fails when an output name clashes with an input, so RENAMES gets an entry', () => {
     expect(() =>
       classifyProps([

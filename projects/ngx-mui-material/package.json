@@ -40,6 +40,7 @@
     "@mui/lab": "^9.0.0-beta.11",
     "@mui/material": "^9.0.0",
     "@mui/x-charts": "^9.0.0",
+    "@mui/x-chat": "^9.0.0-alpha.23",
     "@mui/x-data-grid": "^9.0.0",
     "@mui/x-date-pickers": "^9.0.0",
     "@mui/x-scheduler": "^9.0.0-beta.17",
@@ -76,6 +77,9 @@
     "@mui/x-charts": {
       "optional": true
     },
+    "@mui/x-chat": {
+      "optional": true
+    },
     "@mui/x-data-grid": {
       "optional": true
     },
@@ -105,6 +109,7 @@
     "./x-date-pickers": "./x-date-pickers/src/public-api.ts",
     "./x-charts": "./x-charts/src/public-api.ts",
     "./x-tree-view": "./x-tree-view/src/public-api.ts",
-    "./x-scheduler": "./x-scheduler/src/public-api.ts"
+    "./x-scheduler": "./x-scheduler/src/public-api.ts",
+    "./x-chat": "./x-chat/src/public-api.ts"
   }
 }

@@ -28,6 +28,9 @@ for (const path of PAGES) {
       .exclude('.MuiEventCalendar-miniCalendar')
       .exclude('.MuiEventCalendar-dayTimeGridAllDayEventsCell')
       .exclude('.MuiEventCalendar-monthViewCell')
+      // The Chat alpha (9.0.0-alpha.23): the conversation list is an input field without an accessible name
+      // (aria-input-field-name). Report upstream and re-check at stage 30.
+      .exclude('.MuiChatConversationList-root')
       .analyze();
     const serious = violations
       .filter((v) => v.impact === 'critical' || v.impact === 'serious')

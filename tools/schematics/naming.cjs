@@ -44,6 +44,7 @@ const VALUE_PROPS = ['checked', 'value', 'expanded', 'page'];
 const PAIRS = Object.freeze({
   inputValue: 'onInputChange',
   highlightedItem: 'onHighlightChange',
+  activeConversationId: 'onActiveConversationChange',
 });
 
 /** Props passed by `MUI_DOM_ATTRIBUTES` instead of inputs. */

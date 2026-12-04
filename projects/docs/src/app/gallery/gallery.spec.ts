@@ -43,7 +43,12 @@ describe('Gallery', () => {
   });
 
   it('links planned entries to the MUI documentation and shows the placeholder image', async () => {
+    // Every page exists by now, so one entry plays a planned one.
+    const entry = list as { status: string };
+    const status = entry.status;
+    entry.status = 'planned';
     const { element } = await render();
+    entry.status = status;
     const card = element.querySelector('[data-entry="chat-box"]') as HTMLElement;
     const link = card.querySelector('a') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe(list.mui);

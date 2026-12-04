@@ -30,9 +30,10 @@ describe('catalog', () => {
     expect(controls).not.toContain('button');
   });
 
+  // Every page exists by now, so the test plays a planned entry itself.
   it('shows the planned placeholder until a page exists', () => {
     const list = CATALOG.find((entry) => entry.id === 'chat-box') as CatalogEntry;
-    expect(previewOf(list)).toBe('planned');
+    expect(previewOf({ ...list, status: 'planned' })).toBe('planned');
     expect(previewOf({ ...list, status: 'stable' })).toBe('chat-box');
   });
 });
