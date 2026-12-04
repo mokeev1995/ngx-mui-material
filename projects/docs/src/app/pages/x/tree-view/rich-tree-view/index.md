@@ -26,6 +26,10 @@ If your objects use other field names, `getItemId`, `getItemLabel` and `getItemC
 
 {{ NgDocActions.demo('RichTreeViewCustomizationDemo') }}
 
+## Item customization
+
+`slots.item` swaps the component that draws an item, `slotProps.item` passes props to it, and `slots.expandIcon` and `slots.collapseIcon` change the arrows. For colors and spacing use `sx` on the tree with the `MuiTreeItem-*` classes.
+
 ## Focus
 
 Keyboard navigation is the same as in the simple tree. `isItemDisabled` marks items disabled; `disabledItemsFocusable` lets the focus land on them.

@@ -26,6 +26,10 @@
 
 {{ NgDocActions.demo('RichTreeViewCustomizationDemo') }}
 
+## Оформление элементов
+
+`slots.item` заменяет компонент, который рисует элемент, `slotProps.item` передаёт ему свойства, а `slots.expandIcon` и `slots.collapseIcon` меняют стрелки. Цвета и отступы задавайте через `sx` дерева и классы `MuiTreeItem-*`.
+
 ## Фокус
 
 Клавиатурная навигация та же, что в простом дереве. `isItemDisabled` отключает элементы; `disabledItemsFocusable` позволяет фокусу попадать на них.

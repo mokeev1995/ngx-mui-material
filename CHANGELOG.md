@@ -11,6 +11,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Docs: Tree View section Item customization.
 - Docs: Date Pickers sections Lifecycle, Accessibility, Calendar systems, Custom layout and field, and Range pickers.
 - Docs: Chart guides page with live examples of the legend, tooltip, axes, dataset, highlighting, toolbar and localization, plus notes on accessibility, brush, performance, CSP and Data Grid integration.
 - Demos: Floating action button Animation, Button group Split button, Progress Interactive integration, Skeleton Facebook-style card, Card Complex interaction.
