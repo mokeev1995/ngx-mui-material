@@ -239,7 +239,7 @@
 - [x] Гайды Usage, Events and two-way binding, Content and slots (EN/RU)
 - [x] README: быстрый старт (ручная установка)
 - [x] 4.11 (стили Emotion в пререндере) — см. этап 4
-- [ ] Отложенные разделы MUI: Button → Third-party routing library (этап 18); Button Group → Split button (этап 15, `mui-menu`); FAB → Animation (этап 17, `Zoom`)
+- [x] Отложенные разделы MUI: Button → Third-party routing library (текст про `muiRouterLink`); Button Group → Split button (демо); FAB → Animation (демо) — этап 32
 
 ### Этап 7 — Material — Inputs: текстовые поля (`ngx-mui-material/material`)
 
@@ -266,8 +266,8 @@
 - [x] `MuiFormLabel` сделан здесь (этап 8: страница `radio-group`)
 - [x] Тест «быстрый ввод 20 символов не теряется»; контекст `FormControl`
 - [x] Гайд Forms v1: разделы 1–7 (`[(value)]`, Signal Forms, Reactive, template-driven, сообщения, `showWhen`, disabled/readonly) с живыми демо, EN/RU; docs-приложение подключает `withMuiFormErrors`
-- [ ] Отложено: тексты библиотеки (`aria-label` индикатора `pending`) — локализация, этап 28
-- [ ] Отложено: `select`-режим TextField (демо «Select») — этап 9 (`mui-menu-item`)
+- [x] Тексты библиотеки (`aria-label` индикатора `pending`) — локализуются через `withMuiFormErrors({ pendingLabel })`
+- [x] `select`-режим TextField — раздел «Select» страницы Text Field
 - [x] TextField/Input* в главном демо Forms (этап 24)
 
 ### Этап 8 — Material — Inputs: выбор (`ngx-mui-material/material`)
@@ -291,7 +291,8 @@
 - [x] `id` → на нативный `<input>`, `aria-*`/`title`/`tabindex` → в `slotProps.input` (D9, D22)
 - [x] `disabled` формы доходит до радио группы (`RadioGroup` в MUI не имеет `disabled`): React-контекст в `internal/toggle-input.ts` (D22)
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для 5 страниц
-- [ ] Отложено: Checkbox/Switch — готово на этапе 32; Slider — готово на этапе 32; Rating — «Radio group» (свой `IconContainer`)
+- [x] Checkbox/Switch/Slider — готово на этапе 32
+- [ ] Rating — «Radio group» (нужен свой `IconContainer`, то есть React-компонент; не сделано)
 - [x] Контролы в главном демо Forms (этап 24)
 
 ### Этап 9 — Material — Inputs: Select и Autocomplete (`ngx-mui-material/material`)
@@ -315,7 +316,8 @@
 - [x] `Autocomplete`: `renderInput` по умолчанию — `TextField` (`label`, `placeholder`, `helperText`, `error`, `variant`); `renderOption` через `<ng-template #option>`; `(inputChange)` вместо `inputValue`-model (смена uncontrolled→controlled)
 - [x] `createFilterOptions` реэкспортирован
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для `select` и `autocomplete`
-- [ ] Отложено: Select — Grouping (`ListSubheader`; нужен коллектор у `mui-select`, не делаем в 1.0); Autocomplete — Virtualization (нужен `react-window`, не делаем в 1.0), Hint (Fixed options, Checkboxes, Search as you type, Custom filter, Country select и Select Customization сделаны на этапе 32)
+- [x] Select/Autocomplete: Fixed options, Checkboxes, Search as you type, Custom filter, Country select, Select Customization — этап 32
+- [ ] Select — Grouping (`ListSubheader`; нужен коллектор у `mui-select`); Autocomplete — Virtualization (нужен `react-window`, он не установлен) и Hint (нужен перехват клавиш в `renderInput`)
 - [x] Transfer List — страница-рецепт из `List`, `Checkbox`, `Button` (этап 32)
 - [x] Текст выбранного пункта читается синхронно, один раз: при SSR он есть в разметке (этап 32); динамический текст — через `renderValue`
 - [x] Контролы в главном демо Forms (этап 24)
@@ -343,11 +345,13 @@
 - [x] `Tooltip`: атрибуты `id`/`aria-*` идут на якорь (`MUI_MANUAL_DOM_ATTRIBUTES`), `title` — текст подсказки (строка или `reactSlot="title"`)
 - [x] Шрифт Material Icons для документации — `@fontsource/material-icons` (devDependency) и класс `.material-icons` в `styles.scss`
 - [x] Avatar — запасные варианты MUI (первая буква `alt`, иконка человека) работают: `ɵcollectableChild` один раз после первого рендера (после каждого — с `[watchContent]="true"`, по умолчанию выключено ради производительности) проверяет, даёт ли шаблон содержимое, и без него не передаёт `children` (ревью этапа 10, №1; PR в `ngx-react-interop` не нужен: комментарии-якоря там намеренно считаются содержимым ради позднего `@if`; здесь содержимое — элементы и непустой текст)
-- [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь); Multiline chip и Customization сделаны на этапе 32
+- [x] Chip — Multiline chip и Customization (этап 32)
+- [ ] Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь)
 - [x] Divider — «List dividers» выполнен на этапе 11 (`mui-divider` внутри `mui-list`)
-- [ ] Отложено: Divider — готово на этапе 32; Typography — «Theme» (в гайде Theming; «Variant mapping» сделан на этапе 32)
+- [x] Divider — готово на этапе 32; Typography — «Theme» (раздел со ссылкой на Theming) и «Variant mapping»
 - [x] Tooltip — демо Transitions, Triggers, Distance и Customization сделаны на этапе 32
-- [ ] Отложено: Material Icons — полный поиск по каталогу (в демо подборка из 40 иконок), Icons — Font Awesome, Create SvgIcon
+- [x] Icons — Font Awesome и Create SvgIcon (разделы страницы Icons)
+- [ ] Material Icons — полный поиск по каталогу (в демо подборка из 40 иконок; весь каталог `@mui/icons-material` слишком тяжёл для бандла страницы)
 
 ### Этап 11 — Material — Data display II (`ngx-mui-material/material`)
 
@@ -379,9 +383,11 @@
 - [x] `mui-table-cell`: входы `colSpan` и `rowSpan`
 - [x] Демо List: Basic, Nested, Folder, Selected, Checkbox, Sticky subheader, Dividers; Table: Basic, Dense, Sorting, Pagination, Sticky header, Spanning
 - [x] `mui-divider` и `mui-avatar` проверяют содержимое шаблона и на сервере (синхронно, один раз; этап 32)
-- [ ] Отложено: List — Interactive (Grid), Virtualized (нужен `react-window`, не делаем в 1.0); Table — Collapsible row (`Collapse` внутри строки не рисуется коллектором, не делаем в 1.0), Virtualized, Data table (Switch list, Align items, Gutters, Customization, Column grouping, Selecting и Customization сделаны на этапе 32)
-- [ ] Отложено: на собираемых детях работает только `click` (остальные нативные события не передаются); в родителе-коллекторе рисуются только собираемые дети (например, `Collapse` между строками списка не будет показан)
-- [ ] Отложено: Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`); Transfer List сделан на этапе 32
+- [x] List — Interactive; Switch list, Align items, Gutters, Customization; Table — Column grouping, Selecting, Customization (этап 32)
+- [ ] List — Virtualized (нужен `react-window`); Table — Collapsible row (`Collapse` внутри строки не рисуется коллектором), Virtualized, Data table
+- [ ] На собираемых детях работает только `click` (остальные нативные события не передаются); в родителе-коллекторе рисуются только собираемые дети (ограничение ADR 0004)
+- [x] Transfer List — готово на этапе 32
+- [ ] Select — Grouping через `mui-list-subheader` (нужен коллектор у `mui-select`)
 
 ### Этап 12 — Material — Feedback (`ngx-mui-material/material`)
 
@@ -407,7 +413,8 @@
 - [x] `MuiAlert`: вход `closable` (MUI показывает кнопку закрытия при любом `onClose`, а `(closed)` привязан всегда)
 - [x] `MuiDialog`: портал в `body`, `(closed)` с причиной, вложенные обёртки видят тему (тест), `fullScreen` + `muiMediaQuery`, форма в диалоге (Reactive Forms)
 - [x] `MuiSnackbar`: `(closed)` с причиной (`timeout`), очередь сообщений (демо)
-- [ ] Отложено: draggable-диалог (`react-draggable`, не делаем в 1.0); Progress «Interactive integration»; Skeleton «Facebook» (Dialog Transitions/Customization/Choices, Alert Transition, Snackbar Transitions и FAB, Progress Delay и Skeleton YouTube сделаны на этапе 32)
+- [x] Dialog Transitions/Customization/Choices, Alert Transition, Snackbar Transitions и FAB, Progress Delay и Interactive integration, Skeleton YouTube и Facebook — этап 32
+- [ ] Draggable-диалог (нужен `react-draggable`, он не установлен)
 
 ### Этап 13 — Material — Surfaces (`ngx-mui-material/material`)
 
@@ -427,7 +434,8 @@
 | MuiCardActionArea   | `card`      | `mui-card-action-area`  | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
 | MuiPaper            | `paper`     | `mui-paper`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2         | ✅      | ✅ done |
 
-- [ ] Отложено: App Bar — демо с Drawer (этап 14), Hide on scroll, Back to top, Enable color on dark (нужны хуки прокрутки и тёмная тема, не делаем в 1.0); Card — Complex interaction (`Collapse` в карточке); Paper — Elevation в dark mode (Accordion Customization/Transition, Card UI controls и App Bar Fixed placement сделаны на этапе 32)
+- [x] App Bar — Fixed placement, Hide on scroll, Back to top; Card — UI controls и Complex interaction; Accordion Customization/Transition — этап 32
+- [ ] App Bar — демо с Drawer и Enable color on dark; Paper — Elevation в dark mode
 
 ### Этап 14 — Material — Navigation I (`ngx-mui-material/material`)
 
@@ -443,7 +451,8 @@
 | MuiSwipeableDrawer        | `drawer`            | `mui-swipeable-drawer`         | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (drawer)            | (page)  | ✅ done |
 
 - Breadcrumbs собирает `mui-link` и `mui-typography` (`BREADCRUMBS_CHILD`); `MuiTypography` стал собираемым ребёнком (вне крошек монтируется сам, как `MuiAvatar`). Жесты `mui-swipeable-drawer` проверены в `swipeable-drawer.browser.spec.ts`.
-- [ ] Отложено: Drawer — Responsive (две панели по `sx`, не делаем в 1.0) и Clipped under the app bar; Pagination — Custom icons (нужна свой React-компонент в `renderItem`, не делаем в 1.0); Breadcrumbs — Chip-пример; Link/Bottom Navigation — Router integration (описано в гайде Router links). Persistent, Mini variant, Link Accessibility, Bottom Navigation Fixed и Breadcrumbs Customization сделаны на этапе 32.
+- [x] Drawer — Persistent, Mini variant, Clipped under the app bar; Link Accessibility; Bottom Navigation Fixed; Breadcrumbs Customization — этап 32; Router integration — гайд Router links
+- [ ] Drawer — Responsive (две панели по `sx`); Pagination — Custom icons (нужен React-компонент в `renderItem`); Breadcrumbs — Chip-пример
 
 ### Этап 15 — Material — Navigation II (`ngx-mui-material/material`)
 
@@ -756,11 +765,11 @@
 - [x] Date components · Time components · Date Time components · Field components
 - [ ] Плашки Pro: Date Range · Time Range · Date Time Range
 - [x] Validation (этап 23: ошибка пикера — ошибка формы, гайд)
-- [ ] Components lifecycle · Shortcuts · Accessibility
+- [x] Components lifecycle · Shortcuts · Accessibility — этап 32
 - [x] Localization: Translated components · Date format and localization (этап 23, гайд)
-- [ ] Localization: UTC and timezones · Calendar systems
+- [x] Localization: UTC and timezones · Calendar systems — этап 32
 - [x] Customization: Custom subcomponents (этап 23, гайд: `slots`, `slotProps`, `sx`)
-- [ ] Customization: Custom layout · Custom field · Custom opening button · Customization playground
+- [x] Customization: Custom layout · Custom field · Custom opening button · Customization playground — текстом, без демо React-слотов — этап 32
 
 ### Charts (этапы 25–26)
 
@@ -769,7 +778,7 @@
 - [x] Radial axes (этап 26, `radial`; радиальные графики — Premium, D28)
 - [x] Плашки Pro/Premium: Heatmap · Funnel · Sankey · Candlestick · Export · Zoom and pan (этап 25, `charts-pro-premium`)
 - [x] Composition (этап 26, `charts-composition`)
-- [ ] Accessibility · Animation · Axes · Brush · Custom components · Dataset · Highlighting · Label · Legend · Localization · Performance · Stacking · Styling · References · Toolbar · Tooltip · CSP · Data Grid integration
+- [x] Accessibility · Animation · Axes · Brush · Custom components · Dataset · Highlighting · Label · Legend · Localization · Performance · Stacking · Styling · References · Toolbar · Tooltip · CSP · Data Grid integration — страница «Руководства по графикам» (этап 32)
 
 ### Tree View (этап 27)
 
@@ -777,23 +786,23 @@
 - [x] Simple Tree View: Items · Selection · Expansion · Customization · Focus
 - [x] Rich Tree View: Items · Selection · Expansion · Customization · Focus · Label editing (+ API object)
 - [x] Плашки Pro: Virtualization · Lazy loading · Ordering (`tree-view-pro`)
-- [ ] Accessibility · Item customization
+- [x] Accessibility · Item customization — этап 32
 
 ### Scheduler (этап 28)
 
-- [ ] Overview · Quickstart · Timezones · Accessibility
+- [x] Overview · Quickstart · Timezones · Accessibility — этап 32
 - [x] Event Calendar: Events · Resources · Views · Read-only · Localization · API ref (одна страница `event-calendar`)
-- [ ] Event Calendar: Navigation · Drag interactions · Editing · Responsiveness · Preferences — отдельных демо нет
-- [ ] Event dialog
+- [x] Event Calendar: Navigation · Drag interactions · Editing · Responsiveness · Preferences — отдельных демо нет — текстом — этап 32
+- [x] Event dialog — текстом — этап 32
 - [ ] Плашки Premium: Recurring events · Lazy loading · Event Timeline
 
 ### Chat (этап 29)
 
-- [ ] Инвентаризация компонентов (all-components + экспорты пакета)
-- [ ] Overview · Quickstart · Components · Accessibility
-- [ ] ChatBox · Backend Connection · Error Handling
-- [ ] Customization: Overview · Look & Feel · Structure
-- [ ] Advanced: Building Blocks · Display · Behavior · Multi-conversation · AI and agents
+- [x] Инвентаризация компонентов (all-components + экспорты пакета) — раздел «Состав пакета»
+- [x] Overview · Quickstart · Components · Accessibility — этап 32
+- [x] ChatBox · Backend Connection · Error Handling — этап 32
+- [x] Customization: Overview · Look & Feel · Structure — этап 32
+- [x] Advanced: Building Blocks · Display · Behavior · Multi-conversation · AI and agents — текстом; блоки не обёрнуты
 - [ ] Reference: Hooks · Selectors · Events & Callbacks · Performance
 
 ## Открытые вопросы и решения
