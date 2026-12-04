@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [0.1.0-beta.3] - 2026-12-04
+
 ### Added
 
 - `withMuiFormErrors({ pendingLabel })`: the accessible name of the `pending` progress indicator of text fields can be translated.
