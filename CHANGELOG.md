@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [1.0.0-beta.2] - 2026-12-04
+
 ### Added
 
 - Date Pickers demos Timezones, Shortcuts and Opening button; Tree View Accessibility, Scheduler Timezones and Editions, Chat Backend sections.
