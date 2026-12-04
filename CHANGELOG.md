@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [1.0.0-rc.1] - 2026-12-04
+
+Release candidate: the API is frozen for 1.0; only fixes follow until the stable release.
+
 ## [1.0.0-beta.2] - 2026-12-04
 
 ### Added

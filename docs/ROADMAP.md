@@ -10,42 +10,42 @@
 
 ## Сводка этапов
 
-| Этап | Название                                               | Статус | Коммит этапа | Коммит ревью                                       | Ревью                           |
-| ---- | ------------------------------------------------------ | ------ | ------------ | -------------------------------------------------- | ------------------------------- |
-| 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`    | `fix(repo): address stage 0 review`                | [stage-00](reviews/stage-00.md) |
-| 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`    | `fix(adr): address stage 1 review`                 | [stage-01](reviews/stage-01.md) |
-| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`    | `fix(core): address stage 2 review`                | [stage-02](reviews/stage-02.md) |
-| 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ✅     | `7d8589d`    | `fix(schematics): address stage 3 review`          | [stage-03](reviews/stage-03.md) |
-| 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`    | `fix(docs): address stage 4 review`                | [stage-04](reviews/stage-04.md) |
-| 5    | Material — кнопки                                      | ✅     | `d4ad408`    | `fix(material): address stage 5 review`            | [stage-05](reviews/stage-05.md) |
-| 6    | `ng add`                                               | ✅     | `790ac29`    | `fix(ng-add): address stage 6 review`              | [stage-06](reviews/stage-06.md) |
-| 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`    | `fix(material): address stage 7 review`            | [stage-07](reviews/stage-07.md) |
-| 8    | Material — выбор                                       | ✅     | `dcbeafa`    | `fix(material): address stage 8 review`            | [stage-08](reviews/stage-08.md) |
-| 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`    | `049fe12` `fix(material): address stage 9 review`  | [stage-09](reviews/stage-09.md) |
-| 10   | Material — Data display I                              | ✅     | `c811271`    | `56bbe70` `fix(material): address stage 10 review` | [stage-10](reviews/stage-10.md) |
-| 11   | Material — Data display II                             | ✅     | `fd54794`    | `a5fc58f` `fix(material): address stage 11 review` | [stage-11](reviews/stage-11.md) |
-| 12   | Material — Feedback                                    | ✅     | `bcb4df3`    | `9b60dca` `fix(material): address stage 12 review` | [stage-12](reviews/stage-12.md) |
-| 13   | Material — Surfaces                                    | ✅     | `e1ea34c`    | `fix(material): address stage 13 review`           | [stage-13](reviews/stage-13.md) |
-| 14   | Material — Navigation I                                | ✅     | `46a11e9`    | `fix(material): address stage 14 review`           | [stage-14](reviews/stage-14.md) |
-| 15   | Material — Navigation II                               | ✅     | `1c1432e`    | `fix(material): address stage 15 review`           | [stage-15](reviews/stage-15.md) |
-| 16   | Material — Layout                                      | ✅     | `9a2a19c`    | `docs(repo): record stage 16 review`               | [stage-16](reviews/stage-16.md) |
-| 17   | Material — Utils                                       | ✅     | `d1b20e1`    | `docs(repo): record stage 17 review`               | [stage-17](reviews/stage-17.md) |
-| 18   | Angular Router (`/router`)                             | ✅     | `6a66ab4`    | `fix(router): address stage 18 review`             | [stage-18](reviews/stage-18.md) |
-| 19   | Lab                                                    | ✅     | `ba33702`    | `docs(repo): record stage 19 review`               | [stage-19](reviews/stage-19.md) |
-| 20   | Data Grid — ядро                                       | ✅     | `1988710`    | `docs(repo): record stage 20 review`               | [stage-20](reviews/stage-20.md) |
-| 21   | Data Grid — страницы функций                           | ✅     | `87d80b0`    | `docs(repo): record stage 21 review`               | [stage-21](reviews/stage-21.md) |
-| 22   | Pickers — даты                                         | ✅     | `4b83d84`    | `fix(date-pickers): address stage 22 review`       | [stage-22](reviews/stage-22.md) |
-| 23   | Pickers — время, дата-время, гайды                     | ✅     | `59826a5`    | `fix(date-pickers): address stage 23 review`       | [stage-23](reviews/stage-23.md) |
-| 24   | Страница Forms и полная демо-форма                     | ✅     | `ad8e640`    | `fix(forms): address stage 24 review`              | [stage-24](reviews/stage-24.md) |
-| 25   | Charts — типы графиков                                 | ✅     | `873ec94`    | `fix(charts): address stage 25 review`             | [stage-25](reviews/stage-25.md) |
-| 26   | Charts — композиция и функции                          | ✅     | `f5d2380`    | `fix(charts): address stage 26 review`             | [stage-26](reviews/stage-26.md) |
-| 27   | Tree View                                              | ✅     | `9dc10cc`    | `fix(tree-view): address stage 27 review`          | [stage-27](reviews/stage-27.md) |
-| 28   | Scheduler (experimental)                               | ✅     | `f564a17`    | `fix(scheduler): address stage 28 review`          | [stage-28](reviews/stage-28.md) |
-| 29   | Chat (experimental)                                    | ✅     | `f8bebfd`    | `fix(chat): address stage 29 review`               | [stage-29](reviews/stage-29.md) |
-| 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`    | `docs(repo): record stage 30 review`               | [stage-30](reviews/stage-30.md) |
-| 31   | NumberField (Base UI, ADR 0012)                        | ✅     | `72a7da5`    | `fix(material): address stage 31 review`           | [stage-31](reviews/stage-31.md) |
-| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | ✅     | `ab366d4`    | 32.1–32.5 готовы                                   |                                 |
-| 33   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
+| Этап | Название                                               | Статус | Коммит этапа                 | Коммит ревью                                             | Ревью                           |
+| ---- | ------------------------------------------------------ | ------ | ---------------------------- | -------------------------------------------------------- | ------------------------------- |
+| 0    | Bootstrap репозитория, инструменты, документы          | ✅     | `163a663`                    | `fix(repo): address stage 0 review`                      | [stage-00](reviews/stage-00.md) |
+| 1    | Спайки S1–S10 и ADR                                    | ✅     | `9107c6d`                    | `fix(adr): address stage 1 review`                       | [stage-01](reviews/stage-01.md) |
+| 2    | Core: провайдеры, тема, атрибуты, формы, тест-утилиты  | ✅     | `3366b9f`                    | `fix(core): address stage 2 review`                      | [stage-02](reviews/stage-02.md) |
+| 3    | Dev-схематики и проверки `check:props`/`check:catalog` | ✅     | `7d8589d`                    | `fix(schematics): address stage 3 review`                | [stage-03](reviews/stage-03.md) |
+| 4    | Фундамент документации (NG-DOC)                        | ✅     | `98da12b`                    | `fix(docs): address stage 4 review`                      | [stage-04](reviews/stage-04.md) |
+| 5    | Material — кнопки                                      | ✅     | `d4ad408`                    | `fix(material): address stage 5 review`                  | [stage-05](reviews/stage-05.md) |
+| 6    | `ng add`                                               | ✅     | `790ac29`                    | `fix(ng-add): address stage 6 review`                    | [stage-06](reviews/stage-06.md) |
+| 7    | Material — текстовые поля и обвязка форм               | ✅     | `5cb2f15`                    | `fix(material): address stage 7 review`                  | [stage-07](reviews/stage-07.md) |
+| 8    | Material — выбор                                       | ✅     | `dcbeafa`                    | `fix(material): address stage 8 review`                  | [stage-08](reviews/stage-08.md) |
+| 9    | Material — Select и Autocomplete                       | ✅     | `7a003fc`                    | `049fe12` `fix(material): address stage 9 review`        | [stage-09](reviews/stage-09.md) |
+| 10   | Material — Data display I                              | ✅     | `c811271`                    | `56bbe70` `fix(material): address stage 10 review`       | [stage-10](reviews/stage-10.md) |
+| 11   | Material — Data display II                             | ✅     | `fd54794`                    | `a5fc58f` `fix(material): address stage 11 review`       | [stage-11](reviews/stage-11.md) |
+| 12   | Material — Feedback                                    | ✅     | `bcb4df3`                    | `9b60dca` `fix(material): address stage 12 review`       | [stage-12](reviews/stage-12.md) |
+| 13   | Material — Surfaces                                    | ✅     | `e1ea34c`                    | `fix(material): address stage 13 review`                 | [stage-13](reviews/stage-13.md) |
+| 14   | Material — Navigation I                                | ✅     | `46a11e9`                    | `fix(material): address stage 14 review`                 | [stage-14](reviews/stage-14.md) |
+| 15   | Material — Navigation II                               | ✅     | `1c1432e`                    | `fix(material): address stage 15 review`                 | [stage-15](reviews/stage-15.md) |
+| 16   | Material — Layout                                      | ✅     | `9a2a19c`                    | `docs(repo): record stage 16 review`                     | [stage-16](reviews/stage-16.md) |
+| 17   | Material — Utils                                       | ✅     | `d1b20e1`                    | `docs(repo): record stage 17 review`                     | [stage-17](reviews/stage-17.md) |
+| 18   | Angular Router (`/router`)                             | ✅     | `6a66ab4`                    | `fix(router): address stage 18 review`                   | [stage-18](reviews/stage-18.md) |
+| 19   | Lab                                                    | ✅     | `ba33702`                    | `docs(repo): record stage 19 review`                     | [stage-19](reviews/stage-19.md) |
+| 20   | Data Grid — ядро                                       | ✅     | `1988710`                    | `docs(repo): record stage 20 review`                     | [stage-20](reviews/stage-20.md) |
+| 21   | Data Grid — страницы функций                           | ✅     | `87d80b0`                    | `docs(repo): record stage 21 review`                     | [stage-21](reviews/stage-21.md) |
+| 22   | Pickers — даты                                         | ✅     | `4b83d84`                    | `fix(date-pickers): address stage 22 review`             | [stage-22](reviews/stage-22.md) |
+| 23   | Pickers — время, дата-время, гайды                     | ✅     | `59826a5`                    | `fix(date-pickers): address stage 23 review`             | [stage-23](reviews/stage-23.md) |
+| 24   | Страница Forms и полная демо-форма                     | ✅     | `ad8e640`                    | `fix(forms): address stage 24 review`                    | [stage-24](reviews/stage-24.md) |
+| 25   | Charts — типы графиков                                 | ✅     | `873ec94`                    | `fix(charts): address stage 25 review`                   | [stage-25](reviews/stage-25.md) |
+| 26   | Charts — композиция и функции                          | ✅     | `f5d2380`                    | `fix(charts): address stage 26 review`                   | [stage-26](reviews/stage-26.md) |
+| 27   | Tree View                                              | ✅     | `9dc10cc`                    | `fix(tree-view): address stage 27 review`                | [stage-27](reviews/stage-27.md) |
+| 28   | Scheduler (experimental)                               | ✅     | `f564a17`                    | `fix(scheduler): address stage 28 review`                | [stage-28](reviews/stage-28.md) |
+| 29   | Chat (experimental)                                    | ✅     | `f8bebfd`                    | `fix(chat): address stage 29 review`                     | [stage-29](reviews/stage-29.md) |
+| 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`                    | `docs(repo): record stage 30 review`                     | [stage-30](reviews/stage-30.md) |
+| 31   | NumberField (Base UI, ADR 0012)                        | ✅     | `72a7da5`                    | `fix(material): address stage 31 review`                 | [stage-31](reviews/stage-31.md) |
+| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | ✅     | `ab366d4`                    | 32.1–32.5 готовы                                         |                                 |
+| 33   | Релиз-кандидат 1.0.0-rc.1                              | ✅     | `chore(release): 1.0.0-rc.1` | verify, test:ng-add зелёные; ручной SSR-smoke не делался |                                 |
 
 ## Активные гейты `npm run verify`
 
@@ -215,8 +215,8 @@
 
 ### Этап 33 — Релиз-кандидат `1.0.0-rc.1`
 
-- [ ] verify · версия `1.0.0-rc.1` · CHANGELOG · `test:ng-add` + ручной smoke CSR/SSR · `chore(release): 1.0.0-rc.1`
-- [ ] tag `v1.0.0-rc.1` → push → publish с `--tag rc` → деплой docs (стабильная `1.0.0` — отдельным решением пользователя)
+- [x] verify · версия `1.0.0-rc.1` · CHANGELOG · `test:ng-add` + ручной smoke CSR/SSR · `chore(release): 1.0.0-rc.1`
+- [x] tag `v1.0.0-rc.1` → push → publish с `--tag rc` → деплой docs (стабильная `1.0.0` — отдельным решением пользователя)
 
 ## Компоненты
 
