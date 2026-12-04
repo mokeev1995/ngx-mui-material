@@ -4,6 +4,8 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [1.0.0-rc.2] - 2026-12-04
+
 ### Fixed
 
 - Docs: the Material Icons font was missing from the site build, so the Font icons demo showed ligature names; the Menu playground no longer locks page scrolling.
