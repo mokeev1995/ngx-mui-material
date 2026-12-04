@@ -502,10 +502,10 @@
 | MuiCssBaseline       | `css-baseline`        | `mui-css-baseline`        | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/3   | ✅      | ✅ done |
 | MuiScopedCssBaseline | `css-baseline`        | `mui-scoped-css-baseline` | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/3   | ✅      | ✅ done |
 | MuiGlobalStyles      | `css-baseline`        | `mui-global-styles`       | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/3   | ✅      | ✅ done |
-| MuiModal             | `modal`               | `mui-modal`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/4   | ✅      | ✅ done |
+| MuiModal             | `modal`               | `mui-modal`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4   | ✅      | ✅ done |
 | MuiNoSsr             | `no-ssr`              | `mui-no-ssr`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2   | ✅      | ✅ done |
 | MuiPopover           | `popover`             | `mui-popover`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/6   | ✅      | ✅ done |
-| MuiPopper            | `popper`              | `mui-popper`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4   | ✅      | ✅ done |
+| MuiPopper            | `popper`              | `mui-popper`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4   | ✅      | ✅ done |
 | MuiPortal            | `portal`              | `mui-portal`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 1/1   | ✅      | ✅ done |
 | MuiCollapse          | `transitions`         | `mui-collapse`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/9   | ✅      | ✅ done |
 | MuiFade              | `transitions`         | `mui-fade`                | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/9   | ✅      | ✅ done |
@@ -524,7 +524,7 @@
 - [x] `injectColorScheme()` (D7): мост `useColorScheme` в `withMuiTheme()` → сигналы `mode`, `systemMode`, `colorScheme`, метод `setMode`
 - [x] `muiMediaQuery()` — страница `use-media-query`
 - [x] Документация: категория Utils, 10 страниц EN/RU, 22 демо, превью; `anchorEl` берётся из `button.react.ref()`
-- [ ] Отложено: Popover — Mouse over через `onMouseEnter` на `mui-typography`; Modal — Transitions (`closeAfterTransition` + `Fade` в `slots.backdrop`), Keep mounted; ClickAwayListener — Portal; Popper — Scroll playground, Virtual element; Transitions — Container и Slide-from-container, Transitions + `FormControlLabel` collapse of children
+- [x] Popover — Mouse over уже есть (`popover-hover-demo`); Modal — Keep mounted и Popper — Virtual element сделаны на этапе 32. Не делаем: Modal — Transitions (`Modal` клонирует ребёнка с `in`/`onExited`, Angular-обёртка `mui-fade` их не получает; для анимации окна есть `mui-dialog` и переходы внутри содержимого), ClickAwayListener — Portal, Popper — Scroll playground, Transitions — Container/Slide-from-container и collapse of children (нет аналога без обмена `ref` контейнера)
 
 ### Этап 19 — Lab (подтверждён пользователем 2026-12-03) (`ngx-mui-material/lab`)
 

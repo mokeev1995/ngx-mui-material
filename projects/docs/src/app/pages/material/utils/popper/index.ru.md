@@ -14,6 +14,12 @@
 
 {{ NgDocActions.demo('PopperTransitionDemo') }}
 
+## Виртуальный элемент
+
+`anchorEl` принимает любой объект с `getBoundingClientRect()`, например текущее выделение текста.
+
+{{ NgDocActions.demo('PopperVirtualElementDemo') }}
+
 ## Особенности Angular
 
 - `anchorEl` работает как в `mui-popover`; `placement` выбирает сторону.

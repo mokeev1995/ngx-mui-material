@@ -10,6 +10,12 @@ MUI documentation: <https://mui.com/material-ui/react-modal/>.
 
 {{ NgDocActions.demo('ModalNestedDemo') }}
 
+## Keep mounted
+
+`keepMounted` keeps the content in the DOM while the modal is closed.
+
+{{ NgDocActions.demo('ModalKeepMountedDemo') }}
+
 ## Angular specifics
 
 - Set `[open]` and handle `(closed)`; it carries the reason (`backdropClick` or `escapeKeyDown`).

@@ -14,6 +14,12 @@ MUI documentation: <https://mui.com/material-ui/react-popper/>.
 
 {{ NgDocActions.demo('PopperTransitionDemo') }}
 
+## Virtual element
+
+`anchorEl` accepts any object with `getBoundingClientRect()`, for example the current text selection.
+
+{{ NgDocActions.demo('PopperVirtualElementDemo') }}
+
 ## Angular specifics
 
 - `anchorEl` works as in `mui-popover`; `placement` picks the side.

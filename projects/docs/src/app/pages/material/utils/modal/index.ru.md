@@ -10,6 +10,12 @@
 
 {{ NgDocActions.demo('ModalNestedDemo') }}
 
+## Всегда в DOM
+
+`keepMounted` оставляет содержимое в DOM, пока окно закрыто.
+
+{{ NgDocActions.demo('ModalKeepMountedDemo') }}
+
 ## Особенности Angular
 
 - Задайте `[open]` и обработайте `(closed)`: он несёт причину (`backdropClick` или `escapeKeyDown`).
