@@ -38,6 +38,12 @@ A permanent drawer whose width you switch between a narrow and a wide state thro
 
 {{ NgDocActions.demo('DrawerMiniVariantDemo') }}
 
+## Clipped under the app bar
+
+A permanent drawer whose paper starts below the app bar: the bar spans the full width and the drawer sits under it.
+
+{{ NgDocActions.demo('DrawerClippedDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('DrawerPlayground') }}

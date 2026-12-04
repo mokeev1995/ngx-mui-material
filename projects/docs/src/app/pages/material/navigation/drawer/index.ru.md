@@ -38,6 +38,12 @@ MUI документация: <https://mui.com/material-ui/react-drawer/>.
 
 {{ NgDocActions.demo('DrawerMiniVariantDemo') }}
 
+## Под панелью приложения
+
+Постоянная панель, бумага которой начинается под панелью приложения: панель занимает всю ширину, а меню лежит под ней.
+
+{{ NgDocActions.demo('DrawerClippedDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('DrawerPlayground') }}
