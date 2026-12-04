@@ -22,6 +22,19 @@ provideMui(
 ```
 {% endraw %}
 
+## Translating messages at runtime
+
+`withMuiFormErrors()` also takes a function. It runs in an injection context each time a control needs its message, so a signal read in it (or in a message function) switches the text of controls that already show an error.
+
+{% raw %}
+```ts
+withMuiFormErrors(() => {
+  const t = inject(I18n);
+  return { messages: { minDate: () => t.text('minDate'), required: () => t.text('required') } };
+});
+```
+{% endraw %}
+
 ## For your own controls
 
 `injectMuiParseErrors(errors)` from `ngx-mui-material` does the same for a control you write: give it a signal with the errors the control finds in its own input. It works for Reactive Forms, `ngModel` and Signal Forms, and does nothing without a form.

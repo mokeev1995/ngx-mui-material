@@ -70,7 +70,7 @@ export function injectMuiFieldState(host: MuiFieldHost): MuiFieldState {
       ? { touched: reactive.touched, dirty: reactive.dirty, submitted: reactive.submitted }
       : // Signal Forms mark every field touched on submit.
         { touched: !!host.touched?.(), dirty: !!host.dirty?.(), submitted: !!host.touched?.() };
-    return invalid() && showsMuiError(config.showWhen, state);
+    return invalid() && showsMuiError(config().showWhen, state);
   });
 
   const error = computed(() => host.error?.() ?? shown());
@@ -79,11 +79,11 @@ export function injectMuiFieldState(host: MuiFieldHost): MuiFieldState {
     const reactiveErrors = status()?.errors;
     if (reactiveErrors) {
       const [key, error] = Object.entries(reactiveErrors)[0] ?? [];
-      return key === undefined ? undefined : (formatMuiError(config, key, error) ?? key);
+      return key === undefined ? undefined : (formatMuiError(config(), key, error) ?? key);
     }
     const first = signalErrors()[0];
     return first
-      ? (first.message ?? formatMuiError(config, first.kind, first) ?? first.kind)
+      ? (first.message ?? formatMuiError(config(), first.kind, first) ?? first.kind)
       : undefined;
   });
 

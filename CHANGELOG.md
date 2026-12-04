@@ -4,6 +4,15 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Added
+
+- `withMuiFormErrors()` accepts a function (run in an injection context, read on every message), so error messages follow a change of language at runtime.
+- Tests for changing the locale of the date pickers at runtime (month names, field format, texts, validation messages) without a reload.
+
+### Changed
+
+- README rewritten for npm: current status, install channels, absolute links, entry points.
+
 ## [0.1.0-beta.1] - 2026-12-04
 
 ### Added

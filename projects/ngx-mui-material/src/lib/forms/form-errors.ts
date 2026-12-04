@@ -1,4 +1,4 @@
-import { InjectionToken, inject } from '@angular/core';
+import { InjectionToken, Injector, inject, runInInjectionContext } from '@angular/core';
 import { MUI_FEATURE_ORDER, ɵmuiFeature, type MuiFeature } from '../providers/mui-feature';
 
 /** A validation error message: text, or a function of the error's parameters. */
@@ -63,8 +63,13 @@ export const MUI_DEFAULT_ERROR_MESSAGES: Readonly<Record<string, MuiErrorMessage
 };
 
 /** Form error configuration. @internal */
-const MUI_FORM_ERRORS = new InjectionToken<MuiFormErrors>('MUI_FORM_ERRORS', {
-  factory: () => ({ messages: MUI_DEFAULT_ERROR_MESSAGES, showWhen: 'touched' }),
+const MUI_FORM_ERRORS = new InjectionToken<() => MuiFormErrors>('MUI_FORM_ERRORS', {
+  factory: () => () => ({ messages: MUI_DEFAULT_ERROR_MESSAGES, showWhen: 'touched' }),
+});
+
+const resolve = (config: MuiFormErrorsConfig): MuiFormErrors => ({
+  messages: { ...MUI_DEFAULT_ERROR_MESSAGES, ...config.messages },
+  showWhen: config.showWhen ?? 'touched',
 });
 
 /**
@@ -72,7 +77,9 @@ const MUI_FORM_ERRORS = new InjectionToken<MuiFormErrors>('MUI_FORM_ERRORS', {
  * English defaults) and when errors appear. Messages can be translated: pass functions or build the
  * record from your i18n.
  *
- * @param config - messages and `showWhen`.
+ * @param config - messages and `showWhen`; or a function returning them, run in an injection context
+ * every time a control needs its message. Read signals of your i18n service in it (or in a message
+ * function) and the messages of mounted controls follow a change of language at once.
  * @returns a feature for `provideMui()` / `provideMuiScope()`.
  *
  * @example
@@ -85,7 +92,9 @@ const MUI_FORM_ERRORS = new InjectionToken<MuiFormErrors>('MUI_FORM_ERRORS', {
  * );
  * ```
  */
-export function withMuiFormErrors(config: MuiFormErrorsConfig = {}): MuiFeature {
+export function withMuiFormErrors(
+  config: MuiFormErrorsConfig | (() => MuiFormErrorsConfig) = {},
+): MuiFeature {
   return ɵmuiFeature(
     'form-errors',
     MUI_FEATURE_ORDER.forms,
@@ -93,17 +102,18 @@ export function withMuiFormErrors(config: MuiFormErrorsConfig = {}): MuiFeature 
     [
       {
         provide: MUI_FORM_ERRORS,
-        useValue: {
-          messages: { ...MUI_DEFAULT_ERROR_MESSAGES, ...config.messages },
-          showWhen: config.showWhen ?? 'touched',
-        } satisfies MuiFormErrors,
+        useFactory: (): (() => MuiFormErrors) => {
+          if (typeof config !== 'function') return () => resolve(config);
+          const injector = inject(Injector);
+          return () => resolve(runInInjectionContext(injector, config));
+        },
       },
     ],
   );
 }
 
-/** The configuration in the current injection context. @internal */
-export function injectMuiFormErrors(): MuiFormErrors {
+/** The configuration of the current injection context; call it inside `computed()` to follow signals. @internal */
+export function injectMuiFormErrors(): () => MuiFormErrors {
   return inject(MUI_FORM_ERRORS);
 }
 

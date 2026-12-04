@@ -1,5 +1,9 @@
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import {
   MUI_DEFAULT_ERROR_MESSAGES,
+  injectMuiFormErrors,
+  withMuiFormErrors,
   formatMuiError,
   showsMuiError,
   type MuiFormErrors,
@@ -51,5 +55,25 @@ describe('showsMuiError', () => {
     expect(showsMuiError('dirty', state)).toBe(true);
     expect(showsMuiError('submitted', state)).toBe(false);
     expect(showsMuiError((s) => s.dirty && !s.touched, state)).toBe(true);
+  });
+});
+
+describe('withMuiFormErrors with a function', () => {
+  const read = (feature: ReturnType<typeof withMuiFormErrors>) => {
+    TestBed.configureTestingModule({ providers: [...feature.ɵproviders] });
+    return TestBed.runInInjectionContext(() => injectMuiFormErrors());
+  };
+
+  it('evaluates the function on every read, so signals in it are followed', () => {
+    const lang = signal('Required');
+    const errors = read(withMuiFormErrors(() => ({ messages: { required: lang() } })));
+    expect(formatMuiError(errors(), 'required', true)).toBe('Required');
+    lang.set('Обязательно');
+    expect(formatMuiError(errors(), 'required', true)).toBe('Обязательно');
+  });
+
+  it('keeps the English defaults for keys it does not set', () => {
+    const errors = read(withMuiFormErrors(() => ({ messages: { required: 'x' } })));
+    expect(formatMuiError(errors(), 'minDate', true)).toBe('The date is too early');
   });
 });

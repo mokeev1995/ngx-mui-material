@@ -43,7 +43,8 @@
 | 28   | Scheduler (experimental)                               | ✅     | `f564a17`    | `fix(scheduler): address stage 28 review`          | [stage-28](reviews/stage-28.md) |
 | 29   | Chat (experimental)                                    | ✅     | `f8bebfd`    | `fix(chat): address stage 29 review`               | [stage-29](reviews/stage-29.md) |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`    | `docs(repo): record stage 30 review`               | [stage-30](reviews/stage-30.md) |
-| 31   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
+| 31   | Хвосты до 1.0 (триаж незакрытых задач)                 | ⬜     |              |                                                    |                                 |
+| 32   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
 
 ## Активные гейты `npm run verify`
 
@@ -180,7 +181,29 @@
 - [x] 30.4 Compat-матрица, Supported platforms, `test:ng-add` на 22 и latest (матрица CI)
 - [x] 30.5 Гайды без заглушек, FAQ
 
-### Этап 31 — Релиз-кандидат `1.0.0-rc.1`
+### Этап 31 — Хвосты до 1.0 (триаж от 2026-12-04)
+
+Решение пользователя (2026-12-04): всё, что упущено в реализации до `1.0.0`, нужно сделать. Разбор каждой незакрытой галочки (`[ ]`):
+
+**Закрыто, галочка устарела:** гайды Getting started / Customization / Integration / FAQ / Roadmap / Changelog (страницы есть с этапа 30), `select` у TextField (компонент готов, не хватает демо и текста в доке).
+
+**Делаем в этапе 31 (по подэтапам, после каждого — `beta.N`):**
+
+- [ ] 31.1 Корректность: Select — текст выбранного пункта при SSR/до гидратации (ревью этапа 9, №2); Divider с текстом — синхронное определение содержимого, расхождение при SSR (ревью этапа 11, №2); локализация текстов библиотеки (`aria-label` индикатора `pending`)
+- [ ] 31.2 Документация: текст «select придёт в этапе 9» на странице TextField устарел; демо Select у TextField; галерея `/components` на `mui-text-field` (4.5a)
+- [ ] 31.3 Отложенные демо Material, которые раньше ждали `Fade`/`Collapse`/`Menu`/`Drawer`/`Icon`/Router (строки «Отложено» этапов 9–17: Checkbox/Switch/Slider/Rating, Select/Autocomplete/Transfer List, Chip/Tooltip/Divider/Typography, List/Table, Dialog/Alert/Snackbar/Progress/Skeleton, Accordion/App Bar/Card/Paper, Drawer/Pagination/Breadcrumbs/Link/Bottom Navigation, Menu/Tabs/Stepper/Speed Dial, Grid/ImageList/Container, Popover/Modal/Popper/Transitions, Icons)
+- [ ] 31.4 Документация MUI X: Date Pickers (Pro-плашки, lifecycle, shortcuts, accessibility, UTC/timezones, calendar systems, custom layout/field/opening button), Charts (разделы MUI), Tree View (accessibility, item customization), Scheduler (overview, timezones, accessibility, диалог события, Premium-плашки), Chat (обзор, компоненты, backend, customization, hooks)
+- [ ] 31.5 Ограничения собираемых детей (только `click`): оставить как задокументированное (ADR 0004), проверить, что оно описано в гайде Content and slots
+
+**Не делаем в 1.0 (с причиной):**
+
+- [-] 4.14 Русский полнотекстовый поиск: ограничение NG-DOC (токенизатор Orama), решает пользователь
+- [-] Pro/Premium (P0–P6): запланированы после 1.0 (раздел ниже)
+- [-] Бэклог (CDK harnesses, сервисы диалогов, `ng update`, visual regression, `release-please`, `size-limit`): решает пользователь
+
+**После `1.0.0`:** все работы идут в отдельных ветках с pull request в `main`, `main` защищается (required checks CI, PR-review, linear history; команда — в CONTRIBUTING). Защита включается сразу после стабильного релиза, не раньше: пока релизы пушатся в `main` напрямую.
+
+### Этап 32 — Релиз-кандидат `1.0.0-rc.1`
 
 - [ ] verify · версия `1.0.0-rc.1` · CHANGELOG · `test:ng-add` + ручной smoke CSR/SSR · `chore(release): 1.0.0-rc.1`
 - [ ] tag `v1.0.0-rc.1` → push → publish с `--tag rc` → деплой docs (стабильная `1.0.0` — отдельным решением пользователя)
@@ -681,10 +704,10 @@
 
 ### Гайды
 
-- [ ] Getting started: Installation · Usage · Supported platforms
-- [ ] Customization: Theming · Dark mode · `sx` and `className` · Styled engine and CSP · Icons
-- [ ] Integration: Events and two-way binding · Content and slots · Passing any prop · Router links · Server rendering · Testing
-- [ ] FAQ · Roadmap · Changelog
+- [x] Getting started: Installation · Usage · Supported platforms
+- [x] Customization: Theming · Dark mode · `sx` and `className` · Styled engine and CSP · Icons
+- [x] Integration: Events and two-way binding · Content and slots · Passing any prop · Router links · Server rendering · Testing
+- [x] FAQ · Roadmap · Changelog
 - [x] Лендинг `/` · Галерея `/components`
 - [ ] Material Icons (поиск) — этап 10
 

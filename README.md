@@ -2,20 +2,22 @@
 
 > [Material UI](https://mui.com/material-ui/) and [MUI X](https://mui.com/x/) components for **zoneless, signal-based Angular 22+** applications, built on [`ngx-react-interop`](https://github.com/mokeev1995/ngx-react-interop).
 
-> **Status: in development.** Nothing is published yet; the button components are ready. See the [plan](docs/PLAN.md) and the [roadmap](docs/ROADMAP.md).
+[![npm](https://img.shields.io/npm/v/ngx-mui-material/beta?label=npm%20%28beta%29)](https://www.npmjs.com/package/ngx-mui-material) [![CI](https://github.com/mokeev1995/ngx-mui-material/actions/workflows/ci.yml/badge.svg)](https://github.com/mokeev1995/ngx-mui-material/actions/workflows/ci.yml) [![license](https://img.shields.io/npm/l/ngx-mui-material)](https://github.com/mokeev1995/ngx-mui-material/blob/main/LICENSE)
+
+> **Status: beta.** The API is complete and covered by tests, and a `1.0.0` release candidate is next. Install the pre-release channel with `npm install ngx-mui-material@beta` (or `@rc` once it is out). Documentation with live examples, in English and Russian: **<https://mokeev1995.github.io/ngx-mui-material/>**.
 
 ## Quick start
 
 ```bash
-ng add ngx-mui-material
+ng add ngx-mui-material@beta
 ```
 
 It installs React, Material UI and the other peer packages, generates `mui-theme.ts`, loads the Roboto font and adds `provideMui(...)` to `app.config.ts`. Options: `--theme=light|dark|system`, `--cssBaseline`, `--font=fontsource|google-fonts|none`, `--icons`, `--formErrors`, `--strictMode`, `--project`.
 
-Prefer to do it by hand? Install the packages:
+Prefer to do it by hand? Install the packages (add the `@mui/x-*` packages of the entry points you use, see below):
 
 ```bash
-npm install ngx-mui-material ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled @emotion/cache
+npm install ngx-mui-material@beta ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled @emotion/cache
 npm install --save-dev @types/react @types/react-dom
 ```
 
@@ -74,13 +76,18 @@ export class App {
 | `ngx-react-interop`                    | ^1.1.1          |
 | `@mui/material`                        | ^9              |
 | `@mui/x-*` (optional, per entry point) | ^9              |
+| Server rendering                       | supported       |
 
-## Entry points (planned)
+Everything except Angular is an optional peer dependency: install only what the entry points you import need. Scheduler and Chat are published by MUI as pre-releases, so those two entry points are experimental.
+
+## Entry points
 
 | Import                            | Contents                                           |
 | --------------------------------- | -------------------------------------------------- |
 | `ngx-mui-material`                | `provideMui`, theme, DOM attributes, forms helpers |
 | `ngx-mui-material/material`       | Material UI components                             |
+| `ngx-mui-material/lab`            | Material UI Lab                                    |
+| `ngx-mui-material/menubar`        | Menubar                                            |
 | `ngx-mui-material/router`         | `muiRouterLink`                                    |
 | `ngx-mui-material/testing`        | test helpers                                       |
 | `ngx-mui-material/x-data-grid`    | Data Grid                                          |
@@ -90,10 +97,19 @@ export class App {
 | `ngx-mui-material/x-scheduler`    | Scheduler (experimental)                           |
 | `ngx-mui-material/x-chat`         | Chat (experimental)                                |
 
+## Dates and languages
+
+Date and time pickers take their language from `withDatePickers()`. Give it a function that reads your i18n signal and mounted pickers (month names, field format, texts) and form error messages switch at once, with no page reload. See [Pickers localization](https://mokeev1995.github.io/ngx-mui-material/integration/date-pickers-localization).
+
+## Links
+
+- [Documentation](https://mokeev1995.github.io/ngx-mui-material/) · [Русская версия](https://mokeev1995.github.io/ngx-mui-material/ru/)
+- [Changelog](https://github.com/mokeev1995/ngx-mui-material/blob/main/CHANGELOG.md) · [Issues](https://github.com/mokeev1995/ngx-mui-material/issues) · [Security policy](https://github.com/mokeev1995/ngx-mui-material/blob/main/SECURITY.md)
+
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Development is test-driven; `npm run verify` runs every quality gate.
+See [CONTRIBUTING.md](https://github.com/mokeev1995/ngx-mui-material/blob/main/CONTRIBUTING.md). Development is test-driven; `npm run verify` runs every quality gate.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/mokeev1995/ngx-mui-material/blob/main/LICENSE)

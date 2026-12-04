@@ -61,6 +61,7 @@ Releases: npm Trusted Publishing from `.github/workflows/release.yml` (no npm to
 - **Generate with the Angular CLI.** Wrappers, entry points and docs pages come from the repo schematics (`npx ng g ./tools/schematics:wrapper …`), other Angular classes from `ng g component|directive|service|class`. Edit the generated files; do not create component files by hand.
 - **Definition of done** for a wrapper (DoD-W, PLAN §4): spec green · `check:props` clean · form contract (for controls) and the control added to the Forms demo · TSDoc · docs page EN + RU · one demo per MUI section · playground · previews light/dark · catalog entry · CHANGELOG · ROADMAP.
 - Run `npm run verify` before every commit.
+- **After the stable `1.0.0`:** work happens in a branch with a pull request into `main` (never push to `main`); `main` is protected (see CONTRIBUTING).
 - **Stages:** stage commit → review (`stage-review` skill, notes in `docs/reviews/stage-NN.md`) → fix commit. Commit without asking; **never push, create the GitHub repository or publish without the user's explicit permission.**
 
 ### Principles applied here

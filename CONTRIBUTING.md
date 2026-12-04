@@ -33,7 +33,15 @@ docs(adr): record children collection decision
 
 ## Repository settings (maintainers)
 
-Protect `main` on GitHub: require pull requests, the `CI` workflow checks (`quality`, `unit`, `build` and later `browser`, `docs`, `ng-add`, `compat`) and linear history.
+From `1.0.0` on, every change goes through a branch and a pull request into `main` (`feat/…`, `fix/…`, `docs/…`); nobody pushes to `main` directly, releases included (a release is a `chore(release)` pull request, then the tag). Until `1.0.0` the maintainer pushes to `main`.
+
+`main` is protected on GitHub right after the stable release: pull request required, the `CI` jobs must pass (job names as in `.github/workflows/ci.yml`: `quality`, `unit`, `browser`, `build`, `ng-add` for each Angular version, `docs`), branches up to date, linear history, no force pushes. Apply it with the GitHub CLI (list the exact check names from a recent run with `gh run view --json jobs`):
+
+```bash
+gh api -X PUT repos/mokeev1995/ngx-mui-material/branches/main/protection --input protection.json
+```
+
+where `protection.json` holds `required_status_checks` (`strict: true`, the `contexts`), `enforce_admins: true`, `required_pull_request_reviews` (`required_approving_review_count: 0` for a single maintainer), `required_linear_history: true`, `allow_force_pushes: false` and `restrictions: null`.
 
 ## Releases
 
