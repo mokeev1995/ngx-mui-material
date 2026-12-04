@@ -74,6 +74,12 @@
 
 {{ NgDocActions.demo('ListCustomizationDemo') }}
 
+## Интерактивный список
+
+Переключатели меняют список: плотная раскладка и вторичный текст; удаление элемента обновляет сигнал.
+
+{{ NgDocActions.demo('ListInteractiveDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('ListPlayground') }}

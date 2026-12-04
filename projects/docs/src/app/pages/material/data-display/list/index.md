@@ -74,6 +74,12 @@ Style the parts through `sx` and the class names of MUI (`.MuiListItemButton-roo
 
 {{ NgDocActions.demo('ListCustomizationDemo') }}
 
+## Interactive
+
+Switches change the list: a dense layout and secondary text; removing an item updates the signal.
+
+{{ NgDocActions.demo('ListInteractiveDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ListPlayground') }}

@@ -13,6 +13,7 @@ import { ListSwitchDemo } from './demos/list-switch-demo';
 import { ListAlignItemsDemo } from './demos/list-align-items-demo';
 import { ListGuttersDemo } from './demos/list-gutters-demo';
 import { ListCustomizationDemo } from './demos/list-customization-demo';
+import { ListInteractiveDemo } from './demos/list-interactive-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -22,6 +23,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiListItem, MuiListItemText],
   demos: {
+    ListInteractiveDemo,
     ListSwitchDemo,
     ListAlignItemsDemo,
     ListGuttersDemo,

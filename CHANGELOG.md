@@ -11,6 +11,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Demos: List Interactive.
 - Demos: Drawer Clipped under the app bar.
 - Demos: App Bar Hide on scroll and Back to top.
 - Docs: Chat Box sections Overview, Accessibility, Error handling, Customization and Advanced.
