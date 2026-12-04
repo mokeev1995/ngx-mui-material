@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { VERSION } from 'ngx-mui-material';
 import { t } from '../../i18n/i18n';
 
@@ -7,9 +7,13 @@ import { t } from '../../i18n/i18n';
   selector: 'docs-footer',
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
+  host: { '[class.docs-footer-with-sidebar]': 'withSidebar()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Footer {
+  /** The page has the sidebar: the footer stays in the content area, to the right of it. */
+  readonly withSidebar = input(false);
+
   protected readonly version = VERSION.full;
   protected readonly texts = {
     license: t({ en: 'Released under the MIT License.', ru: 'Распространяется по лицензии MIT.' }),

@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the footer is limited to the content area and no longer runs under the sidebar on any screen width.
+
 ## [1.0.0-rc.2] - 2026-12-04
 
 ### Fixed

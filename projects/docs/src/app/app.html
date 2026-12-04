@@ -28,5 +28,5 @@
     <ng-doc-sidebar />
     <router-outlet />
   </ng-doc-root>
-  <ng-template #footer><docs-footer /></ng-template>
+  <ng-template #footer><docs-footer [withSidebar]="sidebar()" /></ng-template>
 }
