@@ -42,7 +42,7 @@
     "@mui/x-charts": "^9.0.0",
     "@mui/x-data-grid": "^9.0.0",
     "@mui/x-date-pickers": "^9.0.0",
-    "@mui/x-scheduler": ">=9.0.0-beta.17",
+    "@mui/x-scheduler": "^9.0.0-beta.17",
     "@mui/x-tree-view": "^9.0.0",
     "ngx-react-interop": "^1.1.1",
     "react": ">=19.0.0",
