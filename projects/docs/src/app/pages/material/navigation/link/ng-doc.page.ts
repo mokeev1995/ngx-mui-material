@@ -5,6 +5,7 @@ import { LinkBasicDemo } from './demos/link-basic-demo';
 import { LinkUnderlineDemo } from './demos/link-underline-demo';
 import { LinkColorDemo } from './demos/link-color-demo';
 import { LinkButtonDemo } from './demos/link-button-demo';
+import { LinkAccessibilityDemo } from './demos/link-accessibility-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -12,12 +13,7 @@ const page: NgDocPage = {
   title: ru ? 'Link' : 'Link',
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
-  demos: {
-    LinkBasicDemo,
-    LinkUnderlineDemo,
-    LinkColorDemo,
-    LinkButtonDemo,
-  },
+  demos: { LinkAccessibilityDemo, LinkBasicDemo, LinkUnderlineDemo, LinkColorDemo, LinkButtonDemo },
   playgrounds: {
     LinkPlayground: {
       target: MuiLink,

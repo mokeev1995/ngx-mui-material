@@ -26,6 +26,18 @@ The default `variant`. It is modal: show it with `[open]` and hide it on `(close
 
 {{ NgDocActions.demo('DrawerSwipeableDemo') }}
 
+## Persistent drawer
+
+`variant="persistent"` keeps the drawer in the layout without a backdrop; you open and close it and move the content yourself.
+
+{{ NgDocActions.demo('DrawerPersistentDemo') }}
+
+## Mini variant drawer
+
+A permanent drawer whose width you switch between a narrow and a wide state through `sx`.
+
+{{ NgDocActions.demo('DrawerMiniVariantDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('DrawerPlayground') }}

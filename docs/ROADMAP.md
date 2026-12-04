@@ -433,23 +433,23 @@
 
 | Экспорт                   | Страница            | Селектор                       | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos               | Preview | Статус  |
 | ------------------------- | ------------------- | ------------------------------ | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------------------- | ------- | ------- |
-| MuiBottomNavigation       | `bottom-navigation` | `mui-bottom-navigation`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2                 | ✅      | ✅ done |
+| MuiBottomNavigation       | `bottom-navigation` | `mui-bottom-navigation`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/3                 | ✅      | ✅ done |
 | MuiBottomNavigationAction | `bottom-navigation` | `mui-bottom-navigation-action` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (bottom-navigation) | (page)  | ✅ done |
-| MuiBreadcrumbs            | `breadcrumbs`       | `mui-breadcrumbs`              | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4                 | ✅      | ✅ done |
-| MuiLink                   | `link`              | `mui-link`                     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4                 | ✅      | ✅ done |
+| MuiBreadcrumbs            | `breadcrumbs`       | `mui-breadcrumbs`              | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5                 | ✅      | ✅ done |
+| MuiLink                   | `link`              | `mui-link`                     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5                 | ✅      | ✅ done |
 | MuiPagination             | `pagination`        | `mui-pagination`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5                 | ✅      | ✅ done |
 | MuiPaginationItem         | `pagination`        | `mui-pagination-item`          | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (pagination)        | (page)  | ✅ done |
-| MuiDrawer                 | `drawer`            | `mui-drawer`                   | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4                 | ✅      | ✅ done |
+| MuiDrawer                 | `drawer`            | `mui-drawer`                   | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6                 | ✅      | ✅ done |
 | MuiSwipeableDrawer        | `drawer`            | `mui-swipeable-drawer`         | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (drawer)            | (page)  | ✅ done |
 
 - Breadcrumbs собирает `mui-link` и `mui-typography` (`BREADCRUMBS_CHILD`); `MuiTypography` стал собираемым ребёнком (вне крошек монтируется сам, как `MuiAvatar`). Жесты `mui-swipeable-drawer` проверены в `swipeable-drawer.browser.spec.ts`.
-- [ ] Отложено: Drawer — Responsive, Persistent, Mini variant, Clipped under the app bar (нужны `Hidden`/`useMediaQuery`-демо и раскладка с App Bar); Pagination — Custom icons, Router integration (после гайда Router links); Breadcrumbs — Router integration, Customization (`Chip`); Link — Accessibility-демо с `Typography`, Router integration; Bottom Navigation — Fixed positioning демо.
+- [ ] Отложено: Drawer — Responsive (две панели по `sx`, не делаем в 1.0) и Clipped under the app bar; Pagination — Custom icons (нужна свой React-компонент в `renderItem`, не делаем в 1.0); Breadcrumbs — Chip-пример; Link/Bottom Navigation — Router integration (описано в гайде Router links). Persistent, Mini variant, Link Accessibility, Bottom Navigation Fixed и Breadcrumbs Customization сделаны на этапе 32.
 
 ### Этап 15 — Material — Navigation II (`ngx-mui-material/material`)
 
 | Экспорт                | Страница     | Селектор                    | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos        | Preview | Статус  |
 | ---------------------- | ------------ | --------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ------------ | ------- | ------- |
-| MuiMenu                | `menu`       | `mui-menu`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 8/10         | ✅      | ✅ done |
+| MuiMenu                | `menu`       | `mui-menu`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 10/10        | ✅      | ✅ done |
 | MuiMenuList            | `menu`       | `mui-menu-list`             | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menu)       | (page)  | ✅ done |
 | MuiMenubar             | `menubar`    | `mui-menubar`               | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6          | ✅      | ✅ done |
 | MuiMenubarMenu         | `menubar`    | `mui-menubar-menu`          | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (menubar)    | (page)  | ✅ done |
@@ -463,7 +463,7 @@
 | MuiTabs                | `tabs`       | `mui-tabs`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 8/8          | ✅      | ✅ done |
 | MuiTab                 | `tabs`       | `mui-tab`                   | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)       | (page)  | ✅ done |
 | MuiTabScrollButton     | `tabs`       | `mui-tab-scroll-button`     | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (tabs)       | (page)  | ✅ done |
-| MuiStepper             | `stepper`    | `mui-stepper`               | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/9          | ✅      | ✅ done |
+| MuiStepper             | `stepper`    | `mui-stepper`               | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 8/9          | ✅      | ✅ done |
 | MuiStep                | `stepper`    | `mui-step`                  | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
 | MuiStepLabel           | `stepper`    | `mui-step-label`            | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
 | MuiStepButton          | `stepper`    | `mui-step-button`           | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
@@ -471,13 +471,13 @@
 | MuiStepConnector       | `stepper`    | `mui-step-connector`        | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
 | MuiStepIcon            | `stepper`    | `mui-step-icon`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
 | MuiMobileStepper       | `stepper`    | `mui-mobile-stepper`        | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (stepper)    | (page)  | ✅ done |
-| MuiSpeedDial           | `speed-dial` | `mui-speed-dial`            | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/5          | ✅      | ✅ done |
+| MuiSpeedDial           | `speed-dial` | `mui-speed-dial`            | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5          | ✅      | ✅ done |
 | MuiSpeedDialAction     | `speed-dial` | `mui-speed-dial-action`     | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
 | MuiSpeedDialIcon       | `speed-dial` | `mui-speed-dial-icon`       | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (speed-dial) | (page)  | ✅ done |
 
 - Menubar в MUI — не экспорт `@mui/material`, а рецепт на Base UI (`@base-ui/react`): обёртки живут в отдельной точке входа `ngx-mui-material/menubar` с необязательным peer `@base-ui/react` (ADR 0012); React-часть — свои компоненты со стилями темы MUI. Пункты `mui-menu-item` собирают `mui-menu` и `mui-menu-list` (общий коллектор со списком: пункты, разделители, подзаголовки) и `mui-select`. Степпер собирает шаги, шаг — свои части (`label`/`button`/`content`), соединитель и значок `speed-dial` — отдельные коллекторы (`mui-step-connector` → `connector`, `mui-speed-dial-icon` → `icon`).
 - `mui-tab` без `mui-tabs` не рендерится (нужен контекст roving tab index): контракт-тест заменён тестом внутри `mui-tabs`; `ariaLabelTarget` и `skipDomAttributes` в `describeWrapperContract`.
-- [ ] Отложено: Menu — Account, Customization (остальное сделано на этапе 32: Positioned, Dense, Change transition, Context menu); Stepper — Customized, Progress (остальное, а также Tabs, сделано на этапе 32); Speed Dial — Playground с направлением и backdrop (Persistent tooltips и Custom open icon сделаны на этапе 32).
+- [x] Menu Account и Customization, Stepper Customized и Speed Dial Direction сделаны на этапе 32 (остались: Stepper Progress — совпадает с мобильным степпером; Speed Dial с подложкой)
 
 ### Этап 16 — Material — Layout (`ngx-mui-material/material`)
 

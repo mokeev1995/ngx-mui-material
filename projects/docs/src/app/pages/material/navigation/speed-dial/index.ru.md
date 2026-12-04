@@ -26,6 +26,12 @@ Speed dial — плавающая кнопка действия, которая 
 
 {{ NgDocActions.demo('SpeedDialOpenIconDemo') }}
 
+## Направление
+
+`direction` — `up`, `down`, `left` или `right`: действия раскрываются в этом направлении от кнопки.
+
+{{ NgDocActions.demo('SpeedDialDirectionDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('SpeedDialPlayground') }}

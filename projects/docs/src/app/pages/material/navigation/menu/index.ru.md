@@ -50,6 +50,18 @@
 
 {{ NgDocActions.demo('MenuContextMenuDemo') }}
 
+## Меню аккаунта
+
+Кнопка-аватар открывает меню с разделителем между группами пунктов.
+
+{{ NgDocActions.demo('MenuAccountDemo') }}
+
+## Оформление
+
+Подложку и пункты оформляют через `slotProps.paper` и `sx`.
+
+{{ NgDocActions.demo('MenuCustomizationDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('MenuPlayground') }}

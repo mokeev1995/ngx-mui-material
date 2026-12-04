@@ -9,6 +9,8 @@ import { MenuPositionedDemo } from './demos/menu-positioned-demo';
 import { MenuDenseDemo } from './demos/menu-dense-demo';
 import { MenuTransitionDemo } from './demos/menu-transition-demo';
 import { MenuContextMenuDemo } from './demos/menu-context-menu-demo';
+import { MenuAccountDemo } from './demos/menu-account-demo';
+import { MenuCustomizationDemo } from './demos/menu-customization-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -18,6 +20,8 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiMenuItem],
   demos: {
+    MenuAccountDemo,
+    MenuCustomizationDemo,
     MenuBasicDemo,
     MenuListDemo,
     MenuSelectedDemo,

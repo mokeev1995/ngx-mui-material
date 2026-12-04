@@ -20,6 +20,12 @@ MUI документация: <https://mui.com/material-ui/react-bottom-navigati
 
 {{ NgDocActions.demo('BottomNavigationRouterDemo') }}
 
+## Закреплённая панель
+
+Закрепите панель внизу через `position: fixed` в `sx`; здесь она закреплена внутри блока демо.
+
+{{ NgDocActions.demo('BottomNavigationFixedDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('BottomNavigationPlayground') }}

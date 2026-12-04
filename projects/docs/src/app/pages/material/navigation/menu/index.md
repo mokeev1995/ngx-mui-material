@@ -50,6 +50,18 @@ With `anchorReference="anchorPosition"` the menu opens at coordinates, here at t
 
 {{ NgDocActions.demo('MenuContextMenuDemo') }}
 
+## Account menu
+
+An avatar button opens a menu with a divider between the groups of items.
+
+{{ NgDocActions.demo('MenuAccountDemo') }}
+
+## Customization
+
+The paper and the items are styled through `slotProps.paper` and `sx`.
+
+{{ NgDocActions.demo('MenuCustomizationDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('MenuPlayground') }}

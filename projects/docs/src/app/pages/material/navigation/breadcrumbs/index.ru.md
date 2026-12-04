@@ -32,6 +32,12 @@ MUI документация: <https://mui.com/material-ui/react-breadcrumbs/>.
 
 {{ NgDocActions.demo('BreadcrumbsRouterDemo') }}
 
+## Оформление
+
+`sx` оформляет список; разделитель — строка или шаблон.
+
+{{ NgDocActions.demo('BreadcrumbsCustomizationDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('BreadcrumbsPlayground') }}

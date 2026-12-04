@@ -26,6 +26,18 @@ MUI документация: <https://mui.com/material-ui/react-drawer/>.
 
 {{ NgDocActions.demo('DrawerSwipeableDemo') }}
 
+## Постоянно открываемая панель
+
+`variant="persistent"` оставляет панель в раскладке без затемнения; открываете, закрываете и сдвигаете содержимое вы.
+
+{{ NgDocActions.demo('DrawerPersistentDemo') }}
+
+## Узкая панель
+
+Постоянная панель, ширину которой вы переключаете между узкой и широкой через `sx`.
+
+{{ NgDocActions.demo('DrawerMiniVariantDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('DrawerPlayground') }}

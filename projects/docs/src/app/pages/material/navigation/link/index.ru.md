@@ -26,6 +26,12 @@ MUI документация: <https://mui.com/material-ui/react-link/>.
 
 {{ NgDocActions.demo('LinkButtonDemo') }}
 
+## Доступность ссылок
+
+Ссылка в тексте должна отличаться не только цветом: оставьте подчёркивание, а ссылке, открывающей другую страницу, дайте текстовую подсказку.
+
+{{ NgDocActions.demo('LinkAccessibilityDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('LinkPlayground') }}

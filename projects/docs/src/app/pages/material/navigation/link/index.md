@@ -26,6 +26,12 @@ MUI documentation: <https://mui.com/material-ui/react-link/>.
 
 {{ NgDocActions.demo('LinkButtonDemo') }}
 
+## Accessibility demo
+
+A link inside text must differ by more than color: keep the underline, and give a link that opens elsewhere a text hint.
+
+{{ NgDocActions.demo('LinkAccessibilityDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('LinkPlayground') }}

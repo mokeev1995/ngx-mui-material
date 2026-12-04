@@ -44,6 +44,12 @@
 
 {{ NgDocActions.demo('StepperMobileDemo') }}
 
+## Оформленный степпер
+
+`mui-step-connector` в степпере заменяет соединитель по умолчанию; оформите его через `sx`.
+
+{{ NgDocActions.demo('StepperCustomizedDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('StepperPlayground') }}

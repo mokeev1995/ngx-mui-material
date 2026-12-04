@@ -32,6 +32,12 @@ Links lead up the hierarchy; the last item is plain text for the current page.
 
 {{ NgDocActions.demo('BreadcrumbsRouterDemo') }}
 
+## Customization
+
+`sx` styles the list; the separator is a string or a template.
+
+{{ NgDocActions.demo('BreadcrumbsCustomizationDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('BreadcrumbsPlayground') }}

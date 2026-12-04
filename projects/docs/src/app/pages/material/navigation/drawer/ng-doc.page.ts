@@ -5,6 +5,8 @@ import { DrawerBasicDemo } from './demos/drawer-basic-demo';
 import { DrawerAnchorDemo } from './demos/drawer-anchor-demo';
 import { DrawerPermanentDemo } from './demos/drawer-permanent-demo';
 import { DrawerSwipeableDemo } from './demos/drawer-swipeable-demo';
+import { DrawerPersistentDemo } from './demos/drawer-persistent-demo';
+import { DrawerMiniVariantDemo } from './demos/drawer-mini-variant-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -13,6 +15,8 @@ const page: NgDocPage = {
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
   demos: {
+    DrawerPersistentDemo,
+    DrawerMiniVariantDemo,
     DrawerBasicDemo,
     DrawerAnchorDemo,
     DrawerPermanentDemo,

@@ -44,6 +44,12 @@ A `mui-step-label` takes `optional` (a string) for a step that may be skipped. T
 
 {{ NgDocActions.demo('StepperMobileDemo') }}
 
+## Customized stepper
+
+A `mui-step-connector` in the stepper replaces the default connector; style it through its `sx`.
+
+{{ NgDocActions.demo('StepperCustomizedDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('StepperPlayground') }}

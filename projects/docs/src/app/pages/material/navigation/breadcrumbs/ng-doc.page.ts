@@ -6,6 +6,7 @@ import { BreadcrumbsRouterDemo } from './demos/breadcrumbs-router-demo';
 import { BreadcrumbsSeparatorDemo } from './demos/breadcrumbs-separator-demo';
 import { BreadcrumbsCollapsedDemo } from './demos/breadcrumbs-collapsed-demo';
 import { BreadcrumbsItemsDemo } from './demos/breadcrumbs-items-demo';
+import { BreadcrumbsCustomizationDemo } from './demos/breadcrumbs-customization-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -15,6 +16,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiLink, MuiTypography],
   demos: {
+    BreadcrumbsCustomizationDemo,
     BreadcrumbsRouterDemo,
     BreadcrumbsBasicDemo,
     BreadcrumbsSeparatorDemo,

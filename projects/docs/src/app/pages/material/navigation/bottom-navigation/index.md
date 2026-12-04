@@ -20,6 +20,12 @@ Each action is a link; `value` of the navigation follows the current URL. See [R
 
 {{ NgDocActions.demo('BottomNavigationRouterDemo') }}
 
+## Fixed positioning
+
+Pin the bar to the bottom with `position: fixed` in `sx`; here it is pinned inside a demo box.
+
+{{ NgDocActions.demo('BottomNavigationFixedDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('BottomNavigationPlayground') }}

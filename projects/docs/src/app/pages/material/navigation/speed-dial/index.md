@@ -26,6 +26,12 @@ Give an action `[slotProps]="{ tooltip: { open: true } }"` to keep its tooltip v
 
 {{ NgDocActions.demo('SpeedDialOpenIconDemo') }}
 
+## Direction
+
+`direction` is `up`, `down`, `left` or `right`: the actions open that way from the button.
+
+{{ NgDocActions.demo('SpeedDialDirectionDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('SpeedDialPlayground') }}

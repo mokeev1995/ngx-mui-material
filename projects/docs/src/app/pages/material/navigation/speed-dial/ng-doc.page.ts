@@ -5,6 +5,7 @@ import { SpeedDialBasicDemo } from './demos/speed-dial-basic-demo';
 import { SpeedDialControlledDemo } from './demos/speed-dial-controlled-demo';
 import { SpeedDialTooltipOpenDemo } from './demos/speed-dial-tooltip-open-demo';
 import { SpeedDialOpenIconDemo } from './demos/speed-dial-open-icon-demo';
+import { SpeedDialDirectionDemo } from './demos/speed-dial-direction-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -14,6 +15,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiSpeedDialAction, MuiSpeedDialIcon],
   demos: {
+    SpeedDialDirectionDemo,
     SpeedDialBasicDemo,
     SpeedDialControlledDemo,
     SpeedDialTooltipOpenDemo,

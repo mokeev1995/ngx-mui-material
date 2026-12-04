@@ -4,6 +4,7 @@ import Category from '../ng-doc.category';
 import { BottomNavigationBasicDemo } from './demos/bottom-navigation-basic-demo';
 import { BottomNavigationRouterDemo } from './demos/bottom-navigation-router-demo';
 import { BottomNavigationNoLabelsDemo } from './demos/bottom-navigation-no-labels-demo';
+import { BottomNavigationFixedDemo } from './demos/bottom-navigation-fixed-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -13,6 +14,7 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiBottomNavigationAction],
   demos: {
+    BottomNavigationFixedDemo,
     BottomNavigationRouterDemo,
     BottomNavigationBasicDemo,
     BottomNavigationNoLabelsDemo,
