@@ -40,6 +40,14 @@
 
 {{ NgDocActions.demo('EventCalendarLocalizationDemo') }}
 
+## Часовые пояса
+
+`displayTimezone` задаёт пояс, в котором календарь показывает события. Даты событий остаются такими, как хранятся: смена пояса сдвигает события на сетке, а не в данных.
+
+## Редакции
+
+Обёртка покрывает общедоступный пакет `@mui/x-scheduler`. Возможности из платных пакетов Pro и Premium в ngx-mui-material не входят.
+
 ## API ref
 
 `injectEventCalendarApiRef()` возвращает `{ apiRef, ready }`. Передайте `apiRef` в `[apiRef]` и читайте `apiRef.current`, когда `ready()` равен `true`. У API календаря пока один метод: `setVisibleDate`.

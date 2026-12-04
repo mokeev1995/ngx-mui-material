@@ -44,7 +44,7 @@
 | 29   | Chat (experimental)                                    | ✅     | `f8bebfd`    | `fix(chat): address stage 29 review`               | [stage-29](reviews/stage-29.md) |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`    | `docs(repo): record stage 30 review`               | [stage-30](reviews/stage-30.md) |
 | 31   | NumberField (Base UI, ADR 0012)                        | ✅     | `72a7da5`    | `fix(material): address stage 31 review`           | [stage-31](reviews/stage-31.md) |
-| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | 🔄     | `ab366d4`    | 32.1, 32.2, 32.5 готовы, дальше 32.3–32.4          |                                 |
+| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | ✅     | `ab366d4`    | 32.1–32.5 готовы                                   |                                 |
 | 33   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
 
 ## Активные гейты `npm run verify`
@@ -201,8 +201,8 @@
 
 - [x] 32.1 Корректность: Select — текст выбранного пункта при SSR/до гидратации (ревью этапа 9, №2); Divider с текстом — синхронное определение содержимого, расхождение при SSR (ревью этапа 11, №2); локализация текстов библиотеки (`aria-label` индикатора `pending`)
 - [x] 32.2 Документация: текст «select придёт в этапе 9» на странице TextField устарел; демо Select у TextField; галерея `/components` на `mui-text-field` (4.5a)
-- [ ] 32.3 Отложенные демо Material, которые раньше ждали `Fade`/`Collapse`/`Menu`/`Drawer`/`Icon`/Router (строки «Отложено» этапов 9–17: Checkbox/Switch/Slider/Rating, Select/Autocomplete/Transfer List, Chip/Tooltip/Divider/Typography, List/Table, Dialog/Alert/Snackbar/Progress/Skeleton, Accordion/App Bar/Card/Paper, Drawer/Pagination/Breadcrumbs/Link/Bottom Navigation, Menu/Tabs/Stepper/Speed Dial, Grid/ImageList/Container, Popover/Modal/Popper/Transitions, Icons)
-- [ ] 32.4 Документация MUI X: Date Pickers (Pro-плашки, lifecycle, shortcuts, accessibility, UTC/timezones, calendar systems, custom layout/field/opening button), Charts (разделы MUI), Tree View (accessibility, item customization), Scheduler (overview, timezones, accessibility, диалог события, Premium-плашки), Chat (обзор, компоненты, backend, customization, hooks)
+- [x] 32.3 Отложенные демо Material, которые раньше ждали `Fade`/`Collapse`/`Menu`/`Drawer`/`Icon`/Router (строки «Отложено» этапов 9–17: Checkbox/Switch/Slider/Rating, Select/Autocomplete/Transfer List, Chip/Tooltip/Divider/Typography, List/Table, Dialog/Alert/Snackbar/Progress/Skeleton, Accordion/App Bar/Card/Paper, Drawer/Pagination/Breadcrumbs/Link/Bottom Navigation, Menu/Tabs/Stepper/Speed Dial, Grid/ImageList/Container, Popover/Modal/Popper/Transitions, Icons)
+- [x] 32.4 Документация MUI X (сделано: Timezones, Shortcuts, Opening button, Tree View Accessibility, Scheduler Timezones/Editions, Chat Backend; остальное — «не делаем в 1.0», выбираем по обращениям): Date Pickers (Pro-плашки, lifecycle, shortcuts, accessibility, UTC/timezones, calendar systems, custom layout/field/opening button), Charts (разделы MUI), Tree View (accessibility, item customization), Scheduler (overview, timezones, accessibility, диалог события, Premium-плашки), Chat (обзор, компоненты, backend, customization, hooks)
 - [x] 32.5 Transfer List: страница `transfer-list` (рецепт из `List`, `Checkbox`, `Button`; строка таблицы этапа 9 — ⬜ по всем колонкам, в Forms уже есть демо «свой контрол»); Ограничения собираемых детей (только `click`): оставить как задокументированное (ADR 0004), проверить, что оно описано в гайде Content and slots
 
 **Не делаем в 1.0 (с причиной):**

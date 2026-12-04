@@ -32,6 +32,10 @@ The arrow keys, `Home`, `End` and type-ahead move the focus between items. A dis
 
 {{ NgDocActions.demo('SimpleTreeViewFocusDemo') }}
 
+## Accessibility
+
+The tree follows the WAI-ARIA tree pattern: it has `role="tree"`, items have `role="treeitem"` with `aria-expanded` and `aria-selected`. Arrow keys move the focus, `Enter` and `Space` select, `Home` and `End` jump to the first and last item. Give the tree an accessible name with `aria-label` or `aria-labelledby`.
+
 ## Angular specifics
 
 A tree item has no host element in the DOM, so only `(click)` works on it; use `(itemClick)` of the tree view for the item that was clicked. A `mui-tree-item` outside `mui-simple-tree-view` throws an error that says so. For a tree that comes from data use [mui-rich-tree-view](/x/tree-view/rich-tree-view).

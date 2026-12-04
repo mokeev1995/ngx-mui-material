@@ -44,6 +44,24 @@
 
 {{ NgDocActions.demo('DateComponentsFormsDemo') }}
 
+## Часовые пояса
+
+`timezone` задаёт часовой пояс показа; сам момент времени не меняется. С Day.js сначала подключите плагины `utc` и `timezone`.
+
+{{ NgDocActions.demo('DateComponentsTimezoneDemo') }}
+
+## Быстрый выбор
+
+Передайте `PickersShortcuts` в слот `shortcuts` и перечислите пункты в `slotProps.shortcuts`.
+
+{{ NgDocActions.demo('DateComponentsShortcutsDemo') }}
+
+## Кнопка открытия
+
+`slotProps.openPickerButton` и `slotProps.textField` настраивают кнопку и поле.
+
+{{ NgDocActions.demo('DateComponentsOpenButtonDemo') }}
+
 ## События
 
 `(accept)` срабатывает, когда пользователь подтвердил значение, `(opened)` и `(closed)` следят за окном, `(monthChange)` и `(yearChange)` — за календарём, `[(view)]` — текущий вид. У статичного пикера и календарей нет окна: касание определяется по `focusout`.

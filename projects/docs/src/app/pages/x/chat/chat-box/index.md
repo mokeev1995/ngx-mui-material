@@ -46,6 +46,10 @@ MUI documentation: <https://mui.com/x/react-chat/>.
 
 {{ NgDocActions.demo('ChatBoxEventsDemo') }}
 
+## Backend
+
+The box talks to your server through the `adapter` input: it sends the conversation and returns the reply, as one value or as a stream. The wrapper keeps the transport out of Angular, so use any HTTP client or SSE source inside the adapter.
+
 ## API
 
 The wrapper mounts `ChatBox`. The building blocks of the package (`ChatMessageList`, `ChatComposer`, the headless hooks and selectors) are not wrapped yet.

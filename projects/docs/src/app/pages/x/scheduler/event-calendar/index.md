@@ -40,6 +40,14 @@ Drag an event to move it, drag its edge to resize it, click an empty slot to cre
 
 {{ NgDocActions.demo('EventCalendarLocalizationDemo') }}
 
+## Timezones
+
+`displayTimezone` sets the zone the calendar shows events in. Event dates stay as they are stored, so changing the zone moves events on the grid, not in the data.
+
+## Editions
+
+This wrapper covers the community package `@mui/x-scheduler`. Features that MUI ships in its paid Pro or Premium packages are not part of ngx-mui-material.
+
 ## API ref
 
 `injectEventCalendarApiRef()` returns `{ apiRef, ready }`. Pass `apiRef` to `[apiRef]` and read `apiRef.current` once `ready()` is `true`. The calendar API has one method so far: `setVisibleDate`.

@@ -44,6 +44,24 @@ The pickers work with Reactive Forms, `ngModel` and Signal Forms without extra a
 
 {{ NgDocActions.demo('DateComponentsFormsDemo') }}
 
+## Timezones
+
+`timezone` sets the zone the value is shown in; the value itself keeps its instant. With Day.js, load the `utc` and `timezone` plugins first.
+
+{{ NgDocActions.demo('DateComponentsTimezoneDemo') }}
+
+## Shortcuts
+
+Pass `PickersShortcuts` as the `shortcuts` slot and list the items in `slotProps.shortcuts`.
+
+{{ NgDocActions.demo('DateComponentsShortcutsDemo') }}
+
+## Opening button
+
+`slotProps.openPickerButton` and `slotProps.textField` tune the button and the field.
+
+{{ NgDocActions.demo('DateComponentsOpenButtonDemo') }}
+
 ## Outputs
 
 `(accept)` fires when the user commits a value, `(opened)` and `(closed)` follow the popover, `(monthChange)` and `(yearChange)` follow the calendar, and `[(view)]` is the current view. The static picker and the calendars have no popover: their touched state follows `focusout`.

@@ -32,6 +32,10 @@
 
 {{ NgDocActions.demo('SimpleTreeViewFocusDemo') }}
 
+## Доступность
+
+Дерево следует шаблону WAI-ARIA tree: у него `role="tree"`, у элементов `role="treeitem"` с `aria-expanded` и `aria-selected`. Стрелки двигают фокус, `Enter` и `Space` выбирают, `Home` и `End` переходят к первому и последнему элементу. Задайте дереву имя через `aria-label` или `aria-labelledby`.
+
 ## Особенности Angular
 
 У элемента дерева нет своего элемента в DOM, поэтому на нём работает только `(click)`; о щелчке по элементу сообщает `(itemClick)` самого дерева. `mui-tree-item` вне `mui-simple-tree-view` выбрасывает понятную ошибку. Для дерева из данных используйте [mui-rich-tree-view](/x/tree-view/rich-tree-view).

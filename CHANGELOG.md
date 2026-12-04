@@ -6,6 +6,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Date Pickers demos Timezones, Shortcuts and Opening button; Tree View Accessibility, Scheduler Timezones and Editions, Chat Backend sections.
 - Drawer demos Persistent and Mini variant; Link Accessibility; Bottom Navigation Fixed positioning; Menu demos Account and Customization; Stepper demo Customized; Speed Dial demo Direction; Breadcrumbs demo Customization.
 - Dialog demos Transitions, Customization and Choices; Alert demo Transition; Snackbar demos Transitions and Floating action button; Progress demo Delay; Skeleton demo Video card; Accordion demos Customization and Transition; Card demo UI controls; App Bar demo Fixed placement.
 - List demos Switch list, Align items, Gutters and Customization; Table demos Column grouping, Selecting rows and Customization; Autocomplete demos Fixed options, Custom filter, Search as you type and Checkboxes; Select demo Customization.
