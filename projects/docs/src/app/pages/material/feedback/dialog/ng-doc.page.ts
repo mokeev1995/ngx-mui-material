@@ -8,6 +8,9 @@ import { DialogFullscreenDemo } from './demos/dialog-fullscreen-demo';
 import { DialogResponsiveDemo } from './demos/dialog-responsive-demo';
 import { DialogScrollDemo } from './demos/dialog-scroll-demo';
 import { DialogSizesDemo } from './demos/dialog-sizes-demo';
+import { DialogTransitionsDemo } from './demos/dialog-transitions-demo';
+import { DialogCustomizationDemo } from './demos/dialog-customization-demo';
+import { DialogChoicesDemo } from './demos/dialog-choices-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -17,6 +20,9 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiDialogContent, MuiDialogTitle],
   demos: {
+    DialogTransitionsDemo,
+    DialogCustomizationDemo,
+    DialogChoicesDemo,
     DialogAnatomyDemo,
     DialogBasicDemo,
     DialogFormDemo,

@@ -36,6 +36,18 @@ Put a `mui-alert` inside the snackbar for a colored message with an icon.
 
 MUI's page also shows custom transitions (`Slide`, `Grow`) and a snackbar that moves a floating action button. Transitions come with a later stage; the Fab wrapper already exists.
 
+## Transitions
+
+`slots.transition` takes a MUI transition (`Grow`, `Slide`, `Fade`) and `transitionDuration` its timing.
+
+{{ NgDocActions.demo('SnackbarTransitionsDemo') }}
+
+## Floating action button
+
+A snackbar sits at the bottom; lift it with `sx` when a floating button occupies the corner.
+
+{{ NgDocActions.demo('SnackbarFabDemo') }}
+
 ## Playground
 
 Turn on `open` in the properties to see it.

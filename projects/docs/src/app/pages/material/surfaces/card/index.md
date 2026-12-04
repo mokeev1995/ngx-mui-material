@@ -32,6 +32,12 @@ MUI documentation: <https://mui.com/material-ui/react-card/>.
 
 {{ NgDocActions.demo('CardActionAreaDemo') }}
 
+## UI controls
+
+A card with a media player layout: a content column, a cover on the side and transport buttons from `mui-icon-button`.
+
+{{ NgDocActions.demo('CardUiControlsDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('CardPlayground') }}

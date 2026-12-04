@@ -387,18 +387,18 @@
 
 | Экспорт              | Страница   | Селектор                  | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos      | Preview | Статус  |
 | -------------------- | ---------- | ------------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ---------- | ------- | ------- |
-| MuiAlert             | `alert`    | `mui-alert`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/7        | ✅      | ✅ done |
+| MuiAlert             | `alert`    | `mui-alert`               | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7        | ✅      | ✅ done |
 | MuiAlertTitle        | `alert`    | `mui-alert-title`         | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (alert)    | (page)  | ✅ done |
 | MuiBackdrop          | `backdrop` | `mui-backdrop`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2        | ✅      | ✅ done |
-| MuiDialog            | `dialog`   | `mui-dialog`              | portal   | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/9        | ✅      | ✅ done |
+| MuiDialog            | `dialog`   | `mui-dialog`              | portal   | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 10/10      | ✅      | ✅ done |
 | MuiDialogTitle       | `dialog`   | `mui-dialog-title`        | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
 | MuiDialogContent     | `dialog`   | `mui-dialog-content`      | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
 | MuiDialogContentText | `dialog`   | `mui-dialog-content-text` | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
 | MuiDialogActions     | `dialog`   | `mui-dialog-actions`      | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (dialog)   | (page)  | ✅ done |
-| MuiCircularProgress  | `progress` | `mui-circular-progress`   | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/8        | ✅      | ✅ done |
+| MuiCircularProgress  | `progress` | `mui-circular-progress`   | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/8        | ✅      | ✅ done |
 | MuiLinearProgress    | `progress` | `mui-linear-progress`     | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (progress) | (page)  | ✅ done |
-| MuiSkeleton          | `skeleton` | `mui-skeleton`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/5        | ✅      | ✅ done |
-| MuiSnackbar          | `snackbar` | `mui-snackbar`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/7        | ✅      | ✅ done |
+| MuiSkeleton          | `skeleton` | `mui-skeleton`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/5        | ✅      | ✅ done |
+| MuiSnackbar          | `snackbar` | `mui-snackbar`            | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7        | ✅      | ✅ done |
 | MuiSnackbarContent   | `snackbar` | `mui-snackbar-content`    | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (snackbar) | (page)  | ✅ done |
 
 Задачи этапа 12:
@@ -407,19 +407,19 @@
 - [x] `MuiAlert`: вход `closable` (MUI показывает кнопку закрытия при любом `onClose`, а `(closed)` привязан всегда)
 - [x] `MuiDialog`: портал в `body`, `(closed)` с причиной, вложенные обёртки видят тему (тест), `fullScreen` + `muiMediaQuery`, форма в диалоге (Reactive Forms)
 - [x] `MuiSnackbar`: `(closed)` с причиной (`timeout`), очередь сообщений (демо)
-- [ ] Отложено: переходы (`Slide`, `Grow`, `Collapse`) — Dialog «Transitions», Alert «Transition», Snackbar «Transitions»; draggable-диалог (`react-draggable`); Dialog «Customization» и «Choices»; Progress «Interactive integration» и «Delay»; Skeleton «YouTube/Facebook»; Snackbar «Floating action button»
+- [ ] Отложено: draggable-диалог (`react-draggable`, не делаем в 1.0); Progress «Interactive integration»; Skeleton «Facebook» (Dialog Transitions/Customization/Choices, Alert Transition, Snackbar Transitions и FAB, Progress Delay и Skeleton YouTube сделаны на этапе 32)
 
 ### Этап 13 — Material — Surfaces (`ngx-mui-material/material`)
 
 | Экспорт             | Страница    | Селектор                | Children | Spec | Wrapper | Props | Контрол | В Forms | EN  | RU  | Demos       | Preview | Статус  |
 | ------------------- | ----------- | ----------------------- | -------- | ---- | ------- | ----- | ------- | ------- | --- | --- | ----------- | ------- | ------- |
-| MuiAccordion        | `accordion` | `mui-accordion`         | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5         | ✅      | ✅ done |
+| MuiAccordion        | `accordion` | `mui-accordion`         | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7         | ✅      | ✅ done |
 | MuiAccordionSummary | `accordion` | `mui-accordion-summary` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (accordion) | (page)  | ✅ done |
 | MuiAccordionDetails | `accordion` | `mui-accordion-details` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (accordion) | (page)  | ✅ done |
 | MuiAccordionActions | `accordion` | `mui-accordion-actions` | collect  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (accordion) | (page)  | ✅ done |
-| MuiAppBar           | `app-bar`   | `mui-app-bar`           | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/3         | ✅      | ✅ done |
+| MuiAppBar           | `app-bar`   | `mui-app-bar`           | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4         | ✅      | ✅ done |
 | MuiToolbar          | `app-bar`   | `mui-toolbar`           | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (app-bar)   | (page)  | ✅ done |
-| MuiCard             | `card`      | `mui-card`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5         | ✅      | ✅ done |
+| MuiCard             | `card`      | `mui-card`              | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 6/6         | ✅      | ✅ done |
 | MuiCardHeader       | `card`      | `mui-card-header`       | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
 | MuiCardMedia        | `card`      | `mui-card-media`        | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
 | MuiCardContent      | `card`      | `mui-card-content`      | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
@@ -427,7 +427,7 @@
 | MuiCardActionArea   | `card`      | `mui-card-action-area`  | context  | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (card)      | (page)  | ✅ done |
 | MuiPaper            | `paper`     | `mui-paper`             | —        | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 2/2         | ✅      | ✅ done |
 
-- [ ] Отложено: Accordion — Customization и Transition (нужны `Fade`/`Collapse`, этап 17); App Bar — демо с Drawer (этап 14), Hide on scroll, Back to top, Enable color on dark, Fixed placement; Card — Complex interaction (`Collapse`), UI Controls; Paper — Elevation в dark mode
+- [ ] Отложено: App Bar — демо с Drawer (этап 14), Hide on scroll, Back to top, Enable color on dark (нужны хуки прокрутки и тёмная тема, не делаем в 1.0); Card — Complex interaction (`Collapse` в карточке); Paper — Elevation в dark mode (Accordion Customization/Transition, Card UI controls и App Bar Fixed placement сделаны на этапе 32)
 
 ### Этап 14 — Material — Navigation I (`ngx-mui-material/material`)
 

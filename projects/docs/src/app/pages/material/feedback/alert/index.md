@@ -38,6 +38,12 @@ MUI's page animates the removal with `Collapse`. Here the alert is removed with 
 
 {{ NgDocActions.demo('AlertDismissDemo') }}
 
+## Transition
+
+Wrap the alert in `mui-collapse` and drive `[in]` yourself: the alert folds away instead of vanishing.
+
+{{ NgDocActions.demo('AlertTransitionDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('AlertPlayground') }}

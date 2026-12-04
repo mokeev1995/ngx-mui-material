@@ -32,6 +32,18 @@ MUI документация: <https://mui.com/material-ui/react-accordion/>.
 
 {{ NgDocActions.demo('AccordionVariantsDemo') }}
 
+## Оформление
+
+Панель оформляют через `sx` и классы MUI (`.MuiAccordionSummary-root`, `.Mui-expanded`).
+
+{{ NgDocActions.demo('AccordionCustomizationDemo') }}
+
+## Анимация
+
+`slots.transition` заменяет стандартное сворачивание; `slotProps.transition` задаёт его время.
+
+{{ NgDocActions.demo('AccordionTransitionDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('AccordionPlayground') }}

@@ -20,6 +20,12 @@ MUI документация: <https://mui.com/material-ui/react-app-bar/>.
 
 {{ NgDocActions.demo('AppBarDenseDemo') }}
 
+## Закреплённая панель
+
+`position="fixed"` закрепляет панель в окне; здесь она закреплена в блоке демо с собственным `transform`.
+
+{{ NgDocActions.demo('AppBarFixedDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('AppBarPlayground') }}

@@ -46,7 +46,25 @@ The content is ordinary Angular: a Reactive Form with `mui-text-field` inside th
 
 ## Not covered
 
-The MUI page also shows a custom transition (`Slide`), a draggable dialog (`react-draggable`) and a dialog with a list of choices built on `List` and `Radio`. Transitions arrive with a later stage; the others are compositions of the same parts.
+The MUI page also shows a draggable dialog (`react-draggable`), which this documentation does not repeat: it is a composition of the same parts with an external library.
+
+## Transitions
+
+Replace the default fade with a MUI transition through `slots.transition`; its props go to `slotProps.transition`.
+
+{{ NgDocActions.demo('DialogTransitionsDemo') }}
+
+## Customization
+
+The paper of the dialog is styled through `slotProps.paper`.
+
+{{ NgDocActions.demo('DialogCustomizationDemo') }}
+
+## Confirmation dialog
+
+A `mui-list` of `mui-list-item-button`s inside `mui-dialog-content` is a dialog with choices.
+
+{{ NgDocActions.demo('DialogChoicesDemo') }}
 
 ## Playground
 

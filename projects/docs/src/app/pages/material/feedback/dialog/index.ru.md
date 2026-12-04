@@ -46,7 +46,25 @@
 
 ## Не вошло
 
-На странице MUI есть ещё свой переход (`Slide`), перетаскиваемый диалог (`react-draggable`) и диалог со списком выбора на `List` и `Radio`. Переходы появятся на одном из следующих этапов, остальное собирается из тех же частей.
+На странице MUI есть ещё перетаскиваемый диалог (`react-draggable`): здесь он не повторён, это композиция тех же частей с внешней библиотекой.
+
+## Анимация появления
+
+Стандартное затухание заменяют переходом MUI через `slots.transition`; его параметры — в `slotProps.transition`.
+
+{{ NgDocActions.demo('DialogTransitionsDemo') }}
+
+## Оформление
+
+Подложку диалога оформляют через `slotProps.paper`.
+
+{{ NgDocActions.demo('DialogCustomizationDemo') }}
+
+## Диалог выбора
+
+`mui-list` из `mui-list-item-button` в `mui-dialog-content` — диалог с выбором.
+
+{{ NgDocActions.demo('DialogChoicesDemo') }}
 
 ## Песочница
 

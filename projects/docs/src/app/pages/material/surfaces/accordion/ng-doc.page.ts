@@ -6,6 +6,8 @@ import { AccordionExpandIconDemo } from './demos/accordion-expand-icon-demo';
 import { AccordionControlledDemo } from './demos/accordion-controlled-demo';
 import { AccordionActionsDemo } from './demos/accordion-actions-demo';
 import { AccordionVariantsDemo } from './demos/accordion-variants-demo';
+import { AccordionCustomizationDemo } from './demos/accordion-customization-demo';
+import { AccordionTransitionDemo } from './demos/accordion-transition-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -15,6 +17,8 @@ const page: NgDocPage = {
   category: Category,
   imports: [MuiAccordionSummary, MuiAccordionDetails],
   demos: {
+    AccordionCustomizationDemo,
+    AccordionTransitionDemo,
     AccordionBasicDemo,
     AccordionExpandIconDemo,
     AccordionControlledDemo,

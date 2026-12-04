@@ -24,6 +24,12 @@ Put the real content inside the skeleton and it takes that content's size, which
 
 The MUI page's "YouTube" and "Facebook" sections are compositions of the variants above with `Avatar`, `Box` and `Card`; the same parts exist here.
 
+## Video card
+
+Several skeletons compose the placeholder of a card: a rectangle for the picture and text lines under it.
+
+{{ NgDocActions.demo('SkeletonYoutubeDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('SkeletonPlayground') }}

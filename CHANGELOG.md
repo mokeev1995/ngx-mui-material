@@ -6,6 +6,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Dialog demos Transitions, Customization and Choices; Alert demo Transition; Snackbar demos Transitions and Floating action button; Progress demo Delay; Skeleton demo Video card; Accordion demos Customization and Transition; Card demo UI controls; App Bar demo Fixed placement.
 - List demos Switch list, Align items, Gutters and Customization; Table demos Column grouping, Selecting rows and Customization; Autocomplete demos Fixed options, Custom filter, Search as you type and Checkboxes; Select demo Customization.
 - Chip demos Multiline chip and Customization; Typography demo Variant mapping.
 - Checkbox demos Icon and Customization; Switch demo Customization.

@@ -32,6 +32,12 @@ MUI документация: <https://mui.com/material-ui/react-card/>.
 
 {{ NgDocActions.demo('CardActionAreaDemo') }}
 
+## Карточка с управлением
+
+Карточка в виде плеера: колонка с текстом, обложка сбоку и кнопки управления из `mui-icon-button`.
+
+{{ NgDocActions.demo('CardUiControlsDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('CardPlayground') }}

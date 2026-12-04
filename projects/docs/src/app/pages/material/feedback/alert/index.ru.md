@@ -38,6 +38,12 @@ Alert сообщает о том, что требует внимания: рез
 
 {{ NgDocActions.demo('AlertDismissDemo') }}
 
+## Анимация
+
+Оберните сообщение в `mui-collapse` и управляйте `[in]` сами: сообщение сворачивается, а не исчезает.
+
+{{ NgDocActions.demo('AlertTransitionDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('AlertPlayground') }}

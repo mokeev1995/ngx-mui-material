@@ -20,6 +20,12 @@ MUI documentation: <https://mui.com/material-ui/react-app-bar/>.
 
 {{ NgDocActions.demo('AppBarDenseDemo') }}
 
+## Fixed placement
+
+`position="fixed"` pins the bar to the viewport; here it is pinned to a demo box that has its own `transform`.
+
+{{ NgDocActions.demo('AppBarFixedDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('AppBarPlayground') }}

@@ -5,6 +5,7 @@ import { ProgressBasicDemo } from './demos/progress-basic-demo';
 import { ProgressDeterminateDemo } from './demos/progress-determinate-demo';
 import { ProgressLabelDemo } from './demos/progress-label-demo';
 import { ProgressLinearDemo } from './demos/progress-linear-demo';
+import { ProgressDelayDemo } from './demos/progress-delay-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -12,7 +13,13 @@ const page: NgDocPage = {
   title: ru ? 'Progress' : 'Progress',
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
-  demos: { ProgressBasicDemo, ProgressDeterminateDemo, ProgressLabelDemo, ProgressLinearDemo },
+  demos: {
+    ProgressDelayDemo,
+    ProgressBasicDemo,
+    ProgressDeterminateDemo,
+    ProgressLabelDemo,
+    ProgressLinearDemo,
+  },
   playgrounds: {
     ProgressPlayground: {
       target: MuiCircularProgress,

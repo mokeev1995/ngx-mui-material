@@ -32,6 +32,18 @@ Put the icon in `<ng-template #expandIcon>` inside the summary; MUI rotates it w
 
 {{ NgDocActions.demo('AccordionVariantsDemo') }}
 
+## Customization
+
+Style the panel through `sx` and the MUI class names (`.MuiAccordionSummary-root`, `.Mui-expanded`).
+
+{{ NgDocActions.demo('AccordionCustomizationDemo') }}
+
+## Transition
+
+`slots.transition` replaces the default collapse; `slotProps.transition` sets its timing.
+
+{{ NgDocActions.demo('AccordionTransitionDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('AccordionPlayground') }}

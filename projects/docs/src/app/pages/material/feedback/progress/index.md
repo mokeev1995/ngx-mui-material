@@ -30,6 +30,12 @@ The label is your own element: place the text over the circle, or next to the ba
 
 The MUI page also has an interactive example with a floating action button and a delayed appearance. Both are ordinary compositions of the parts shown here and the Fab wrapper.
 
+## Delay
+
+Show a progress indicator only after a delay, so that fast operations do not flash it.
+
+{{ NgDocActions.demo('ProgressDelayDemo') }}
+
 ## Playground
 
 {{ NgDocActions.playground('ProgressPlayground') }}

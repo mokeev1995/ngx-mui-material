@@ -4,6 +4,7 @@ import Category from '../ng-doc.category';
 import { AppBarBasicDemo } from './demos/app-bar-basic-demo';
 import { AppBarColorsDemo } from './demos/app-bar-colors-demo';
 import { AppBarDenseDemo } from './demos/app-bar-dense-demo';
+import { AppBarFixedDemo } from './demos/app-bar-fixed-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
 
@@ -12,11 +13,7 @@ const page: NgDocPage = {
   mdFile: ru ? './index.ru.md' : './index.md',
   category: Category,
   imports: [MuiToolbar],
-  demos: {
-    AppBarBasicDemo,
-    AppBarColorsDemo,
-    AppBarDenseDemo,
-  },
+  demos: { AppBarFixedDemo, AppBarBasicDemo, AppBarColorsDemo, AppBarDenseDemo },
   playgrounds: {
     AppBarPlayground: {
       target: MuiAppBar,
