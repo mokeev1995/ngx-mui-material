@@ -44,7 +44,7 @@
 | 29   | Chat (experimental)                                    | ✅     | `f8bebfd`    | `fix(chat): address stage 29 review`               | [stage-29](reviews/stage-29.md) |
 | 30   | Сквозное качество (SSR, a11y, бандл)                   | ✅     | `fe5082e`    | `docs(repo): record stage 30 review`               | [stage-30](reviews/stage-30.md) |
 | 31   | NumberField (Base UI, ADR 0012)                        | ✅     | `72a7da5`    | `fix(material): address stage 31 review`           | [stage-31](reviews/stage-31.md) |
-| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | ⬜     |              |                                                    |                                 |
+| 32   | Хвосты до 1.0 (триаж незакрытых задач)                 | 🔄     | `ab366d4`    | 32.1–32.2 готовы, дальше 32.3–32.5                 |                                 |
 | 33   | Релиз-кандидат 1.0.0-rc.1                              | ⬜     |              |                                                    |                                 |
 
 ## Активные гейты `npm run verify`
