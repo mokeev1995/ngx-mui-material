@@ -34,7 +34,7 @@ const page: NgDocPage = {
   playgrounds: {
     MenuPlayground: {
       target: MuiMenu,
-      template: `<ng-doc-selector [open]="true" [disablePortal]="true" [anchorEl]="null" anchorReference="anchorPosition" [anchorPosition]="{ top: 40, left: 40 }"><mui-menu-item>One</mui-menu-item><mui-menu-item>Two</mui-menu-item></ng-doc-selector>`,
+      template: `<ng-doc-selector [open]="true" [disablePortal]="true" [hideBackdrop]="true" [disableScrollLock]="true" [disableEnforceFocus]="true" [disableAutoFocus]="true" [anchorEl]="null" anchorReference="anchorPosition" [anchorPosition]="{ top: 40, left: 40 }"><mui-menu-item>One</mui-menu-item><mui-menu-item>Two</mui-menu-item></ng-doc-selector>`,
     },
   },
 };

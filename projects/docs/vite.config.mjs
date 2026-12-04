@@ -48,6 +48,7 @@ export default ({ mode }) => {
         styles: [
           'node_modules/@ng-doc/app/styles/global.css',
           'node_modules/@ng-doc/app/styles/themes/dark.css',
+          'node_modules/@fontsource/material-icons/index.css',
           'projects/docs/src/styles.scss',
         ],
         assets: [
