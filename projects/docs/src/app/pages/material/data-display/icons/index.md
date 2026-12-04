@@ -32,6 +32,14 @@ Ready-made SVG icons come from `@mui/icons-material` and are plain React compone
 
 {{ NgDocActions.demo('IconsSvgIconDemo') }}
 
+## Third-party icon fonts
+
+Any icon font works as an icon: load its stylesheet and put the class on `mui-icon`, for example `<mui-icon baseClassName="fas" class="fa-plus-circle" />` for Font Awesome. `baseClassName` replaces the default `material-icons` class; size and color still come from `fontSize` and `color`.
+
+## Creating an SVG icon
+
+`mui-svg-icon` with `path` draws one icon from the path data of its `d` attribute; wrap it in your own component to reuse a set. `createSvgIcon` from MUI makes the same thing for React code, and its result can be passed to `<react-component>`.
+
 ## Playground
 
 {{ NgDocActions.playground('IconPlayground') }}

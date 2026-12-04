@@ -32,6 +32,14 @@
 
 {{ NgDocActions.demo('IconsSvgIconDemo') }}
 
+## Сторонние шрифты значков
+
+Любой шрифт значков работает как иконка: подключите его стили и задайте класс у `mui-icon`, например `<mui-icon baseClassName="fas" class="fa-plus-circle" />` для Font Awesome. `baseClassName` заменяет класс `material-icons` по умолчанию; размер и цвет по-прежнему задают `fontSize` и `color`.
+
+## Создание SVG-иконки
+
+`mui-svg-icon` с `path` рисует одну иконку по данным атрибута `d`; оберните её в свой компонент, чтобы переиспользовать набор. `createSvgIcon` из MUI делает то же для React-кода, а результат можно передать в `<react-component>`.
+
 ## Песочница
 
 {{ NgDocActions.playground('IconPlayground') }}

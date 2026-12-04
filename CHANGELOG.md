@@ -11,6 +11,7 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ### Added
 
+- Docs: Icons sections Third-party icon fonts and Creating an SVG icon.
 - Demos: List Interactive.
 - Demos: Drawer Clipped under the app bar.
 - Demos: App Bar Hide on scroll and Back to top.
