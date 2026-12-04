@@ -281,7 +281,7 @@
 | MuiRadioGroup       | `radio-group` | `mui-radio-group`        | context                                            | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 8/10          | ✅      | ✅ done |
 | MuiFormLabel        | `radio-group` | `mui-form-label`         | —                                                  | ✅   | ✅      | ✅    | ➖           | ➖      | ✅  | ✅  | (radio-group) | ✅      | ✅ done |
 | MuiSwitch           | `switch`      | `mui-switch`             | collect (в `form-control-label`)                   | ✅   | ✅      | ✅    | `checked` ✅ | ✅      | ✅  | ✅  | 8/9           | ✅      | ✅ done |
-| MuiSlider           | `slider`      | `mui-slider`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 9/15          | ✅      | ✅ done |
+| MuiSlider           | `slider`      | `mui-slider`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 12/15         | ✅      | ✅ done |
 | MuiRating           | `rating`      | `mui-rating`             | —                                                  | ✅   | ✅      | ✅    | `value` ✅   | ✅      | ✅  | ✅  | 6/7           | ✅      | ✅ done |
 
 Задачи этапа 8:
@@ -291,7 +291,7 @@
 - [x] `id` → на нативный `<input>`, `aria-*`/`title`/`tabindex` → в `slotProps.input` (D9, D22)
 - [x] `disabled` формы доходит до радио группы (`RadioGroup` в MUI не имеет `disabled`): React-контекст в `internal/toggle-input.ts` (D22)
 - [x] Демо по разделам MUI, страницы EN/RU, playground, превью light/dark для 5 страниц
-- [ ] Отложено: Checkbox/Switch — разделы Customization и значки (`icon`/`checkedIcon`, этап 10 с `mui-icon`); Slider — «Slider with input field», «Minimum distance», «Non-linear scale»; Rating — «Radio group» (свой `IconContainer`)
+- [ ] Отложено: Checkbox/Switch — разделы Customization и значки (`icon`/`checkedIcon`, этап 10 с `mui-icon`); Slider — готово на этапе 32; Rating — «Radio group» (свой `IconContainer`)
 - [x] Контролы в главном демо Forms (этап 24)
 
 ### Этап 9 — Material — Inputs: Select и Autocomplete (`ngx-mui-material/material`)
@@ -328,7 +328,7 @@
 | MuiAvatarGroup           | `avatar`         | `mui-avatar-group` | collect (`mui-avatar`)                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (avatar) | ✅      | ✅ done |
 | MuiBadge                 | `badge`          | `mui-badge`        | context (один элемент)                 | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/7      | ✅      | ✅ done |
 | MuiChip                  | `chip`           | `mui-chip`         | slots (`avatar`, `icon`, `deleteIcon`) | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 7/8      | ✅      | ✅ done |
-| MuiDivider               | `divider`        | `mui-divider`      | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 3/4      | ✅      | ✅ done |
+| MuiDivider               | `divider`        | `mui-divider`      | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 4/4      | ✅      | ✅ done |
 | MuiIcon                  | `icons`          | `mui-icon`         | —                                      | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | 5/5      | ✅      | ✅ done |
 | MuiSvgIcon               | `icons`          | `mui-svg-icon`     | data (`path`)                          | ✅   | ✅      | ✅    | ➖      | ➖      | ✅  | ✅  | (icons)  | ✅      | ✅ done |
 | MuiIcon (Material Icons) | `material-icons` | ➖                 | ➖                                     | ➖   | ➖      | ➖    | ➖      | ➖      | ✅  | ✅  | 1/1      | ✅      | ✅ done |
@@ -345,7 +345,7 @@
 - [x] Avatar — запасные варианты MUI (первая буква `alt`, иконка человека) работают: `ɵcollectableChild` один раз после первого рендера (после каждого — с `[watchContent]="true"`, по умолчанию выключено ради производительности) проверяет, даёт ли шаблон содержимое, и без него не передаёт `children` (ревью этапа 10, №1; PR в `ngx-react-interop` не нужен: комментарии-якоря там намеренно считаются содержимым ради позднего `@if`; здесь содержимое — элементы и непустой текст)
 - [ ] Отложено: Chip — шаблоны `avatar`/`icon` не получают класс `MuiChip-avatar`/`MuiChip-icon` (отступы и размер задаёт пользователь), раздел Customization; Chip — «Multiline chip»
 - [x] Divider — «List dividers» выполнен на этапе 11 (`mui-divider` внутри `mui-list`)
-- [ ] Отложено: Divider — «Subheader dividers»; Typography — «Theme» и «Variant mapping» (в гайде Theming)
+- [ ] Отложено: Divider — готово на этапе 32; Typography — «Theme» и «Variant mapping» (в гайде Theming)
 - [ ] Отложено: Tooltip — Transitions, Triggers, Distance/Offset, Customization (нужны `Fade`/`Zoom` этапа 17 и `slotProps`-демо)
 - [ ] Отложено: Material Icons — полный поиск по каталогу (в демо подборка из 40 иконок), Icons — Font Awesome, Create SvgIcon
 

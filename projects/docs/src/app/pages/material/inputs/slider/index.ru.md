@@ -50,6 +50,24 @@
 
 {{ NgDocActions.demo('SliderLabelAlwaysDemo') }}
 
+## С полем ввода
+
+Слайдер и поле пишут в один сигнал. Оба ограничивают значение диапазоном слайдера.
+
+{{ NgDocActions.demo('SliderInputFieldDemo') }}
+
+## Минимальное расстояние
+
+Слайдер-диапазон, у которого бегунки не сближаются меньше заданного расстояния. Модель `value` принимает новое значение сразу, поэтому обработчик возвращает исправленное.
+
+{{ NgDocActions.demo('SliderMinimumDistanceDemo') }}
+
+## Нелинейная шкала
+
+`scale` переводит положение бегунка в значение, `valueLabelFormat` форматирует его для метки.
+
+{{ NgDocActions.demo('SliderNonLinearScaleDemo') }}
+
 ## В формах
 
 `mui-slider` — контрол формы: `[formField]`, `formControlName` или `ngModel`. Он считается затронутым, когда теряет фокус. Здесь Signal Forms с правилом `min`.

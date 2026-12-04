@@ -20,6 +20,12 @@
 
 {{ NgDocActions.demo('DividerVerticalDemo') }}
 
+## Разделители с подзаголовком
+
+Внутри списка разделитель лежит в собственном `mui-list-item` и получает `component="div"` (голый `li` с ролью разделителя ломает семантику списка); `mui-list-subheader` с `inset` выравнивается по тексту пунктов.
+
+{{ NgDocActions.demo('DividerSubheaderDemo') }}
+
 ## Песочница
 
 {{ NgDocActions.playground('DividerPlayground') }}

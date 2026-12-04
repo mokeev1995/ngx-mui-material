@@ -9,6 +9,9 @@ import { SliderRangeDemo } from './demos/slider-range-demo';
 import { SliderVerticalDemo } from './demos/slider-vertical-demo';
 import { SliderTrackDemo } from './demos/slider-track-demo';
 import { SliderLabelAlwaysDemo } from './demos/slider-label-always-demo';
+import { SliderInputFieldDemo } from './demos/slider-input-field-demo';
+import { SliderMinimumDistanceDemo } from './demos/slider-minimum-distance-demo';
+import { SliderNonLinearScaleDemo } from './demos/slider-non-linear-scale-demo';
 import { SliderFormsDemo } from './demos/slider-forms-demo';
 
 const ru = process.env['DOCS_LOCALE'] === 'ru';
@@ -27,6 +30,9 @@ const page: NgDocPage = {
     SliderVerticalDemo,
     SliderTrackDemo,
     SliderLabelAlwaysDemo,
+    SliderInputFieldDemo,
+    SliderMinimumDistanceDemo,
+    SliderNonLinearScaleDemo,
     SliderFormsDemo,
   },
   playgrounds: {
