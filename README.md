@@ -2,14 +2,14 @@
 
 > [Material UI](https://mui.com/material-ui/) and [MUI X](https://mui.com/x/) components for **zoneless, signal-based Angular 22+** applications, built on [`ngx-react-interop`](https://github.com/mokeev1995/ngx-react-interop).
 
-[![npm](https://img.shields.io/npm/v/ngx-mui-material/beta?label=npm%20%28beta%29)](https://www.npmjs.com/package/ngx-mui-material) [![CI](https://github.com/mokeev1995/ngx-mui-material/actions/workflows/ci.yml/badge.svg)](https://github.com/mokeev1995/ngx-mui-material/actions/workflows/ci.yml) [![license](https://img.shields.io/npm/l/ngx-mui-material)](https://github.com/mokeev1995/ngx-mui-material/blob/main/LICENSE)
+[![npm](https://img.shields.io/npm/v/ngx-mui-material?label=npm)](https://www.npmjs.com/package/ngx-mui-material) [![CI](https://github.com/mokeev1995/ngx-mui-material/actions/workflows/ci.yml/badge.svg)](https://github.com/mokeev1995/ngx-mui-material/actions/workflows/ci.yml) [![license](https://img.shields.io/npm/l/ngx-mui-material)](https://github.com/mokeev1995/ngx-mui-material/blob/main/LICENSE)
 
-> **Status: beta.** The API is complete and covered by tests, and a `1.0.0` release candidate is next. Install the pre-release channel with `npm install ngx-mui-material@beta` (or `@rc` once it is out). Documentation with live examples, in English and Russian: **<https://mokeev1995.github.io/ngx-mui-material/>**.
+> **Status: stable (1.0).** The API follows Semantic Versioning. Scheduler and Chat build on MUI pre-releases and stay marked experimental. Documentation with live examples, in English and Russian: **<https://mokeev1995.github.io/ngx-mui-material/>**.
 
 ## Quick start
 
 ```bash
-ng add ngx-mui-material@beta
+ng add ngx-mui-material
 ```
 
 It installs React, Material UI and the other peer packages, generates `mui-theme.ts`, loads the Roboto font and adds `provideMui(...)` to `app.config.ts`. Options: `--theme=light|dark|system`, `--cssBaseline`, `--font=fontsource|google-fonts|none`, `--icons`, `--formErrors`, `--strictMode`, `--project`.
@@ -17,7 +17,7 @@ It installs React, Material UI and the other peer packages, generates `mui-theme
 Prefer to do it by hand? Install the packages (add the `@mui/x-*` packages of the entry points you use, see below):
 
 ```bash
-npm install ngx-mui-material@beta ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled @emotion/cache
+npm install ngx-mui-material ngx-react-interop react react-dom @mui/material @emotion/react @emotion/styled @emotion/cache
 npm install --save-dev @types/react @types/react-dom
 ```
 

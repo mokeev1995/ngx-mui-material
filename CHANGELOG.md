@@ -4,6 +4,10 @@ All notable changes to `ngx-mui-material` are documented here. The format is bas
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
+First stable release. It contains the changes of the release candidates: Angular wrappers for Material UI, Lab, Data Grid, Date and Time Pickers, Charts, Tree View, Scheduler and Chat, forms integration, the theme and styled-engine providers, the `ng add` schematic and the bilingual documentation site. From this version on the public API follows Semantic Versioning. Scheduler and Chat build on MUI pre-releases and stay experimental.
+
 ## [1.0.0-rc.3] - 2026-12-05
 
 ### Fixed
